@@ -1,0 +1,232 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Flujos con Power Automate · BI Abierto</title><link rel="stylesheet" href="../portal.css"><script defer src="../portal.js"></script><body class="reader"><a class="skip" href="#main">Saltar al contenido</a><header><div class="wrap bar"><a class="brand" href="../Inicio.html"><svg width="35" height="32" viewBox="0 0 35 32" aria-hidden="true"><path fill="#6ff1c9" d="M0 17h8v15H0zM12 8h8v24h-8zM24 0h8v32h-8z"/></svg>BI Abierto</a><nav><a href="../Inicio.html#ruta">Ruta</a><a href="../Inicio.html#lab">Simuladores</a><a href="../galeria.html">Videos</a><a href="../Inicio.html#guias">Guías</a><a href="../biblioteca.html">Biblioteca</a><a href="../Inicio.html#proyectos">Proyectos</a><a href="../Inicio.html#recursos">Recursos</a></nav><a class="quiz" href="../retos/banco.html">Autoevaluación →</a></div></header><main id="main"><article><a href="../Inicio.html#guias">← Guías</a><h1 id="flujos-con-power-automate">Flujos con Power Automate</h1><details><summary>Secciones de la guía</summary><a class="toc" href="#características-generales-de-power-automate">Características
+generales de Power Automate</a><a class="toc" href="#análisis-de-los-casos-de-estudio-videos">Análisis de los casos
+de estudio (videos)</a><a class="toc" href="#conectores-y-potencial-de-integración">Conectores y potencial de
+integración</a><a class="toc" href="#colaboración-y-gestión-de-flujos">Colaboración y gestión de
+flujos</a><a class="toc" href="#reflexión-en-el-contexto-de-la-ruta">Reflexión en el contexto de
+la ruta</a><a class="toc" href="#comparación-con-herramientas-etl-tradicionales">Comparación con
+herramientas ETL tradicionales</a><a class="toc" href="#conclusión">Conclusión</a></details>
+<h2
+id="introducción-a-power-automate-en-el-contexto-de-business-intelligence">Introducción
+a Power Automate en el contexto de Business Intelligence</h2>
+<p>En esta práctica se introduce el uso de <strong>Power
+Automate</strong> como una herramienta de integración de datos orientada
+a la automatización de procesos basados en eventos.</p>
+<h2
+id="introducción-a-power-automate-en-el-contexto-de-business-intelligence-1">Introducción
+a Power Automate en el contexto de Business Intelligence</h2>
+<p>En esta práctica se aborda el uso de <strong>Power Automate
+(Microsoft Flow)</strong> como herramienta de integración de datos
+orientada a la automatización de procesos en entornos digitales. A
+diferencia de herramientas tradicionales de ETL como SQL Server
+Integration Services (SSIS) o Pentaho Data Integration (PDI), Power
+Automate permite diseñar flujos de trabajo mediante una lógica basada en
+<strong>eventos, conectores y acciones</strong>, facilitando la
+integración de múltiples servicios en la nube.</p>
+<p>Desde una perspectiva de Business Intelligence, Power Automate cumple
+un rol clave en escenarios donde los datos no provienen exclusivamente
+de sistemas transaccionales estructurados, sino de fuentes externas como
+redes sociales, APIs o servicios web. En este sentido, se posiciona como
+una herramienta complementaria a los procesos ETL tradicionales,
+especialmente útil para la <strong>captura automatizada de datos en
+tiempo real</strong>.</p>
+<hr />
+<h2 id="características-generales-de-power-automate">Características
+generales de Power Automate</h2>
+<p>Power Automate es una herramienta de Microsoft accesible a través de
+entornos institucionales (Office.com), que permite construir procesos de
+integración sin necesidad de programación avanzada. Su funcionamiento se
+basa en los siguientes elementos:</p>
+<ul>
+<li><strong>Conectores:</strong> permiten establecer comunicación con
+múltiples servicios externos (Twitter, Google Drive, Gmail, YouTube,
+entre otros).</li>
+<li><strong>Triggers (disparadores):</strong> definen el evento que
+inicia el flujo, pudiendo ser automatizados (por evento), programados
+(por tiempo) o manuales.</li>
+<li><strong>Acciones:</strong> representan las tareas que se ejecutan
+una vez activado el flujo (almacenamiento, envío de correos, inserción
+de datos, etc.).</li>
+<li><strong>Condiciones:</strong> permiten incorporar lógica de negocio
+mediante estructuras If/Else.</li>
+<li><strong>Historial y monitoreo:</strong> la herramienta permite
+visualizar ejecuciones, detectar errores y desactivar flujos cuando sea
+necesario.</li>
+<li><strong>Plantillas:</strong> existen flujos preconfigurados que
+facilitan la automatización de tareas comunes.</li>
+</ul>
+<p>Este enfoque permite diseñar procesos de integración de datos de
+manera rápida, aunque con menor nivel de control estructural en
+comparación con herramientas ETL tradicionales.</p>
+<hr />
+<h2 id="análisis-de-los-casos-de-estudio-videos">Análisis de los casos
+de estudio (videos)</h2>
+<h3 id="1-creación-de-flujo-con-twitter">1. Creación de flujo con
+Twitter</h3>
+<p>El primer caso de estudio se centra en la captura de datos desde
+redes sociales, específicamente Twitter. En este escenario, el flujo se
+activa automáticamente cuando se detecta la publicación de un nuevo
+tweet que contiene un texto o hashtag específico.</p>
+<p>Este tipo de flujo presenta las siguientes características:</p>
+<ul>
+<li><strong>Trigger basado en evento:</strong> el sistema reacciona en
+tiempo real ante la publicación de contenido.</li>
+<li><strong>Mecanismos de conexión:</strong> se puede utilizar una
+cuenta tradicional o una cuenta de desarrollador mediante credenciales
+API (API Key y API Secret), lo que permite un acceso más avanzado a los
+datos.</li>
+<li><strong>Extracción de datos no estructurados:</strong> el contenido
+del tweet, el usuario y la fecha son capturados como información
+relevante.</li>
+<li><strong>Almacenamiento inicial:</strong> los datos son enviados a
+una hoja de cálculo en Google Drive, lo que representa una etapa
+intermedia del proceso de integración.</li>
+<li><strong>Posibilidad de incorporar lógica condicional:</strong>
+mediante estructuras If/Else, el flujo puede tomar decisiones en función
+de los datos capturados.</li>
+</ul>
+<p>Desde el punto de vista de BI, este tipo de solución es relevante
+para escenarios de:</p>
+<ul>
+<li>monitoreo de opinión pública</li>
+<li>análisis de tendencias</li>
+<li>seguimiento de marcas o actores relevantes</li>
+</ul>
+<p>Sin embargo, el uso de archivos como destino final limita su
+escalabilidad y capacidad analítica.</p>
+<hr />
+<h3 id="2-consumo-de-datos-climáticos-msn-weather">2. Consumo de datos
+climáticos (MSN Weather)</h3>
+<p>El segundo caso presenta un enfoque distinto, basado en la consulta
+periódica de datos desde un servicio externo (MSN Weather). En este
+caso, el flujo no se activa por un evento externo, sino por una
+programación temporal.</p>
+<p>Las características principales son:</p>
+<ul>
+<li><strong>Trigger programado:</strong> el flujo se ejecuta cada cierto
+intervalo de tiempo (por ejemplo, cada minuto).</li>
+<li><strong>Consumo de API estructurada:</strong> se obtiene información
+como temperatura, humedad e índice UV para una ubicación
+específica.</li>
+<li><strong>Aplicación de lógica de negocio:</strong> se define una
+condición donde, si la temperatura es inferior a 20°C, se envía un
+correo electrónico de alerta mediante Gmail.</li>
+<li><strong>Registro histórico:</strong> independientemente de la
+condición, los datos son almacenados en Google Sheets.</li>
+<li><strong>Control del flujo:</strong> se enfatiza la necesidad de
+desactivar el flujo para evitar ejecuciones infinitas y generación
+masiva de datos o alertas.</li>
+</ul>
+<p>Este caso representa un escenario típico de:</p>
+<ul>
+<li>monitoreo continuo</li>
+<li>generación de alertas automatizadas</li>
+<li>captura de series temporales</li>
+</ul>
+<hr />
+<h2 id="conectores-y-potencial-de-integración">Conectores y potencial de
+integración</h2>
+<p>Power Automate dispone de una amplia variedad de conectores que
+permiten integrar datos desde diferentes dominios:</p>
+<ul>
+<li><strong>Redes sociales:</strong> Twitter, YouTube, Instagram</li>
+<li><strong>Servicios de Google:</strong> Google Drive, Google Sheets,
+Gmail</li>
+<li><strong>Microsoft Office:</strong> Excel en la nube</li>
+<li><strong>Servicios web:</strong> APIs externas</li>
+</ul>
+<p>Cualquier evento capturado por estos conectores puede transformarse
+en una acción automatizada, incluyendo:</p>
+<ul>
+<li>almacenamiento de datos</li>
+<li>envío de notificaciones</li>
+<li>ejecución de procesos adicionales</li>
+</ul>
+<p>Esto convierte a Power Automate en una herramienta altamente flexible
+para la automatización de flujos de información.</p>
+<hr />
+<h2 id="colaboración-y-gestión-de-flujos">Colaboración y gestión de
+flujos</h2>
+<p>Un aspecto relevante de Power Automate es la posibilidad de compartir
+flujos dentro de una organización. Esto permite:</p>
+<ul>
+<li>trabajo colaborativo en el diseño de procesos</li>
+<li>edición conjunta de flujos</li>
+<li>monitoreo compartido de ejecuciones</li>
+<li>reutilización de soluciones</li>
+</ul>
+<p>De esta forma, los flujos dejan de ser soluciones individuales y
+pasan a formar parte de la infraestructura de automatización de la
+organización.</p>
+<hr />
+<h2 id="reflexión-en-el-contexto-de-la-ruta">Reflexión en el contexto de
+la ruta</h2>
+<p>A pesar de las capacidades de Power Automate, los ejemplos
+presentados en esta práctica almacenan los datos en archivos (Excel o
+Google Sheets), lo cual corresponde a una etapa inicial de
+integración.</p>
+<p>En un entorno real de Business Intelligence, estos datos deben ser
+almacenados en sistemas estructurados, como bases de datos o data lakes,
+que permitan su:</p>
+<ul>
+<li>integración con otras fuentes</li>
+<li>modelamiento dimensional</li>
+<li>explotación analítica</li>
+</ul>
+<p>Por esta razón, en la integración con SQL Server se trabajará en la
+adaptación de estos flujos para que los datos sean cargados en SQL
+Server, utilizando tanto Power Automate como otras herramientas
+previamente estudiadas.</p>
+<hr />
+<h2 id="comparación-con-herramientas-etl-tradicionales">Comparación con
+herramientas ETL tradicionales</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Característica</th>
+<th>Power Automate</th>
+<th>SSIS / PDI</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Tipo de integración</td>
+<td>Basada en eventos</td>
+<td>Basada en procesos</td>
+</tr>
+<tr class="even">
+<td>Nivel de control</td>
+<td>Medio</td>
+<td>Alto</td>
+</tr>
+<tr class="odd">
+<td>Facilidad de uso</td>
+<td>Alta</td>
+<td>Media</td>
+</tr>
+<tr class="even">
+<td>Escalabilidad</td>
+<td>Limitada</td>
+<td>Alta</td>
+</tr>
+<tr class="odd">
+<td>Uso principal</td>
+<td>Automatización e integración ligera</td>
+<td>Procesos ETL estructurados</td>
+</tr>
+</tbody>
+</table>
+<p>Esta comparación permite entender que Power Automate no reemplaza a
+las herramientas tradicionales de ETL, sino que las complementa en
+escenarios específicos.</p>
+<hr />
+<h2 id="conclusión">Conclusión</h2>
+<p>Power Automate introduce una forma distinta de abordar la integración
+de datos, centrada en la automatización de eventos y el uso de
+conectores. Su principal valor radica en la capacidad de integrar
+rápidamente múltiples fuentes de datos, especialmente en entornos en la
+nube.</p>
+<p>No obstante, su uso en procesos de Business Intelligence requiere ser
+complementado con sistemas de almacenamiento estructurado, lo cual será
+abordado en las siguientes actividades de la ruta.</p>
+<p><a href="../Inicio.html">Volver al inicio</a></p>
+</article></main><footer class="wrap">Dr. Julio López Núñez <a href="../LICENSE">Licencia MIT</a> <a href="../CITATION.cff">Citación</a> <a href="https://doi.org/10.5281/zenodo.18967207">DOI →</a><a href="#main">Subir ↑</a></footer></body></html>

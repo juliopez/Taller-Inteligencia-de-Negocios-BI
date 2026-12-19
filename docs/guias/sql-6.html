@@ -1,0 +1,370 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Resolver preguntas con SQL · BI Abierto</title><link rel="stylesheet" href="../portal.css"><script defer src="../portal.js"></script><body class="reader"><a class="skip" href="#main">Saltar al contenido</a><header><div class="wrap bar"><a class="brand" href="../Inicio.html"><svg width="35" height="32" viewBox="0 0 35 32" aria-hidden="true"><path fill="#6ff1c9" d="M0 17h8v15H0zM12 8h8v24h-8zM24 0h8v32h-8z"/></svg>BI Abierto</a><nav><a href="../Inicio.html#ruta">Ruta</a><a href="../Inicio.html#lab">Simuladores</a><a href="../galeria.html">Videos</a><a href="../Inicio.html#guias">Guías</a><a href="../biblioteca.html">Biblioteca</a><a href="../Inicio.html#proyectos">Proyectos</a><a href="../Inicio.html#recursos">Recursos</a></nav><a class="quiz" href="../retos/banco.html">Autoevaluación →</a></div></header><main id="main"><article><a href="../Inicio.html#guias">← Guías</a><h1 id="resolver-preguntas-con-sql">Resolver preguntas con SQL</h1><details><summary>Secciones de la guía</summary><a class="toc" href="#1-de-escribir-sql-a-resolver-problemas">1. De escribir SQL a
+resolver problemas</a><a class="toc" href="#2-una-estrategia-para-resolver-requerimientos">2. Una estrategia
+para resolver requerimientos</a><a class="toc" href="#3-filtros-avanzados">3. Filtros avanzados</a><a class="toc" href="#4-combinar-condiciones">4. Combinar condiciones</a><a class="toc" href="#5-el-problema-del-promedio">5. El problema del "promedio"</a><a class="toc" href="#6-subconsulta">6. Subconsulta</a><a class="toc" href="#7-otro-ejemplo-comportamiento-sobre-el-promedio">7. Otro
+ejemplo: comportamiento sobre el promedio</a><a class="toc" href="#8-construcción-progresiva">8. Construcción progresiva</a><a class="toc" href="#9-optimización-una-primera-aproximación">9. Optimización: una
+primera aproximación</a><a class="toc" href="#taller-práctico">Taller práctico</a><a class="toc" href="#nivel-1--filtros-aplicados">Nivel 1 — Filtros aplicados</a><a class="toc" href="#nivel-2--ausencia-de-información">Nivel 2 — Ausencia de
+información</a><a class="toc" href="#nivel-3--comparaciones-con-el-promedio">Nivel 3 — Comparaciones
+con el promedio</a><a class="toc" href="#nivel-4--requerimientos-analíticos">Nivel 4 — Requerimientos
+analíticos</a><a class="toc" href="#nivel-5--problema-de-negocio">Nivel 5 — Problema de negocio</a><a class="toc" href="#nivel-6--consulta-con-criterio-analítico">Nivel 6 — Consulta con
+criterio analítico</a><a class="toc" href="#desafío-final">Desafío final</a><a class="toc" href="#producto-de-la-práctica">Producto de la práctica</a><a class="toc" href="#cierre">Cierre</a></details>
+<h2 id="1-de-escribir-sql-a-resolver-problemas">1. De escribir SQL a
+resolver problemas</h2>
+<p>Hasta ahora hemos aprendido piezas:</p>
+<pre class="text"><code>SELECT
+WHERE
+ORDER BY
+
+INSERT
+UPDATE
+DELETE
+
+INNER JOIN
+LEFT JOIN
+
+COUNT
+SUM
+AVG
+MIN
+MAX
+
+GROUP BY
+HAVING</code></pre>
+<p>Pero una organización nunca nos solicitará:</p>
+<blockquote>
+<p>"Construya un INNER JOIN con GROUP BY."</p>
+</blockquote>
+<p>Nos dirá:</p>
+<blockquote>
+<p>"Necesito conocer qué clientes generan mayores ingresos."</p>
+</blockquote>
+<p>o:</p>
+<blockquote>
+<p>"Necesito identificar productos que nunca se han vendido."</p>
+</blockquote>
+<p>Por tanto, el problema profesional no consiste solamente en
+<strong>conocer SQL</strong>.</p>
+<p>Consiste en:</p>
+<p><strong>traducir una necesidad de información a una consulta
+SQL.</strong></p>
+<hr />
+<h1 id="2-una-estrategia-para-resolver-requerimientos">2. Una estrategia
+para resolver requerimientos</h1>
+<h3 id="paso-1--qué-necesito-mostrar">Paso 1 — ¿Qué necesito
+mostrar?</h3>
+<p>Identificar las columnas del resultado.</p>
+<h3 id="paso-2--dónde-están-esos-datos">Paso 2 — ¿Dónde están esos
+datos?</h3>
+<p>Identificar tablas.</p>
+<h3 id="paso-3--cómo-están-relacionadas">Paso 3 — ¿Cómo están
+relacionadas?</h3>
+<p>Identificar PK/FK.</p>
+<h3 id="paso-4--necesito-filtrar">Paso 4 — ¿Necesito filtrar?</h3>
+<p>Determinar condiciones.</p>
+<h3 id="paso-5--necesito-resumir">Paso 5 — ¿Necesito resumir?</h3>
+<p>Determinar agregaciones y agrupamiento.</p>
+<h3 id="paso-6--cómo-debe-presentarse">Paso 6 — ¿Cómo debe
+presentarse?</h3>
+<p>Determinar ordenamiento.</p>
+<p>Visualmente:</p>
+<pre class="text"><code>REQUERIMIENTO
+     ↓
+¿Qué debo mostrar?
+     ↓
+¿Qué tablas necesito?
+     ↓
+¿Cómo se relacionan?
+     ↓
+¿Debo filtrar?
+     ↓
+¿Debo agregar/agrupar?
+     ↓
+¿Cómo ordeno?
+     ↓
+CONSULTA SQL</code></pre>
+<hr />
+<h1 id="3-filtros-avanzados">3. Filtros avanzados</h1>
+<h3 id="like">LIKE</h3>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="op">*</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> productos</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> nombre <span class="kw">LIKE</span> <span class="st">&#39;M%&#39;</span>;</span></code></pre></div>
+<p>Productos cuyo nombre comienza con M.</p>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="op">*</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> productos</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> nombre <span class="kw">LIKE</span> <span class="st">&#39;%Pro%&#39;</span>;</span></code></pre></div>
+<p>Productos cuyo nombre contiene "Pro".</p>
+<h3 id="between">BETWEEN</h3>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="op">*</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> productos</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> precio <span class="kw">BETWEEN</span> <span class="dv">10000</span> <span class="kw">AND</span> <span class="dv">50000</span>;</span></code></pre></div>
+<h3 id="in">IN</h3>
+<div class="sourceCode" id="cb6"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="op">*</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> productos</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> categoria <span class="kw">IN</span> (<span class="st">&#39;Tecnología&#39;</span>, <span class="st">&#39;Accesorios&#39;</span>);</span></code></pre></div>
+<h3 id="is-null">IS NULL</h3>
+<div class="sourceCode" id="cb7"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> c.nombre</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> clientes c</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="kw">LEFT</span> <span class="kw">JOIN</span> ventas v</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    <span class="kw">ON</span> c.id_cliente <span class="op">=</span> v.id_cliente</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> v.id_venta <span class="kw">IS</span> <span class="kw">NULL</span>;</span></code></pre></div>
+<p>Aquí <code>IS NULL</code> permite detectar <strong>ausencia de una
+relación</strong>.</p>
+<hr />
+<h1 id="4-combinar-condiciones">4. Combinar condiciones</h1>
+<p>Ejemplo:</p>
+<div class="sourceCode" id="cb8"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> nombre, categoria, precio, stock</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> productos</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> categoria <span class="op">=</span> <span class="st">&#39;Tecnología&#39;</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  <span class="kw">AND</span> precio <span class="op">&gt;</span> <span class="dv">50000</span>;</span></code></pre></div>
+<p>Otro:</p>
+<div class="sourceCode" id="cb9"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> nombre, categoria, stock</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> productos</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> categoria <span class="op">=</span> <span class="st">&#39;Tecnología&#39;</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>   <span class="kw">OR</span> stock <span class="op">&lt;</span> <span class="dv">5</span>;</span></code></pre></div>
+<hr />
+<h1 id="5-el-problema-del-promedio">5. El problema del "promedio"</h1>
+<p>Ya sabemos:</p>
+<div class="sourceCode" id="cb10"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="fu">AVG</span>(precio)</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> productos;</span></code></pre></div>
+<p>Supongamos que queremos responder:</p>
+<blockquote>
+<p>¿Qué productos tienen un precio superior al precio promedio?</p>
+</blockquote>
+<p>Conceptualmente necesitamos:</p>
+<pre class="text"><code>precio del producto
+       &gt;
+promedio de precios</code></pre>
+<p>Una consulta puede utilizar el resultado de otra consulta.</p>
+<hr />
+<h1 id="6-subconsulta">6. Subconsulta</h1>
+<div class="sourceCode" id="cb12"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> nombre, precio</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> productos</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> precio <span class="op">&gt;</span> (</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>    <span class="kw">SELECT</span> <span class="fu">AVG</span>(precio)</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>    <span class="kw">FROM</span> productos</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>);</span></code></pre></div>
+<p>La lógica:</p>
+<p>Primero:</p>
+<div class="sourceCode" id="cb13"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="fu">AVG</span>(precio)</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> productos;</span></code></pre></div>
+<p>Supongamos:</p>
+<pre class="text"><code>85.000</code></pre>
+<p>Después SQL evalúa conceptualmente:</p>
+<div class="sourceCode" id="cb15"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> precio <span class="op">&gt;</span> <span class="dv">85000</span></span></code></pre></div>
+<p>La idea importante es:</p>
+<blockquote>
+<p><strong>Una subconsulta permite utilizar el resultado de una consulta
+dentro de otra.</strong></p>
+</blockquote>
+<hr />
+<h1 id="7-otro-ejemplo-comportamiento-sobre-el-promedio">7. Otro
+ejemplo: comportamiento sobre el promedio</h1>
+<p>Podemos preguntar:</p>
+<blockquote>
+<p>¿Qué líneas de venta poseen una cantidad superior a la cantidad
+promedio vendida?</p>
+</blockquote>
+<div class="sourceCode" id="cb16"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> id_venta,</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>       id_producto,</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>       cantidad</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> detalle_ventas</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> cantidad <span class="op">&gt;</span> (</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>    <span class="kw">SELECT</span> <span class="fu">AVG</span>(cantidad)</span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>    <span class="kw">FROM</span> detalle_ventas</span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>);</span></code></pre></div>
+<hr />
+<h1 id="8-construcción-progresiva">8. Construcción progresiva</h1>
+<p>Supongamos el requerimiento:</p>
+<blockquote>
+<p>Identifique los productos de Tecnología que generan mayores
+ingresos.</p>
+</blockquote>
+<p>No comenzar escribiendo todo.</p>
+<h3 id="paso-1">Paso 1</h3>
+<div class="sourceCode" id="cb17"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="op">*</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> productos;</span></code></pre></div>
+<h3 id="paso-2">Paso 2</h3>
+<div class="sourceCode" id="cb18"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="op">*</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> productos</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> categoria <span class="op">=</span> <span class="st">&#39;Tecnología&#39;</span>;</span></code></pre></div>
+<h3 id="paso-3">Paso 3</h3>
+<p>Agregar:</p>
+<pre class="text"><code>PRODUCTOS
+   +
+DETALLE_VENTAS</code></pre>
+<h3 id="paso-4">Paso 4</h3>
+<p>Calcular:</p>
+<pre class="text"><code>cantidad × precio_unitario</code></pre>
+<h3 id="paso-5">Paso 5</h3>
+<p>Agrupar.</p>
+<h3 id="paso-6">Paso 6</h3>
+<p>Ordenar.</p>
+<p>Regla:</p>
+<blockquote>
+<p><strong>Construir → ejecutar → validar → ampliar.</strong></p>
+</blockquote>
+<hr />
+<h1 id="9-optimización-una-primera-aproximación">9. Optimización: una
+primera aproximación</h1>
+<p>Comparar:</p>
+<div class="sourceCode" id="cb21"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="op">*</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> productos;</span></code></pre></div>
+<p>con:</p>
+<div class="sourceCode" id="cb22"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> nombre, precio</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> productos</span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> categoria <span class="op">=</span> <span class="st">&#39;Tecnología&#39;</span>;</span></code></pre></div>
+<p>Buenas prácticas iniciales:</p>
+<ul>
+<li>seleccionar solamente las columnas necesarias;</li>
+<li>filtrar cuando corresponda;</li>
+<li>evitar JOIN innecesarios;</li>
+<li>construir y validar progresivamente.</li>
+</ul>
+<blockquote>
+<p>Una consulta correcta no solamente debe ejecutarse; debe responder
+correctamente el requerimiento.</p>
+</blockquote>
+<h1 id="taller-práctico">Taller práctico</h1>
+<h2 id="nivel-1--filtros-aplicados">Nivel 1 — Filtros aplicados</h2>
+<h3 id="requerimiento-1">Requerimiento 1</h3>
+<p>El área comercial necesita identificar productos pertenecientes a las
+categorías <strong>Tecnología o Accesorios</strong> cuyo precio se
+encuentre entre dos valores definidos.</p>
+<p>Mostrar:</p>
+<ul>
+<li>producto;</li>
+<li>categoría;</li>
+<li>precio;</li>
+<li>stock.</li>
+</ul>
+<h3 id="requerimiento-2">Requerimiento 2</h3>
+<p>Identificar clientes cuyo nombre comience con una determinada
+letra.</p>
+<hr />
+<h1 id="nivel-2--ausencia-de-información">Nivel 2 — Ausencia de
+información</h1>
+<h3 id="requerimiento-3">Requerimiento 3</h3>
+<blockquote>
+<p>El área comercial desea identificar clientes registrados que nunca
+hayan realizado una compra.</p>
+</blockquote>
+<h3 id="requerimiento-4">Requerimiento 4</h3>
+<p>Identificar productos que nunca han sido vendidos.</p>
+<hr />
+<h1 id="nivel-3--comparaciones-con-el-promedio">Nivel 3 — Comparaciones
+con el promedio</h1>
+<h3 id="requerimiento-5">Requerimiento 5</h3>
+<p>Identificar productos cuyo precio sea superior al precio promedio del
+catálogo.</p>
+<p>Mostrar:</p>
+<ul>
+<li>producto;</li>
+<li>categoría;</li>
+<li>precio.</li>
+</ul>
+<h3 id="requerimiento-6">Requerimiento 6</h3>
+<p>Identificar productos cuyo precio sea inferior al promedio.</p>
+<hr />
+<h1 id="nivel-4--requerimientos-analíticos">Nivel 4 — Requerimientos
+analíticos</h1>
+<h3 id="requerimiento-7">Requerimiento 7</h3>
+<blockquote>
+<p>La gerencia desea conocer qué clientes han generado mayores ingresos
+para la empresa.</p>
+</blockquote>
+<p>Ordenar desde el cliente con mayor ingreso.</p>
+<hr />
+<h1 id="nivel-5--problema-de-negocio">Nivel 5 — Problema de negocio</h1>
+<h3 id="requerimiento-8">Requerimiento 8</h3>
+<blockquote>
+<p>La empresa necesita analizar el desempeño de sus categorías de
+productos.</p>
+</blockquote>
+<p>Construir un reporte que permita comparar:</p>
+<ul>
+<li>categoría;</li>
+<li>cantidad de productos vendidos;</li>
+<li>unidades vendidas;</li>
+<li>ingresos;</li>
+<li>precio promedio de venta.</li>
+</ul>
+<p>Ordenar las categorías según ingresos.</p>
+<hr />
+<h1 id="nivel-6--consulta-con-criterio-analítico">Nivel 6 — Consulta con
+criterio analítico</h1>
+<h3 id="requerimiento-9">Requerimiento 9</h3>
+<blockquote>
+<p>La gerencia está interesada exclusivamente en las categorías que
+generan ingresos superiores al promedio de ingresos de las
+categorías.</p>
+</blockquote>
+<hr />
+<h1 id="desafío-final">Desafío final</h1>
+<blockquote>
+<p><strong>El gerente comercial solicita identificar los cinco productos
+que presentan mejor desempeño comercial. Diseñe una consulta SQL que
+permita responder el requerimiento y justifique qué criterio utilizó
+para definir "mejor desempeño".</strong></p>
+</blockquote>
+<h1 id="producto-de-la-práctica">Producto de la práctica</h1>
+<p>Conserva como evidencia:</p>
+<p><strong><code>05_consultas_aplicadas.sql</code></strong></p>
+<p>incluyendo las consultas desarrolladas y, para los requerimientos
+finales, comentarios breves explicando la interpretación.</p>
+<p>Por ejemplo:</p>
+<div class="sourceCode" id="cb23"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="co">-- Criterio utilizado:</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="co">-- Se considera desempeño comercial según los ingresos</span></span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a><span class="co">-- totales generados por cada producto.</span></span></code></pre></div>
+<h1 id="cierre">Cierre</h1>
+<h3 id="guía-1">Guía 1</h3>
+<p><strong>Representamos el negocio.</strong></p>
+<pre class="text"><code>Problema → Modelo</code></pre>
+<h3 id="guía-2">Guía 2</h3>
+<p><strong>Construimos la base de datos.</strong></p>
+<pre class="text"><code>Modelo → Tablas</code></pre>
+<h3 id="guía-3">Guía 3</h3>
+<p><strong>Consultamos y manipulamos datos.</strong></p>
+<pre class="text"><code>Tablas → SQL</code></pre>
+<h3 id="guía-4">Guía 4</h3>
+<p><strong>Relacionamos información.</strong></p>
+<pre class="text"><code>Tablas relacionadas → JOIN</code></pre>
+<h3 id="guía-5">Guía 5</h3>
+<p><strong>Construimos indicadores.</strong></p>
+<pre class="text"><code>Datos → Agregaciones</code></pre>
+<h3 id="guía-6">Guía 6</h3>
+<p><strong>Respondemos requerimientos.</strong></p>
+<pre class="text"><code>Problema → Consulta → Información</code></pre>
+<blockquote>
+<p><strong>Si ya podemos construir todos estos indicadores directamente
+sobre nuestra base de datos, ¿para qué necesitamos un Data
+Warehouse?</strong></p>
+</blockquote>
+<p>La <strong>Guía 7</strong> comenzará precisamente investigando por
+qué una base operacional como la que hemos construido deja de ser
+suficiente cuando necesitamos:</p>
+<ul>
+<li>analizar años de historia;</li>
+<li>integrar múltiples fuentes;</li>
+<li>conservar información histórica;</li>
+<li>ejecutar grandes volúmenes de consultas analíticas;</li>
+<li>analizar el negocio desde distintas dimensiones.</li>
+</ul>
+<hr />
+<p><a href="../Inicio.html">Volver al inicio</a></p>
+</article></main><footer class="wrap">Dr. Julio López Núñez <a href="../LICENSE">Licencia MIT</a> <a href="../CITATION.cff">Citación</a> <a href="https://doi.org/10.5281/zenodo.18967207">DOI →</a><a href="#main">Subir ↑</a></footer></body></html>

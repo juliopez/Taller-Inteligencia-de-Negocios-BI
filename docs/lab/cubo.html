@@ -1,0 +1,84 @@
+<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>CUBO OLAP · BI Visual Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#091c2b;color:#eff8ff;font:17px/1.4 system-ui}main{width:min(1120px,96%,max(760px,105vh));margin:auto}a{color:#81efd2}nav,.ctrl,.head,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}nav,footer{padding:16px 6px}button,select{background:#18394d;color:white;border:1px solid #58798b;padding:11px;border-radius:10px;font:inherit;cursor:pointer}button:disabled{opacity:.5}button:hover{border-color:white}#go{background:#76ebca;color:#092434;font-weight:bold}#scene{background:#0d2537;padding:3%;border-radius:22px;container-type:inline-size}small{font-size:clamp(12px,1.5cqw,18px);letter-spacing:.08em;font-weight:bold;color:#79eacd}h1{font-size:4.2cqw;letter-spacing:-.04em;margin:1.4cqw 0 2.5cqw;line-height:1.18}.src{display:grid;grid-template-columns:34% 16% 50%}.box{background:#152f44;border:1px solid #38576b;border-radius:1.3cqw;overflow:hidden;align-self:start}h2{font:600 2.1cqw system-ui;margin:0;padding:1cqw 1.5cqw;background:#203d53}.line{display:grid;text-align:center;align-items:center;height:4cqw;font:600 2.15cqw system-ui;font-variant-numeric:tabular-nums;border-top:1px solid #315166}.l{grid-template-columns:1fr 1fr}.r{grid-template-columns:repeat(3,1fr)}.labels{color:#bbcfdf;font-size:1.6cqw;font-weight:500;height:3.4cqw}.key{color:#7ef4d5}.hit{background:#124f4f;color:#92ffdb}.hit .key{background:#78ebcc;color:#102c37;border-radius:.6cqw;margin:0 1cqw}.gap{position:relative}.gap svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.out{display:grid;grid-template-columns:64% 34%;gap:2%;margin-top:2.5cqw}.o{grid-template-columns:repeat(4,1fr)}.o:not(.labels){color:#91f9d7;background:#123e44}.count{display:flex;flex-direction:column;justify-content:center;gap:1cqw;padding:1.5cqw;background:#1d3749;border-radius:1.3cqw;font-size:1.85cqw}.count b{font-size:3.1cqw;color:#ffc182;display:block}.count code{color:#d8e8f2;font-size:1.55cqw}.note{font-size:2.1cqw;color:#c6dbe8;margin:2cqw 0 0}.ctrl{justify-content:center;margin:12px 0}input{width:100%;accent-color:#76ebca}details{margin:18px 0;padding:16px;background:#142e40;border-radius:12px}summary{cursor:pointer}pre{overflow:auto}video{width:100%}:focus-visible{outline:3px solid #ffbe72;outline-offset:3px}
+@media(max-width:700px){body{font-size:14px}.ctrl{gap:6px}button,select{padding:10px 7px}h1{font-size:6.1cqw;min-height:14.8cqw}.src{grid-template-columns:35% 10% 55%}.line{height:7.8cqw;font-size:4cqw}.labels{font-size:3cqw;height:7cqw}h2{font-size:4cqw;padding:2cqw}.out{grid-template-columns:100%;gap:2cqw}.count{flex-direction:row;justify-content:space-around;font-size:3.4cqw}.count b{font-size:5cqw}.count code{font-size:3.1cqw}.note{font-size:4cqw;min-height:12cqw}small{letter-spacing:0;font-size:3.2cqw}}
+
+#layout{display:grid;grid-template-columns:59% 41%;align-items:center}svg{width:100%;display:block}#info{padding-left:1.7cqw}.item,.answer{background:#16344a;border:1px solid #416079;border-radius:1.2cqw;padding:1.25cqw 1.5cqw;margin:1cqw 0}.item{display:flex;align-items:center;justify-content:space-between;font-size:1.9cqw;color:#c6dce9}.item b{font-size:2.2cqw;color:white}.active{border-color:#76ecca;background:#174841}.active b{color:#8ff6db}.answer{background:#20364a}.answer span,.answer output{display:block}.answer span{font-size:1.9cqw}.answer output{font-size:3.85cqw;color:#ffc682;font-weight:720;font-variant-numeric:tabular-nums}.answer div{font-size:1.75cqw;color:#cedfec}h1{font-size:3.75cqw;margin:1cqw 0}.note{margin:.6cqw 0;font-size:2cqw;text-align:center}#explore{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:14px 0}label{display:grid;gap:4px}select{max-width:100%}#explore button{align-self:end}.item span{font-weight:500}
+@media(max-width:700px){#layout{display:block}svg{max-height:73cqw}#info{display:grid;padding:0;grid-template-columns:27% 28% 41%;gap:2%}.item{display:block;text-align:center;font-size:3.4cqw;padding:1cqw}.item b{display:block;font-size:3.7cqw}.answer{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;padding:1.4cqw 3cqw}.answer span,.answer div{font-size:3.5cqw}.answer output{grid-row:1/3;grid-column:2;text-align:right;font-size:5.8cqw;align-self:center}h1{font-size:5.35cqw;min-height:13cqw}.note{font-size:3.9cqw;min-height:12cqw}small{font-size:3cqw}#explore{gap:5px}}
+</style>
+<link rel="stylesheet" href="lector.css"><main><nav><a href="../Inicio.html#lab">← BI Visual Lab</a><a href="#explore">Elegir otra celda ↓</a></nav>
+<div id="scene"><div class="head"><small>BI VISUAL LAB　/　CUBO OLAP</small><small id="step"></small></div>
+<h1 id="title" aria-live="polite"></h1>
+<div id="layout"><svg id="cube" role="img" aria-label="Cubo de ventas por año, zona y categoría de producto" viewBox="0 0 650 525"></svg><div id="info">
+<div class="item"><span>Tiempo</span><b></b></div><div class="item"><span>Geografía</span><b></b></div><div class="item"><span>Producto</span><b></b></div>
+<div class="answer"><span>Importe de ventas</span><output id="total"></output><div id="count"></div></div></div></div>
+<p class="note" id="note" aria-live="polite"></p></div>
+<input type=range min=0 max=18 step=.05 value=0 aria-label="Posición en segundos" id="seek">
+<div class="ctrl"><button id="prev">Anterior</button><button id="go">Ver demostración</button><button id="next">Siguiente</button><button id="replay">Repetir</button></div>
+<div id="explore"><label>Año<select id="year"></select></label><label>Zona<select id="zone"></select></label><label>Categoría<select id="cat"></select></label><button id="reset">Ver todo el cubo</button></div>
+<details open><summary>¿Qué representa una celda?</summary><p>Una celda suma el importe de todas las líneas de venta que coinciden en año, zona del cliente y categoría del producto. Cada importe se calcula multiplicando las unidades por el precio de la transacción. Todos los bloques tienen el mismo tamaño, independientemente de cuánto se vendió.</p><p>Los tres años, tres zonas y seis categorías de NovaMarket producen 54 combinaciones. Cambia una selección para consultar otra celda. Pulsa Repetir para recorrer los filtros elegidos.</p><pre id="sql"></pre></details>
+<details><summary>Video · Hogar en la zona Centro durante 2024</summary><video aria-label="Cubo OLAP" poster="cubo.jpg" controls playsinline preload="none" src="Cubo-OLAP.mp4"></video></details><div class="extra"><a href="../galeria.html#v8">Ver en la galería</a> · <a href="../Inicio.html#lab">Todos los simuladores</a></div><footer><a href="../ruta/07.html">Volver al análisis OLAP</a><a href="../lab/estrella.html">Modelo estrella</a><a href="../datos/Inicio.html">Datos de NovaMarket</a></footer></main>
+<script>
+const $=s=>document.getElementById(s),data={"2023|Centro|Tecnolog\u00eda": [94, 16733200], "2023|Centro|Hogar": [54, 3662420], "2023|Centro|Accesorios": [133, 2924720], "2023|Centro|Oficina": [53, 2340510], "2023|Centro|Cuidado Personal": [65, 2753020], "2023|Centro|Deportes": [57, 5911550], "2023|Sur|Cuidado Personal": [19, 833750], "2023|Sur|Tecnolog\u00eda": [20, 3455920], "2023|Sur|Accesorios": [40, 878610], "2023|Sur|Deportes": [19, 1313760], "2023|Sur|Oficina": [12, 573480], "2023|Norte|Deportes": [12, 1299320], "2023|Norte|Tecnolog\u00eda": [8, 1537370], "2023|Norte|Oficina": [4, 225660], "2023|Norte|Cuidado Personal": [12, 476810], "2023|Norte|Accesorios": [16, 285540], "2023|Sur|Hogar": [18, 1031610], "2023|Norte|Hogar": [4, 263340], "2024|Centro|Oficina": [36, 1595220], "2024|Centro|Accesorios": [142, 3145460], "2024|Centro|Cuidado Personal": [108, 5534000], "2024|Centro|Deportes": [82, 7074890], "2024|Centro|Hogar": [72, 4652640], "2024|Centro|Tecnolog\u00eda": [113, 21416910], "2024|Sur|Hogar": [18, 929070], "2024|Sur|Tecnolog\u00eda": [29, 8162320], "2024|Sur|Accesorios": [39, 857560], "2024|Sur|Cuidado Personal": [26, 1227830], "2024|Sur|Deportes": [20, 1851170], "2024|Norte|Tecnolog\u00eda": [6, 1248380], "2024|Norte|Hogar": [7, 833780], "2024|Sur|Oficina": [15, 651080], "2024|Norte|Deportes": [12, 952980], "2024|Norte|Cuidado Personal": [11, 535800], "2024|Norte|Accesorios": [19, 413210], "2024|Norte|Oficina": [9, 623440], "2025|Centro|Accesorios": [153, 4290830], "2025|Sur|Oficina": [21, 1473940], "2025|Sur|Cuidado Personal": [31, 1595890], "2025|Sur|Accesorios": [53, 1489320], "2025|Sur|Deportes": [20, 1900800], "2025|Centro|Cuidado Personal": [118, 6800570], "2025|Centro|Deportes": [81, 9397150], "2025|Norte|Accesorios": [23, 566300], "2025|Norte|Deportes": [13, 1701220], "2025|Centro|Tecnolog\u00eda": [101, 21050430], "2025|Centro|Oficina": [58, 3023280], "2025|Centro|Hogar": [90, 4732920], "2025|Norte|Tecnolog\u00eda": [12, 2664180], "2025|Sur|Tecnolog\u00eda": [32, 7016140], "2025|Norte|Oficina": [5, 305340], "2025|Norte|Hogar": [10, 618430], "2025|Sur|Hogar": [15, 960200], "2025|Norte|Cuidado Personal": [10, 553760]},reduce=matchMedia('(prefers-reduced-motion: reduce)'),times=[0,3.3,6.7,10.4,14],clamp=x=>Math.min(1,Math.max(0,x)),fmt=x=>x.toLocaleString('es-CL');
+const axes=[['2023','2024','2025'],['Norte','Centro','Sur'],['Tecnología','Hogar','Oficina','Deportes','Accesorios','Cuidado Personal']],controls=['year','zone','cat'],cells=[],labels=[];
+let manual=false,t=0,running=false,start,idx,last=-1,raf,chosen;
+const pt=(x,y,z)=>[365+76*(x-y),55+32*(x+y)+44*z];
+function add(type,attrs,parent=$('cube')){
+ let e=document.createElementNS('http://www.w3.org/2000/svg',type);for(let k in attrs)e.setAttribute(k,attrs[k]);parent.appendChild(e);return e
+}
+function label(x,y,value,axis,index,anchor='middle'){
+ let e=add('text',{x,y,'text-anchor':anchor,'font-size':23,'font-weight':600,fill:'#d1dfec'});e.textContent=value;labels.push({e,axis,index})
+}
+function build(){
+ for(let z=5;z>=0;z--)for(let y=0;y<3;y++)for(let x=0;x<3;x++){
+ let g=add('g',{}),points=[[0,0,0],[1,0,0],[1,1,0],[0,1,0],[0,1,1],[1,1,1],[1,0,1]].map(a=>pt(x+.045+a[0]*.91,y+.045+a[1]*.91,z+.045+a[2]*.91).join(','));
+ [[0,1,2,3],[3,2,5,4],[2,1,6,5]].forEach(face=>add('polygon',{points:face.map(i=>points[i]).join(' '),stroke:'#0c2637','stroke-width':1},g));
+ cells.push({g,coords:[x,y,z]});
+ }
+ axes[0].forEach((v,i)=>label(395+i*76,49+i*32,v,0,i,'start'));
+ axes[1].forEach((v,i)=>label(335-i*76,49+i*32,v,1,i,'end'));
+ axes[2].forEach((v,i)=>label(124,180+i*44,v==='Cuidado Personal'?'Cuidado':v,2,i,'end'));
+ let cp=add('text',{x:124,y:423,'font-size':21,'text-anchor':'end',fill:'#d1dfec'});cp.textContent='Personal';labels.push({e:cp,axis:2,index:5});
+ controls.forEach((id,i)=>{$(id).innerHTML=axes[i].map(x=>'<option>'+x+'</option>').join('');$(id).selectedIndex=1;$(id).onchange=()=>{init();jump(4)}});
+}
+function init(){
+ chosen=controls.map(k=>$(k).value);
+ $('sql').textContent=`SELECT COUNT(*) AS lineas, SUM(f.importe) AS importe
+FROM FACT_VENTAS f
+JOIN DIM_CLIENTE c ON c.sk_cliente = f.sk_cliente
+JOIN DIM_PRODUCTO p ON p.sk_producto = f.sk_producto
+JOIN DIM_TIEMPO t ON t.sk_tiempo = f.sk_tiempo
+WHERE t.anio = ${chosen[0]}
+  AND c.zona = '${chosen[1]}'
+  AND p.categoria = '${chosen[2]}';`;
+ last=-1;render(t)
+}
+function render(sec){
+ t=Math.max(0,Math.min(18,sec));idx=times.filter(x=>x<=t).length-1;
+ const depth=Math.min(3,idx),[year,zone,cat]=chosen;
+ if(last!==idx){
+ last=idx;$('step').textContent='NOVAMARKET · 0'+(idx+1)+' / 05';
+ $('title').textContent=['Tres dimensiones, una medida','Tiempo · Elegimos el año '+year,'Geografía · Zona '+zone,'Producto · '+cat,'Una celda reúne las ventas seleccionadas'][idx];
+ $('note').textContent=['Cada bloque combina un año, una zona y una categoría.','Quedan las tres zonas y las seis categorías de '+year+'.','En la zona '+zone+' quedan seis categorías de producto.','El cruce de las tres dimensiones identifica una celda.',cat+' · Zona '+zone+' · '+year+' · Sumamos los importes de sus líneas.'][idx];
+ $('prev').disabled=idx===0;$('next').disabled=idx===4;
+ document.querySelectorAll('.item').forEach((el,i)=>{el.classList.toggle('active',i<depth);el.lastElementChild.textContent=i<depth?chosen[i]:['3 años','3 zonas','6 categorías'][i]});
+ let entries=Object.entries(data).filter(([k])=>chosen.slice(0,depth).every((v,i)=>k.split('|')[i]===v));
+ $('total').textContent=fmt(entries.reduce((s,[k,v])=>s+v[1],0));
+ $('count').textContent=entries.length+(entries.length===1?' celda':' celdas')+' · '+fmt(entries.reduce((s,[k,v])=>s+v[0],0))+' líneas';
+ if(idx===4)$('note').textContent=fmt(entries[0][1][0])+' líneas de '+cat+' en la zona '+zone+' suman '+fmt(entries[0][1][1])+' en '+year+'.';
+ labels.forEach(({e,axis,index})=>e.setAttribute('fill',axis>=depth?'#d1dfec':axes[axis][index]===chosen[axis]?'#ffc682':'#8298a9'));
+ }
+ let q=manual||reduce.matches?1:clamp((t-times[idx])/1.05);
+ for(let {g,coords} of cells){
+ let fail=coords.findIndex((v,i)=>i<depth&&axes[i][v]!==chosen[i]),off=fail>=0;
+ g.setAttribute('opacity',off?(fail===depth-1&&idx<4?1-q*.974:.026):1);
+ let colors=off||depth===0?['#77cdd9','#296481','#438dac']:depth===3?['#ffda94','#c76d32','#f79d50']:['#97f6d7','#22847c','#48b99e'];
+ [...g.children].forEach((f,j)=>f.setAttribute('fill',colors[j]));
+ }
+ $('seek').value=t
+}
+function pause(){running=false;cancelAnimationFrame(raf);$('go').textContent=reduce.matches?'Paso a paso':t>=18?'Ver de nuevo':t?'Continuar':'Ver demostración'}
+function jump(i){pause();manual=true;render(times[Math.max(0,Math.min(4,i))]);pause()}
+function tick(now){if(!running)return;render((now-start)/1000);if(t>=18)pause();else raf=requestAnimationFrame(tick)}
+function play(){if(running)return pause();if(reduce.matches)return jump((idx+1)%5);if(t>=18)t=0;else if(manual&&idx>0)t=times[idx]+1.1;manual=false;running=true;start=performance.now()-t*1000;$('go').textContent='Pausar';raf=requestAnimationFrame(tick)}
+$('go').onclick=play;$('next').onclick=()=>jump(idx+1);$('prev').onclick=()=>jump(idx-1);$('replay').onclick=()=>{jump(0);if(!reduce.matches)play()};$('seek').oninput=e=>{pause();manual=false;render(+e.target.value);pause()};$('reset').onclick=()=>jump(0);reduce.onchange=()=>jump(idx);build();init();pause();</script></html>

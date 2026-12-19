@@ -1,0 +1,29 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Automatización · BI Abierto</title><link rel="stylesheet" href="../portal.css"><script defer src="../portal.js"></script><body class="reader"><a class="skip" href="#main">Saltar al contenido</a><header><div class="wrap bar"><a class="brand" href="../Inicio.html"><svg width="35" height="32" viewBox="0 0 35 32" aria-hidden="true"><path fill="#6ff1c9" d="M0 17h8v15H0zM12 8h8v24h-8zM24 0h8v32h-8z"/></svg>BI Abierto</a><nav><a href="../Inicio.html#ruta">Ruta</a><a href="../Inicio.html#lab">Simuladores</a><a href="../galeria.html">Videos</a><a href="../Inicio.html#guias">Guías</a><a href="../biblioteca.html">Biblioteca</a><a href="../Inicio.html#proyectos">Proyectos</a><a href="../Inicio.html#recursos">Recursos</a></nav><a class="quiz" href="../retos/banco.html">Autoevaluación →</a></div></header><main id="main"><article><a href="../Inicio.html#ruta">← Ruta</a><h1 id="06--automatización">06 · Automatización</h1><details open><summary>Para practicar y profundizar</summary><ul><li><a href="../lab/cargas.html">Carga completa e incremental</a> · ¿Qué ocurre al procesar dos veces el mismo lote?</li><li><a href="../lab/upsert.html">Insertar o actualizar</a> · ¿Qué pasa si cambia una fila que ya existe?</li><li><a href="../biblioteca.html#b6">Material de lectura y apoyo</a></li></ul></details>
+<p>Parte de una carga comprobada.</p>
+<h2 id="qué-pasa-si-el-mismo-archivo-llega-dos-veces">¿Qué pasa si el
+mismo archivo llega dos veces?</h2>
+<p>Observa las dos cargas del laboratorio. Localiza la condición NOT
+EXISTS. Diseña un flujo que registre el archivo recibido, valide las
+columnas, procese altas y guarde cuántas filas aceptó o rechazó. Para
+practicar con eventos usa la guía de Power Automate.</p>
+<h2 id="recursos">Recursos</h2>
+<ul>
+<li><a href="../guias/etl-6.html">Cargas incrementales</a></li>
+<li><a href="../guias/etl-9.html">Flujos con Power Automate</a></li>
+<li><a href="../guias/etl-7.html">Servicios web con Pentaho</a></li>
+<li><a href="../guias/etl-8.html">Extracción web con Pentaho</a></li>
+<li><a href="../laboratorio.py">Laboratorio local</a> · ejecuta
+<code>python3 laboratorio.py</code> desde la carpeta principal.</li>
+</ul>
+<details>
+<summary>Comprobar mi resultado</summary>
+
+<p>La primera carga agrega 2.250 filas y la segunda cero. Este control
+cubre reenvíos idénticos. Si cambia el precio de una línea existente, el
+flujo necesita detectar y tratar la actualización.</p>
+</details>
+
+<p><a href="05.html">← Integración y ETL</a> · <a href="07.html">Análisis
+OLAP →</a></p>
+<p><a href="../Inicio.html">Volver al inicio</a></p>
+</article></main><footer class="wrap">Dr. Julio López Núñez <a href="../LICENSE">Licencia MIT</a> <a href="../CITATION.cff">Citación</a> <a href="https://doi.org/10.5281/zenodo.18967207">DOI →</a><a href="#main">Subir ↑</a></footer></body></html>

@@ -1,0 +1,370 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Agregaciones e indicadores · BI Abierto</title><link rel="stylesheet" href="../portal.css"><script defer src="../portal.js"></script><body class="reader"><a class="skip" href="#main">Saltar al contenido</a><header><div class="wrap bar"><a class="brand" href="../Inicio.html"><svg width="35" height="32" viewBox="0 0 35 32" aria-hidden="true"><path fill="#6ff1c9" d="M0 17h8v15H0zM12 8h8v24h-8zM24 0h8v32h-8z"/></svg>BI Abierto</a><nav><a href="../Inicio.html#ruta">Ruta</a><a href="../Inicio.html#lab">Simuladores</a><a href="../galeria.html">Videos</a><a href="../Inicio.html#guias">Guías</a><a href="../biblioteca.html">Biblioteca</a><a href="../Inicio.html#proyectos">Proyectos</a><a href="../Inicio.html#recursos">Recursos</a></nav><a class="quiz" href="../retos/banco.html">Autoevaluación →</a></div></header><main id="main"><article><a href="../Inicio.html#guias">← Guías</a><h1 id="agregaciones-e-indicadores">Agregaciones e indicadores</h1><p>Explora en BI Visual Lab · <a href="../lab/group.html">GROUP BY</a> · <a href="../lab/filtros.html">WHERE y HAVING</a> · <a href="../lab/promedio.html">Ticket medio</a></p><details><summary>Secciones de la guía</summary><a class="toc" href="#2-funciones-de-agregación">2. Funciones de agregación</a><a class="toc" href="#3-count">3. COUNT</a><a class="toc" href="#4-sum">4. SUM</a><a class="toc" href="#5-avg-min-y-max">5. AVG, MIN y MAX</a><a class="toc" href="#6-group-by">6. GROUP BY</a><a class="toc" href="#7-group-by--order-by">7. GROUP BY + ORDER BY</a><a class="toc" href="#8-where-vs-having">8. WHERE vs HAVING</a><a class="toc" href="#taller-práctico">Taller práctico</a><a class="toc" href="#nivel-1--agregaciones-básicas">Nivel 1 — Agregaciones
+básicas</a><a class="toc" href="#nivel-2--indicadores-sobre-transacciones">Nivel 2 — Indicadores
+sobre transacciones</a><a class="toc" href="#nivel-3--group-by">Nivel 3 — GROUP BY</a><a class="toc" href="#nivel-4--rankings">Nivel 4 — Rankings</a><a class="toc" href="#nivel-5--indicadores-por-categoría">Nivel 5 — Indicadores por
+categoría</a><a class="toc" href="#nivel-6--having">Nivel 6 — HAVING</a><a class="toc" href="#desafío">Desafío</a><a class="toc" href="#producto-de-la-práctica">Producto de la práctica</a><a class="toc" href="#cierre">Cierre</a></details>
+<h3 id="1-de-registros-a-información">1. De registros a información</h3>
+<p>Partir de una consulta con JOIN:</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> c.nombre <span class="kw">AS</span> cliente,</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>       v.id_venta,</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>       p.nombre <span class="kw">AS</span> producto,</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>       dv.cantidad,</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>       dv.precio_unitario</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> clientes c</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="kw">INNER</span> <span class="kw">JOIN</span> ventas v</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    <span class="kw">ON</span> c.id_cliente <span class="op">=</span> v.id_cliente</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="kw">INNER</span> <span class="kw">JOIN</span> detalle_ventas dv</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    <span class="kw">ON</span> v.id_venta <span class="op">=</span> dv.id_venta</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="kw">INNER</span> <span class="kw">JOIN</span> productos p</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    <span class="kw">ON</span> dv.id_producto <span class="op">=</span> p.id_producto;</span></code></pre></div>
+<p>Supongamos que devuelve cientos o miles de registros.</p>
+<p>La consulta es correcta.</p>
+<p>Pero ahora la gerencia pregunta:</p>
+<blockquote>
+<p>¿Cuántas ventas tenemos?</p>
+</blockquote>
+<blockquote>
+<p>¿Cuántas unidades hemos vendido?</p>
+</blockquote>
+<blockquote>
+<p>¿Cuánto dinero hemos generado?</p>
+</blockquote>
+<blockquote>
+<p>¿Qué producto genera mayores ingresos?</p>
+</blockquote>
+<p>Ya no necesitamos observar cada registro individual.</p>
+<p>Necesitamos <strong>resumir los datos</strong>.</p>
+<hr />
+<h1 id="2-funciones-de-agregación">2. Funciones de agregación</h1>
+<table>
+<thead>
+<tr class="header">
+<th>Función</th>
+<th>Pregunta que permite responder</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>COUNT()</code></td>
+<td>¿Cuántos?</td>
+</tr>
+<tr class="even">
+<td><code>SUM()</code></td>
+<td>¿Cuánto en total?</td>
+</tr>
+<tr class="odd">
+<td><code>AVG()</code></td>
+<td>¿Cuál es el promedio?</td>
+</tr>
+<tr class="even">
+<td><code>MIN()</code></td>
+<td>¿Cuál es el menor?</td>
+</tr>
+<tr class="odd">
+<td><code>MAX()</code></td>
+<td>¿Cuál es el mayor?</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h1 id="3-count">3. COUNT</h1>
+<p>Primera pregunta:</p>
+<blockquote>
+<p>¿Cuántos clientes tenemos?</p>
+</blockquote>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="kw">AS</span> total_clientes</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> clientes;</span></code></pre></div>
+<p>Luego:</p>
+<blockquote>
+<p>¿Cuántas ventas existen?</p>
+</blockquote>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="kw">AS</span> total_ventas</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> ventas;</span></code></pre></div>
+<p>El concepto de <strong>alias de columna</strong> como parte habitual
+de los indicadores.</p>
+<hr />
+<h1 id="4-sum">4. SUM</h1>
+<p>Ahora:</p>
+<blockquote>
+<p>¿Cuántas unidades hemos vendido?</p>
+</blockquote>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="fu">SUM</span>(cantidad) <span class="kw">AS</span> unidades_vendidas</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> detalle_ventas;</span></code></pre></div>
+<p>Pero una pregunta más interesante es:</p>
+<blockquote>
+<p>¿Cuánto dinero representan esas ventas?</p>
+</blockquote>
+<p>Cada línea contiene:</p>
+<pre class="text"><code>cantidad × precio_unitario</code></pre>
+<p>Por tanto:</p>
+<div class="sourceCode" id="cb6"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="fu">SUM</span>(cantidad <span class="op">*</span> precio_unitario) <span class="kw">AS</span> ingresos_totales</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> detalle_ventas;</span></code></pre></div>
+<hr />
+<h1 id="5-avg-min-y-max">5. AVG, MIN y MAX</h1>
+<div class="sourceCode" id="cb7"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="fu">AVG</span>(precio) <span class="kw">AS</span> precio_promedio,</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>       <span class="fu">MIN</span>(precio) <span class="kw">AS</span> precio_minimo,</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>       <span class="fu">MAX</span>(precio) <span class="kw">AS</span> precio_maximo</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> productos;</span></code></pre></div>
+<p>Esta única consulta permite introducir simultáneamente tres medidas
+descriptivas.</p>
+<blockquote>
+<p>Una agregación debe responder una pregunta que tenga sentido.</p>
+</blockquote>
+<p>SQL puede calcular muchas cosas; eso no significa que todas tengan
+valor analítico.</p>
+<hr />
+<h1 id="6-group-by">6. GROUP BY</h1>
+<p>Sabemos calcular:</p>
+<div class="sourceCode" id="cb8"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="fu">SUM</span>(cantidad <span class="op">*</span> precio_unitario)</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> detalle_ventas;</span></code></pre></div>
+<p>Esto responde:</p>
+<blockquote>
+<p>¿Cuánto vendimos en total?</p>
+</blockquote>
+<p>Pero queremos:</p>
+<blockquote>
+<p>¿Cuánto vendimos <strong>por producto</strong>?</p>
+</blockquote>
+<p>Necesitamos agrupar.</p>
+<div class="sourceCode" id="cb9"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> id_producto,</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>       <span class="fu">SUM</span>(cantidad <span class="op">*</span> precio_unitario) <span class="kw">AS</span> ingresos</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> detalle_ventas</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> id_producto;</span></code></pre></div>
+<p>Resultado conceptual:</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: right;">id_producto</th>
+<th style="text-align: right;">ingresos</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1.450.000</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">820.000</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">375.000</td>
+</tr>
+</tbody>
+</table>
+<p>Pero el usuario no quiere <code>id_producto</code>.</p>
+<p>Quiere el nombre.</p>
+<p>Entonces recuperamos JOIN:</p>
+<div class="sourceCode" id="cb10"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> p.nombre <span class="kw">AS</span> producto,</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>       <span class="fu">SUM</span>(dv.cantidad <span class="op">*</span> dv.precio_unitario) <span class="kw">AS</span> ingresos</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> detalle_ventas dv</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="kw">INNER</span> <span class="kw">JOIN</span> productos p</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>    <span class="kw">ON</span> dv.id_producto <span class="op">=</span> p.id_producto</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> p.nombre;</span></code></pre></div>
+<hr />
+<h1 id="7-group-by--order-by">7. GROUP BY + ORDER BY</h1>
+<p>La gerencia pregunta:</p>
+<blockquote>
+<p>¿Cuál producto genera mayores ingresos?</p>
+</blockquote>
+<div class="sourceCode" id="cb11"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> p.nombre <span class="kw">AS</span> producto,</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>       <span class="fu">SUM</span>(dv.cantidad <span class="op">*</span> dv.precio_unitario) <span class="kw">AS</span> ingresos</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> detalle_ventas dv</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="kw">INNER</span> <span class="kw">JOIN</span> productos p</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>    <span class="kw">ON</span> dv.id_producto <span class="op">=</span> p.id_producto</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> p.nombre</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> ingresos <span class="kw">DESC</span>;</span></code></pre></div>
+<hr />
+<h1 id="8-where-vs-having">8. WHERE vs HAVING</h1>
+<p>Tenemos:</p>
+<div class="sourceCode" id="cb12"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> p.categoria,</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>       <span class="fu">SUM</span>(dv.cantidad <span class="op">*</span> dv.precio_unitario) <span class="kw">AS</span> ingresos</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> detalle_ventas dv</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="kw">INNER</span> <span class="kw">JOIN</span> productos p</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>    <span class="kw">ON</span> dv.id_producto <span class="op">=</span> p.id_producto</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> p.categoria;</span></code></pre></div>
+<p>Ahora queremos:</p>
+<blockquote>
+<p>Mostrar solamente categorías cuyos ingresos superen $500.000.</p>
+</blockquote>
+<div class="sourceCode" id="cb13"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> p.categoria,</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>       <span class="fu">SUM</span>(dv.cantidad <span class="op">*</span> dv.precio_unitario) <span class="kw">AS</span> ingresos</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> detalle_ventas dv</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="kw">INNER</span> <span class="kw">JOIN</span> productos p</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>    <span class="kw">ON</span> dv.id_producto <span class="op">=</span> p.id_producto</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> p.categoria</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a><span class="kw">HAVING</span> <span class="fu">SUM</span>(dv.cantidad <span class="op">*</span> dv.precio_unitario) <span class="op">&gt;</span> <span class="dv">500000</span>;</span></code></pre></div>
+<p>Diferencia esencial:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Cláusula</th>
+<th>Filtra</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>WHERE</code></td>
+<td>registros antes de agrupar</td>
+</tr>
+<tr class="even">
+<td><code>HAVING</code></td>
+<td>grupos después de agregar</td>
+</tr>
+</tbody>
+</table>
+<h1 id="taller-práctico">Taller práctico</h1>
+<h2 id="nivel-1--agregaciones-básicas">Nivel 1 — Agregaciones
+básicas</h2>
+<p>Construir consultas para determinar:</p>
+<ol type="1">
+<li>cantidad total de clientes;</li>
+<li>cantidad total de productos;</li>
+<li>cantidad total de ventas;</li>
+<li>precio promedio de los productos;</li>
+<li>precio mínimo y máximo registrado.</li>
+</ol>
+<hr />
+<h1 id="nivel-2--indicadores-sobre-transacciones">Nivel 2 — Indicadores
+sobre transacciones</h1>
+<h3 id="ejercicio-1">Ejercicio 1</h3>
+<p>Determinar la cantidad total de unidades vendidas.</p>
+<h3 id="ejercicio-2">Ejercicio 2</h3>
+<p>Determinar los ingresos totales generados.</p>
+<h3 id="ejercicio-3">Ejercicio 3</h3>
+<p>Determinar el precio unitario promedio de los productos vendidos.</p>
+<hr />
+<h1 id="nivel-3--group-by">Nivel 3 — GROUP BY</h1>
+<h3 id="ejercicio-4">Ejercicio 4</h3>
+<p>Cantidad de ventas realizadas por cliente.</p>
+<h3 id="ejercicio-5">Ejercicio 5</h3>
+<p>Cantidad de unidades vendidas por producto.</p>
+<h3 id="ejercicio-6">Ejercicio 6</h3>
+<p>Ingresos generados por producto.</p>
+<hr />
+<h1 id="nivel-4--rankings">Nivel 4 — Rankings</h1>
+<h3 id="ejercicio-7">Ejercicio 7</h3>
+<p>Construir un ranking de productos desde el que genera mayores
+ingresos hasta el que genera menos.</p>
+<p>Resultado:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Producto</th>
+<th style="text-align: right;">Ingresos</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Notebook</td>
+<td style="text-align: right;">...</td>
+</tr>
+<tr class="even">
+<td>Monitor</td>
+<td style="text-align: right;">...</td>
+</tr>
+<tr class="odd">
+<td>Mouse</td>
+<td style="text-align: right;">...</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ejercicio-8">Ejercicio 8</h3>
+<p>Construir un ranking de clientes según el monto total comprado.</p>
+<hr />
+<h1 id="nivel-5--indicadores-por-categoría">Nivel 5 — Indicadores por
+categoría</h1>
+<p>Generar un reporte que muestre:</p>
+<ul>
+<li>categoría;</li>
+<li>unidades vendidas;</li>
+<li>ingresos generados;</li>
+<li>precio promedio de venta.</li>
+</ul>
+<p>Resultado conceptual:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Categoría</th>
+<th style="text-align: right;">Unidades</th>
+<th style="text-align: right;">Ingresos</th>
+<th style="text-align: right;">Precio promedio</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Tecnología</td>
+<td style="text-align: right;">...</td>
+<td style="text-align: right;">...</td>
+<td style="text-align: right;">...</td>
+</tr>
+<tr class="even">
+<td>Accesorios</td>
+<td style="text-align: right;">...</td>
+<td style="text-align: right;">...</td>
+<td style="text-align: right;">...</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h1 id="nivel-6--having">Nivel 6 — HAVING</h1>
+<p>A partir del reporte anterior:</p>
+<blockquote>
+<p>Mostrar solamente las categorías cuyos ingresos superen un
+determinado monto.</p>
+</blockquote>
+<hr />
+<h1 id="desafío">Desafío</h1>
+<blockquote>
+<p><strong>La gerencia comercial solicita identificar los cinco
+productos que generan mayores ingresos. El reporte debe mostrar el
+nombre del producto, su categoría, la cantidad total de unidades
+vendidas y los ingresos generados, ordenados desde el producto con mayor
+ingreso.</strong></p>
+</blockquote>
+<p>Determina:</p>
+<ul>
+<li>tablas;</li>
+<li>relaciones;</li>
+<li>agregaciones;</li>
+<li>agrupamientos;</li>
+<li>ordenamiento.</li>
+</ul>
+<h1 id="producto-de-la-práctica">Producto de la práctica</h1>
+<p>Al finalizar, comprueba que tienes:</p>
+<p><strong><code>04_indicadores_comerciales.sql</code></strong></p>
+<p>que incluya evidencia de:</p>
+<pre class="text"><code>COUNT
+SUM
+AVG
+MIN
+MAX
+GROUP BY
+HAVING
+ORDER BY
+JOIN + agregaciones</code></pre>
+<h1 id="cierre">Cierre</h1>
+<h3 id="registro-individual">Registro individual</h3>
+<pre class="text"><code>Ana → Venta 101 → Notebook → 1 → $699.990</code></pre>
+<h3 id="agregación">Agregación</h3>
+<pre class="text"><code>SUM(cantidad × precio)</code></pre>
+<h3 id="agrupamiento">Agrupamiento</h3>
+<pre class="text"><code>GROUP BY producto</code></pre>
+<h3 id="indicador">Indicador</h3>
+<pre class="text"><code>Ingresos por producto</code></pre>
+<h3 id="decisión">Decisión</h3>
+<pre class="text"><code>¿Qué productos generan mayores ingresos?</code></pre>
+<p><a href="../Inicio.html">Volver al inicio</a></p>
+</article></main><footer class="wrap">Dr. Julio López Núñez <a href="../LICENSE">Licencia MIT</a> <a href="../CITATION.cff">Citación</a> <a href="https://doi.org/10.5281/zenodo.18967207">DOI →</a><a href="#main">Subir ↑</a></footer></body></html>

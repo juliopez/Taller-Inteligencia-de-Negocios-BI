@@ -1,0 +1,193 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Calcular columnas derivadas · BI Abierto</title><link rel="stylesheet" href="../portal.css"><script defer src="../portal.js"></script><body class="reader"><a class="skip" href="#main">Saltar al contenido</a><header><div class="wrap bar"><a class="brand" href="../Inicio.html"><svg width="35" height="32" viewBox="0 0 35 32" aria-hidden="true"><path fill="#6ff1c9" d="M0 17h8v15H0zM12 8h8v24h-8zM24 0h8v32h-8z"/></svg>BI Abierto</a><nav><a href="../Inicio.html#ruta">Ruta</a><a href="../Inicio.html#lab">Simuladores</a><a href="../galeria.html">Videos</a><a href="../Inicio.html#guias">Guías</a><a href="../biblioteca.html">Biblioteca</a><a href="../Inicio.html#proyectos">Proyectos</a><a href="../Inicio.html#recursos">Recursos</a></nav><a class="quiz" href="../retos/banco.html">Autoevaluación →</a></div></header><main id="main"><article><a href="../Inicio.html#guias">← Guías</a><h1 id="calcular-columnas-derivadas">Calcular columnas derivadas</h1><details><summary>Secciones de la guía</summary><a class="toc" href="#1-introducción-el-verdadero-valor-del-etl">1. Introducción: El
+verdadero valor del ETL</a><a class="toc" href="#2-problema-real-datos-correctos-pero-no-útiles">2. Problema
+real: datos correctos, pero no útiles</a><a class="toc" href="#3-la-transformación-como-solución">3. La transformación como
+solución</a><a class="toc" href="#4-ssis-como-herramienta-de-transformación">4. SSIS como
+herramienta de transformación</a><a class="toc" href="#5-caso-práctico-construcción-de-atributos-analíticos">5. Caso
+práctico: construcción de atributos analíticos</a><a class="toc" href="#6-aspectos-técnicos-relevantes-clave-conceptual">6. Aspectos
+técnicos relevantes (clave conceptual)</a><a class="toc" href="#7-reflexión-crítica-por-qué-esto-es-importante-en-bi">7.
+Reflexión crítica: ¿por qué esto es importante en BI?</a><a class="toc" href="#8-conexión-con-el-proyecto-de-la-ruta">8. Conexión con el
+proyecto de la ruta</a><a class="toc" href="#9-cierre">9. Cierre</a></details>
+<h1
+id="transformación-de-datos-en-etl-ssis--columnas-derivadas">TRANSFORMACIÓN
+DE DATOS EN ETL (SSIS – COLUMNAS DERIVADAS)</h1>
+<h2 id="1-introducción-el-verdadero-valor-del-etl">1. Introducción: El
+verdadero valor del ETL</h2>
+<p>En la práctica anterior trabajamos un proceso básico de extracción y
+carga de datos. En ese contexto, vimos cómo es posible mover datos desde
+una fuente hacia un destino, lo que en muchos casos se denomina un
+proceso E-L.</p>
+<p>Sin embargo, en entornos reales de Business Intelligence, este tipo
+de procesos es insuficiente. Las organizaciones no necesitan únicamente
+trasladar datos, sino <strong>transformarlos</strong> para que estos
+tengan sentido analítico.</p>
+<p>Aquí es donde aparece el componente más importante del ETL: la
+<strong>Transformación</strong>.</p>
+<p>Transformar datos implica tomar datos crudos, generalmente
+provenientes de sistemas operacionales, y convertirlos en información
+útil, coherente y preparada para el análisis.</p>
+<hr />
+<h2 id="2-problema-real-datos-correctos-pero-no-útiles">2. Problema
+real: datos correctos, pero no útiles</h2>
+<p>Uno de los errores más comunes al trabajar con datos es asumir que si
+los datos están completos, entonces están listos para ser utilizados.
+Esto no es necesariamente cierto.</p>
+<p>Por ejemplo, consideremos los siguientes campos en una base de
+datos:</p>
+<ul>
+<li>Nombre</li>
+<li>Apellido</li>
+<li>Dirección</li>
+<li>Código Postal</li>
+<li>País</li>
+</ul>
+<p>Desde una perspectiva transaccional, estos datos son correctos y
+cumplen su función. Sin embargo, desde una perspectiva analítica, pueden
+presentar problemas:</p>
+<ul>
+<li>No existe un campo unificado de identificación (ej: nombre
+completo)</li>
+<li>La dirección está fragmentada</li>
+<li>La estructura no facilita visualización ni reporte</li>
+</ul>
+<p>En otras palabras, <strong>los datos existen, pero no están diseñados
+para responder preguntas</strong>.</p>
+<hr />
+<h2 id="3-la-transformación-como-solución">3. La transformación como
+solución</h2>
+<p>La transformación de datos busca resolver este problema mediante la
+creación de nuevas estructuras a partir de los datos existentes.</p>
+<p>En esta práctica trabajaremos con una de las transformaciones más
+comunes en ETL: la creación de <strong>columnas derivadas</strong>.</p>
+<p>Una columna derivada es un nuevo atributo que se genera a partir de
+uno o más campos existentes, utilizando reglas o expresiones.</p>
+<p>Este tipo de transformación es fundamental porque:</p>
+<ul>
+<li>Mejora la legibilidad de los datos</li>
+<li>Facilita el análisis</li>
+<li>Reduce la complejidad en etapas posteriores (modelo dimensional,
+dashboards)</li>
+</ul>
+<hr />
+<h2 id="4-ssis-como-herramienta-de-transformación">4. SSIS como
+herramienta de transformación</h2>
+<p>En el contexto de esta práctica utilizaremos SQL Server Integration
+Services (SSIS), una herramienta que permite diseñar procesos ETL de
+manera visual.</p>
+<p>Dentro de SSIS, existen múltiples componentes de transformación. Uno
+de los más utilizados es el componente:</p>
+<p><strong>Derived Column (Columna Derivada)</strong></p>
+<p>Este componente permite:</p>
+<ul>
+<li>Crear nuevas columnas</li>
+<li>Modificar columnas existentes</li>
+<li>Aplicar expresiones sobre los datos</li>
+</ul>
+<hr />
+<h2 id="5-caso-práctico-construcción-de-atributos-analíticos">5. Caso
+práctico: construcción de atributos analíticos</h2>
+<p>Trabaja con dos ejemplos fundamentales.</p>
+<hr />
+<h3 id="51-concatenación-de-nombres">5.1 Concatenación de nombres</h3>
+<p>Problema: Los datos están separados en:</p>
+<ul>
+<li>Nombre</li>
+<li>Apellido</li>
+</ul>
+<p>Desde el punto de vista analítico, muchas veces se requiere un único
+campo:</p>
+<p><span
+class="math display"><em>N</em><em>o</em><em>m</em><em>b</em><em>r</em><em>e</em> <em>C</em><em>o</em><em>m</em><em>p</em><em>l</em><em>e</em><em>t</em><em>o</em></span>
+Solución:</p>
+<p>A través de una columna derivada, se construye una expresión que
+concatena ambos campos.</p>
+<p>Conceptualmente:</p>
+<pre><code>Nombre + &quot; &quot; + Apellido</code></pre>
+<p>Resultado:</p>
+<ul>
+<li>Se obtiene un nuevo atributo más útil para reportes</li>
+<li>Se mejora la interpretación de los datos</li>
+</ul>
+<hr />
+<h3 id="52-construcción-de-dirección-completa">5.2 Construcción de
+dirección completa</h3>
+<p>Problema: La dirección está fragmentada en múltiples campos:</p>
+<ul>
+<li>Dirección</li>
+<li>Código Postal</li>
+<li>País</li>
+</ul>
+<p>Esto dificulta su uso en análisis o visualización.</p>
+<p>Solución:</p>
+<p>Se crea una nueva columna:</p>
+<p><span
+class="math display"><em>D</em><em>i</em><em>r</em><em>e</em><em>c</em><em>c</em><em>i</em><em>ó</em><em>n</em> <em>C</em><em>o</em><em>m</em><em>p</em><em>l</em><em>e</em><em>t</em><em>a</em></span>
+A partir de una expresión que integra los distintos campos.</p>
+<p>Ejemplo conceptual:</p>
+<pre><code>Dirección + &quot;, &quot; + Código Postal + &quot;, &quot; + País</code></pre>
+<p>Resultado:</p>
+<ul>
+<li>Se genera un atributo más interpretable</li>
+<li>Se facilita su uso en reportes o dashboards</li>
+</ul>
+<hr />
+<h2 id="6-aspectos-técnicos-relevantes-clave-conceptual">6. Aspectos
+técnicos relevantes (clave conceptual)</h2>
+<p>Durante el proceso de transformación, SSIS realiza automáticamente
+ciertas tareas que es importante comprender:</p>
+<h3 id="-tipo-de-dato">✔ Tipo de dato</h3>
+<p>El sistema infiere el tipo de dato de la nueva columna en función de
+la expresión utilizada.</p>
+<h3 id="-longitud-de-campo">✔ Longitud de campo</h3>
+<p>La longitud del nuevo atributo también es calculada
+automáticamente.</p>
+<p>Esto es importante porque:</p>
+<ul>
+<li>evita errores de truncamiento</li>
+<li>garantiza consistencia en el flujo de datos</li>
+</ul>
+<hr />
+<h2 id="7-reflexión-crítica-por-qué-esto-es-importante-en-bi">7.
+Reflexión crítica: ¿por qué esto es importante en BI?</h2>
+<p>La transformación de datos no es un detalle técnico menor. Es una
+etapa central en cualquier proyecto de Business Intelligence.</p>
+<p>Sin una adecuada transformación:</p>
+<ul>
+<li>Los datos pueden ser difíciles de interpretar</li>
+<li>Se generan inconsistencias en reportes</li>
+<li>Se traslada complejidad a capas posteriores</li>
+</ul>
+<p>En cambio, cuando la transformación está bien diseñada:</p>
+<ul>
+<li>El modelo dimensional es más limpio</li>
+<li>Los dashboards son más claros</li>
+<li>El análisis es más eficiente</li>
+</ul>
+<hr />
+<h2 id="8-conexión-con-el-proyecto-de-la-ruta">8. Conexión con el
+proyecto de la ruta</h2>
+<p>Lo que estamos viendo en esta práctica tiene una relación directa con
+el proyecto que están desarrollando.</p>
+<p>En particular:</p>
+<ul>
+<li>Las decisiones que tomen hoy sobre los datos</li>
+<li>Cómo interpretan los atributos</li>
+<li>Qué campos consideran relevantes</li>
+</ul>
+<p>influirán directamente en:</p>
+<ul>
+<li>la definición del hecho</li>
+<li>la construcción de dimensiones</li>
+<li>la calidad del modelo dimensional</li>
+</ul>
+<hr />
+<h2 id="9-cierre">9. Cierre</h2>
+<p>En esta práctica hemos pasado desde un enfoque básico de ETL hacia
+una etapa más avanzada, donde los datos no solo se mueven, sino que se
+transforman para generar valor.</p>
+<p>El objetivo no es solo aprender a usar una herramienta, sino
+comprender que <strong>los datos deben ser diseñados para el
+análisis</strong>, y que esta responsabilidad recae principalmente en la
+etapa de transformación.</p>
+<hr />
+<p><a href="../Inicio.html">Volver al inicio</a></p>
+</article></main><footer class="wrap">Dr. Julio López Núñez <a href="../LICENSE">Licencia MIT</a> <a href="../CITATION.cff">Citación</a> <a href="https://doi.org/10.5281/zenodo.18967207">DOI →</a><a href="#main">Subir ↑</a></footer></body></html>

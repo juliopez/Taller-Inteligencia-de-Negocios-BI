@@ -1,0 +1,461 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Diseñar un almacén de datos · BI Abierto</title><link rel="stylesheet" href="../portal.css"><script defer src="../portal.js"></script><body class="reader"><a class="skip" href="#main">Saltar al contenido</a><header><div class="wrap bar"><a class="brand" href="../Inicio.html"><svg width="35" height="32" viewBox="0 0 35 32" aria-hidden="true"><path fill="#6ff1c9" d="M0 17h8v15H0zM12 8h8v24h-8zM24 0h8v32h-8z"/></svg>BI Abierto</a><nav><a href="../Inicio.html#ruta">Ruta</a><a href="../Inicio.html#lab">Simuladores</a><a href="../galeria.html">Videos</a><a href="../Inicio.html#guias">Guías</a><a href="../biblioteca.html">Biblioteca</a><a href="../Inicio.html#proyectos">Proyectos</a><a href="../Inicio.html#recursos">Recursos</a></nav><a class="quiz" href="../retos/banco.html">Autoevaluación →</a></div></header><main id="main"><article><a href="../Inicio.html#guias">← Guías</a><h1 id="diseñar-un-almacén-de-datos">Diseñar un almacén de datos</h1><blockquote>El esquema conceptual utiliza ID de origen. En el script físico creacion_dw.sql las relaciones usan sk_cliente, sk_producto y sk_tiempo. La línea se identifica mediante id_detalle_origen.</blockquote><p>Explora en BI Visual Lab · <a href="../lab/estrella.html">Modelo estrella</a> · <a href="../lab/grano.html">Granularidad</a></p><details><summary>Secciones de la guía</summary><a class="toc" href="#1-nuestro-modelo-funciona">1. Nuestro modelo funciona</a><a class="toc" href="#2-operar-y-analizar-no-son-exactamente-lo-mismo">2. Operar y
+analizar no son exactamente lo mismo</a><a class="toc" href="#3-oltp-y-data-warehouse">3. OLTP y Data Warehouse</a><a class="toc" href="#4-del-modelo-relacional-al-modelo-dimensional">4. Del modelo
+relacional al modelo dimensional</a><a class="toc" href="#5-qué-es-un-hecho">5. ¿Qué es un hecho?</a><a class="toc" href="#6-qué-es-una-medida">6. ¿Qué es una medida?</a><a class="toc" href="#7-qué-es-una-dimensión">7. ¿Qué es una dimensión?</a><a class="toc" href="#8-granularidad">8. Granularidad</a><a class="toc" href="#9-esquema-estrella">9. Esquema estrella</a><a class="toc" href="#10-por-qué-dim_tiempo">10. ¿Por qué DIM_TIEMPO?</a><a class="toc" href="#11-estrella-vs-copo-de-nieve">11. Estrella vs copo de nieve</a><a class="toc" href="#taller-práctico">Taller práctico</a><a class="toc" href="#etapa-1">Etapa 1</a><a class="toc" href="#etapa-2--identificar-el-proceso-de-negocio">Etapa 2 —
+Identificar el proceso de negocio</a><a class="toc" href="#etapa-3--definir-la-granularidad">Etapa 3 — Definir la
+granularidad</a><a class="toc" href="#etapa-4--identificar-medidas">Etapa 4 — Identificar medidas</a><a class="toc" href="#etapa-5--identificar-dimensiones">Etapa 5 — Identificar
+dimensiones</a><a class="toc" href="#etapa-6--construcción-del-modelo-estrella">Etapa 6 —
+Construcción del modelo estrella</a><a class="toc" href="#etapa-7--validación-mediante-preguntas">Etapa 7 — Validación
+mediante preguntas</a><a class="toc" href="#etapa-8--estrella-vs-snowflake">Etapa 8 — Estrella vs
+snowflake</a><a class="toc" href="#desafío-final">Desafío final</a><a class="toc" href="#producto-de-la-práctica">Producto de la práctica</a><a class="toc" href="#cierre">Cierre</a></details>
+<h2 id="1-nuestro-modelo-funciona">1. Nuestro modelo funciona</h2>
+<pre class="text"><code>CLIENTES
+   │
+   ▼
+VENTAS
+   │
+   ▼
+DETALLE_VENTAS
+   │
+   ▼
+PRODUCTOS</code></pre>
+<p>Podemos:</p>
+<ul>
+<li>registrar clientes;</li>
+<li>registrar productos;</li>
+<li>almacenar ventas;</li>
+<li>consultar transacciones;</li>
+<li>construir indicadores.</li>
+</ul>
+<p>Por tanto:</p>
+<blockquote>
+<p><strong>¿Qué problema tenemos?</strong></p>
+</blockquote>
+<p>En principio, ninguno.</p>
+<p>El modelo funciona correctamente para el propósito para el cual fue
+diseñado.</p>
+<p>Y ese punto es fundamental.</p>
+<p><strong>No introducimos Data Warehouse porque el modelo relacional
+esté "mal".</strong></p>
+<p>Introducimos Data Warehouse porque aparece <strong>otro
+propósito</strong>.</p>
+<hr />
+<h1 id="2-operar-y-analizar-no-son-exactamente-lo-mismo">2. Operar y
+analizar no son exactamente lo mismo</h1>
+<p>Nuestro sistema responde muy bien preguntas operacionales:</p>
+<blockquote>
+<p>¿Qué compró el cliente 15?</p>
+</blockquote>
+<blockquote>
+<p>¿Qué productos pertenecen a la venta 203?</p>
+</blockquote>
+<blockquote>
+<p>¿Cuál es el stock actual del producto 8?</p>
+</blockquote>
+<p>Pero imaginemos que la empresa crece.</p>
+<p>Ahora la gerencia solicita:</p>
+<blockquote>
+<p>¿Cómo han evolucionado las ventas durante los últimos cinco años?</p>
+</blockquote>
+<blockquote>
+<p>¿Qué categorías crecen más?</p>
+</blockquote>
+<blockquote>
+<p>¿Qué meses presentan mayores ingresos?</p>
+</blockquote>
+<blockquote>
+<p>¿Qué ciudades concentran nuestras ventas?</p>
+</blockquote>
+<blockquote>
+<p>¿Cómo se comportan las categorías por período y ubicación?</p>
+</blockquote>
+<p>La necesidad ha cambiado.</p>
+<p>Visualmente:</p>
+<pre class="text"><code>SISTEMA OPERACIONAL
+Registrar lo que ocurre
+        ↓
+CLIENTES
+PRODUCTOS
+VENTAS
+DETALLE</code></pre>
+<p>frente a:</p>
+<pre class="text"><code>SISTEMA ANALÍTICO
+Comprender lo que ocurrió
+        ↓
+Tiempo
+Cliente
+Producto
+Ubicación
+Ventas</code></pre>
+<hr />
+<h1 id="3-oltp-y-data-warehouse">3. OLTP y Data Warehouse</h1>
+<table>
+<thead>
+<tr class="header">
+<th>Base operacional</th>
+<th>Data Warehouse</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Orientada a transacciones</td>
+<td>Orientado al análisis</td>
+</tr>
+<tr class="even">
+<td>Estado actual</td>
+<td>Información histórica</td>
+</tr>
+<tr class="odd">
+<td>Muchas operaciones INSERT/UPDATE</td>
+<td>Principalmente consultas</td>
+</tr>
+<tr class="even">
+<td>Modelo normalizado</td>
+<td>Modelo dimensional</td>
+</tr>
+<tr class="odd">
+<td>Procesos operacionales</td>
+<td>Toma de decisiones</td>
+</tr>
+<tr class="even">
+<td>Consultas específicas</td>
+<td>Análisis agregado</td>
+</tr>
+</tbody>
+</table>
+<p>Una precisión importante:</p>
+<blockquote>
+<p><strong>Un Data Warehouse no reemplaza necesariamente la base
+operacional.</strong></p>
+</blockquote>
+<p>Ambos cumplen funciones distintas.</p>
+<hr />
+<h1 id="4-del-modelo-relacional-al-modelo-dimensional">4. Del modelo
+relacional al modelo dimensional</h1>
+<p>Presentar el cambio:</p>
+<h3 id="modelo-operacional">Modelo operacional</h3>
+<pre class="text"><code>CLIENTES
+VENTAS
+DETALLE_VENTAS
+PRODUCTOS</code></pre>
+<h3 id="modelo-dimensional">Modelo dimensional</h3>
+<img alt="Organización del almacén dimensional" src="../image/IMG_02.png" width="800">
+
+<p>No estamos simplemente cambiando nombres.</p>
+<p>Estamos <strong>reorganizando los datos según las preguntas que
+queremos responder</strong>.</p>
+<hr />
+<h1 id="5-qué-es-un-hecho">5. ¿Qué es un hecho?</h1>
+<blockquote>
+<p>¿Qué evento del negocio queremos analizar?</p>
+</blockquote>
+<p>Respuesta:</p>
+<p><strong>La venta.</strong></p>
+<p>Más específicamente, podríamos analizar cada producto contenido en
+una venta.</p>
+<p>La tabla central podría ser:</p>
+<pre class="text"><code>FACT_VENTAS</code></pre>
+<p>Contendrá las observaciones cuantificables del proceso.</p>
+<p>Por ejemplo:</p>
+<pre class="text"><code>cantidad
+precio_unitario
+importe</code></pre>
+<p>Introducir entonces:</p>
+<blockquote>
+<p><strong>Un hecho representa un evento medible del
+negocio.</strong></p>
+</blockquote>
+<hr />
+<h1 id="6-qué-es-una-medida">6. ¿Qué es una medida?</h1>
+<blockquote>
+<p>¿Qué podemos medir sobre las ventas?</p>
+</blockquote>
+<p>Por ejemplo:</p>
+<pre class="text"><code>cantidad
+importe</code></pre>
+<p>Podemos calcular:</p>
+<pre class="text"><code>importe = cantidad × precio_unitario</code></pre>
+<p>Estas medidas posteriormente permitirán:</p>
+<pre class="text"><code>SUM(importe)
+SUM(cantidad)
+AVG(importe)</code></pre>
+<hr />
+<h1 id="7-qué-es-una-dimensión">7. ¿Qué es una dimensión?</h1>
+<blockquote>
+<p>¿Desde qué perspectivas queremos analizar las ventas?</p>
+</blockquote>
+<p>Podemos preguntar:</p>
+<p><strong>¿Cuándo?</strong></p>
+<pre class="text"><code>DIM_TIEMPO</code></pre>
+<p><strong>¿Quién compró?</strong></p>
+<pre class="text"><code>DIM_CLIENTE</code></pre>
+<p><strong>¿Qué compró?</strong></p>
+<pre class="text"><code>DIM_PRODUCTO</code></pre>
+<p>Conceptualmente:</p>
+<pre class="text"><code>                 TIEMPO
+                   │
+                   │
+CLIENTE ─────── VENTA ─────── PRODUCTO</code></pre>
+<blockquote>
+<p><strong>Las dimensiones describen el contexto desde el cual
+analizamos los hechos.</strong></p>
+</blockquote>
+<hr />
+<h1 id="8-granularidad">8. Granularidad</h1>
+<p>Este concepto merece atención especial.</p>
+<blockquote>
+<p>¿Qué representa exactamente una fila de <code>FACT_VENTAS</code>?</p>
+</blockquote>
+<p><strong>una venta completa</strong></p>
+<p>o:</p>
+<p><strong>un producto dentro de una venta.</strong></p>
+<p>No es lo mismo.</p>
+<blockquote>
+<p><strong>Una fila de FACT_VENTAS representa un producto incluido en
+una venta determinada.</strong></p>
+</blockquote>
+<p>Esta decisión permitirá analizar:</p>
+<ul>
+<li>productos;</li>
+<li>categorías;</li>
+<li>clientes;</li>
+<li>fechas;</li>
+<li>unidades;</li>
+<li>ingresos.</li>
+</ul>
+<blockquote>
+<p><strong>Antes de diseñar una tabla de hechos debemos definir su
+granularidad.</strong></p>
+</blockquote>
+<hr />
+<h1 id="9-esquema-estrella">9. Esquema estrella</h1>
+<p>Nuestro primer diseño:</p>
+<img alt="Tabla de hechos y dimensiones relacionadas" src="../image/IMG_03.png" width="800">
+
+<h3 id="fact_ventas">FACT_VENTAS</h3>
+<pre class="text"><code>id_tiempo
+id_cliente
+id_producto
+id_venta
+cantidad
+precio_unitario
+importe</code></pre>
+<h3 id="dim_tiempo">DIM_TIEMPO</h3>
+<pre class="text"><code>id_tiempo
+fecha
+dia
+mes
+nombre_mes
+trimestre
+anio</code></pre>
+<h3 id="dim_cliente">DIM_CLIENTE</h3>
+<pre class="text"><code>id_cliente
+nombre
+ciudad</code></pre>
+<h3 id="dim_producto">DIM_PRODUCTO</h3>
+<pre class="text"><code>id_producto
+nombre_producto
+categoria</code></pre>
+<hr />
+<h1 id="10-por-qué-dim_tiempo">10. ¿Por qué DIM_TIEMPO?</h1>
+<p>En <code>VENTAS</code> teníamos:</p>
+<pre class="text"><code>fecha_venta</code></pre>
+<p>Pero analíticamente queremos:</p>
+<pre class="text"><code>día
+mes
+trimestre
+año</code></pre>
+<p>Esto permitirá posteriormente preguntas como:</p>
+<blockquote>
+<p>¿Cuánto vendimos por mes?</p>
+</blockquote>
+<blockquote>
+<p>¿Qué trimestre tuvo mayores ingresos?</p>
+</blockquote>
+<blockquote>
+<p>¿Cómo evolucionaron las ventas por año?</p>
+</blockquote>
+<hr />
+<h1 id="11-estrella-vs-copo-de-nieve">11. Estrella vs copo de nieve</h1>
+<img alt="Perspectivas de análisis de ventas" src="../image/IMG_04.png" width="800">
+
+<p>Comparación muy breve:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Estrella</th>
+<th>Snowflake</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Más simple</td>
+<td>Más normalizado</td>
+</tr>
+<tr class="even">
+<td>Menos JOIN</td>
+<td>Más relaciones</td>
+</tr>
+<tr class="odd">
+<td>Fácil para análisis</td>
+<td>Mayor complejidad</td>
+</tr>
+<tr class="even">
+<td>Dimensiones más anchas</td>
+<td>Menor redundancia</td>
+</tr>
+</tbody>
+</table>
+<h1 id="taller-práctico">Taller práctico</h1>
+<h2 id="etapa-1">Etapa 1</h2>
+<p>Requisitos:</p>
+<blockquote>
+<p>La gerencia necesita analizar las ventas históricas por año,
+trimestre y mes.</p>
+</blockquote>
+<blockquote>
+<p>Necesita comparar ingresos entre categorías de productos.</p>
+</blockquote>
+<blockquote>
+<p>Necesita determinar qué clientes generan mayores ingresos.</p>
+</blockquote>
+<blockquote>
+<p>Necesita analizar ventas según ciudad del cliente.</p>
+</blockquote>
+<p><strong>¿Qué queremos medir?</strong></p>
+<p>y:</p>
+<p><strong>¿Desde qué perspectivas queremos analizarlo?</strong></p>
+<hr />
+<h1 id="etapa-2--identificar-el-proceso-de-negocio">Etapa 2 —
+Identificar el proceso de negocio</h1>
+<p>Preguntas:</p>
+<blockquote>
+<p>¿Cuál es el proceso que estamos analizando?</p>
+</blockquote>
+<blockquote>
+<p>¿Qué evento concreto registrará una fila de nuestra tabla de
+hechos?</p>
+</blockquote>
+<hr />
+<h1 id="etapa-3--definir-la-granularidad">Etapa 3 — Definir la
+granularidad</h1>
+<p>Cada grupo deberá redactar una frase:</p>
+<blockquote>
+<p><strong>Una fila de FACT_VENTAS representa...</strong></p>
+</blockquote>
+<p>Resultado esperado:</p>
+<blockquote>
+<p>Una línea de producto asociada a una venta, realizada por un cliente
+en una fecha determinada.</p>
+</blockquote>
+<p>Esta frase debe quedar escrita antes de continuar.</p>
+<hr />
+<h1 id="etapa-4--identificar-medidas">Etapa 4 — Identificar medidas</h1>
+<p>A partir del modelo operacional:</p>
+<pre class="text"><code>cantidad
+precio_unitario</code></pre>
+<p>determinar qué medidas requiere el análisis.</p>
+<p>Propuesta:</p>
+<pre class="text"><code>cantidad
+precio_unitario
+impuesto</code></pre>
+<blockquote>
+<p>¿<code>nombre_producto</code> es una medida?</p>
+</blockquote>
+<blockquote>
+<p>¿<code>categoria</code> es una medida?</p>
+</blockquote>
+<blockquote>
+<p>¿<code>impuesto</code> es una medida?</p>
+</blockquote>
+<hr />
+<h1 id="etapa-5--identificar-dimensiones">Etapa 5 — Identificar
+dimensiones</h1>
+<p>Identifica las dimensiones necesarias para responder los
+requerimientos.</p>
+<hr />
+<h1 id="etapa-6--construcción-del-modelo-estrella">Etapa 6 —
+Construcción del modelo estrella</h1>
+<p>Cada grupo construye gráficamente:</p>
+<pre class="text"><code>                    DIM_TIEMPO
+                         │
+                         │
+                         ▼
+DIM_CLIENTE ─────── FACT_VENTAS ─────── DIM_PRODUCTO</code></pre>
+<p>Indicando:</p>
+<ul>
+<li>claves;</li>
+<li>atributos;</li>
+<li>medidas;</li>
+<li>relaciones.</li>
+</ul>
+<hr />
+<h1 id="etapa-7--validación-mediante-preguntas">Etapa 7 — Validación
+mediante preguntas</h1>
+<p>Ahora probamos el modelo.</p>
+<h3 id="pregunta-1">Pregunta 1</h3>
+<blockquote>
+<p>¿Podemos calcular ingresos por año?</p>
+</blockquote>
+<p>Necesitamos:</p>
+<pre class="text"><code>FACT_VENTAS + DIM_TIEMPO</code></pre>
+<h3 id="pregunta-2">Pregunta 2</h3>
+<blockquote>
+<p>¿Podemos calcular ingresos por categoría?</p>
+</blockquote>
+<h3 id="pregunta-3">Pregunta 3</h3>
+<blockquote>
+<p>¿Podemos calcular ingresos por ciudad?</p>
+</blockquote>
+<h3 id="pregunta-4">Pregunta 4</h3>
+<blockquote>
+<p>¿Podemos analizar categoría por mes?</p>
+</blockquote>
+<p>Si el modelo no puede responder alguna pregunta requerida, debemos
+revisar el diseño.</p>
+<hr />
+<h1 id="etapa-8--estrella-vs-snowflake">Etapa 8 — Estrella vs
+snowflake</h1>
+<blockquote>
+<p>¿Cuál utilizarían para nuestro caso y por qué?</p>
+</blockquote>
+<h1 id="desafío-final">Desafío final</h1>
+<blockquote>
+<p><strong>La gerencia informa que próximamente abrirá varias sucursales
+y necesitará comparar ventas por sucursal, ciudad y región.</strong></p>
+</blockquote>
+<blockquote>
+<p>¿Nuestro modelo actual puede responder completamente ese
+requerimiento?</p>
+</blockquote>
+<blockquote>
+<p>¿Cómo modificarían el modelo dimensional?</p>
+</blockquote>
+<h1 id="producto-de-la-práctica">Producto de la práctica</h1>
+<p>El producto será:</p>
+<p><strong><code>06_modelo_dimensional</code></strong></p>
+<p>compuesto por:</p>
+<ol type="1">
+<li>definición del proceso de negocio;</li>
+<li>declaración explícita de granularidad;</li>
+<li>identificación de medidas;</li>
+<li>identificación de dimensiones;</li>
+<li>modelo estrella;</li>
+<li>breve justificación de las decisiones de diseño.</li>
+</ol>
+<h1 id="cierre">Cierre</h1>
+<h3 id="modelo-operacional-1">Modelo operacional</h3>
+<pre class="text"><code>CLIENTES
+VENTAS
+DETALLE_VENTAS
+PRODUCTOS</code></pre>
+<p>Diseñado fundamentalmente para:</p>
+<p><strong>registrar transacciones.</strong></p>
+<h3 id="modelo-dimensional-1">Modelo dimensional</h3>
+<pre class="text"><code>                 DIM_TIEMPO
+                      │
+                      ▼
+DIM_CLIENTE ─── FACT_VENTAS ─── DIM_PRODUCTO</code></pre>
+<p>Diseñado fundamentalmente para:</p>
+<p><strong>analizar el negocio.</strong></p>
+<p><a href="../Inicio.html">Volver al inicio</a></p>
+</article></main><footer class="wrap">Dr. Julio López Núñez <a href="../LICENSE">Licencia MIT</a> <a href="../CITATION.cff">Citación</a> <a href="https://doi.org/10.5281/zenodo.18967207">DOI →</a><a href="#main">Subir ↑</a></footer></body></html>

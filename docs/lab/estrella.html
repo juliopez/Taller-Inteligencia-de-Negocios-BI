@@ -1,0 +1,73 @@
+<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>MODELO ESTRELLA · BI Visual Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#091c2b;color:#eff8ff;font:17px/1.4 system-ui}main{width:min(1120px,96%,max(760px,105vh));margin:auto}a{color:#81efd2}nav,.ctrl,.head,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}nav,footer{padding:16px 6px}button,select{background:#18394d;color:white;border:1px solid #58798b;padding:11px;border-radius:10px;font:inherit;cursor:pointer}button:disabled{opacity:.5}button:hover{border-color:white}#go{background:#76ebca;color:#092434;font-weight:bold}#scene{background:#0d2537;padding:3%;border-radius:22px;container-type:inline-size}small{font-size:clamp(12px,1.5cqw,18px);letter-spacing:.08em;font-weight:bold;color:#79eacd}h1{font-size:4.2cqw;letter-spacing:-.04em;margin:1.4cqw 0 2.5cqw;line-height:1.18}.src{display:grid;grid-template-columns:34% 16% 50%}.box{background:#152f44;border:1px solid #38576b;border-radius:1.3cqw;overflow:hidden;align-self:start}h2{font:600 2.1cqw system-ui;margin:0;padding:1cqw 1.5cqw;background:#203d53}.line{display:grid;text-align:center;align-items:center;height:4cqw;font:600 2.15cqw system-ui;font-variant-numeric:tabular-nums;border-top:1px solid #315166}.l{grid-template-columns:1fr 1fr}.r{grid-template-columns:repeat(3,1fr)}.labels{color:#bbcfdf;font-size:1.6cqw;font-weight:500;height:3.4cqw}.key{color:#7ef4d5}.hit{background:#124f4f;color:#92ffdb}.hit .key{background:#78ebcc;color:#102c37;border-radius:.6cqw;margin:0 1cqw}.gap{position:relative}.gap svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.out{display:grid;grid-template-columns:64% 34%;gap:2%;margin-top:2.5cqw}.o{grid-template-columns:repeat(4,1fr)}.o:not(.labels){color:#91f9d7;background:#123e44}.count{display:flex;flex-direction:column;justify-content:center;gap:1cqw;padding:1.5cqw;background:#1d3749;border-radius:1.3cqw;font-size:1.85cqw}.count b{font-size:3.1cqw;color:#ffc182;display:block}.count code{color:#d8e8f2;font-size:1.55cqw}.note{font-size:2.1cqw;color:#c6dbe8;margin:2cqw 0 0}.ctrl{justify-content:center;margin:12px 0}input{width:100%;accent-color:#76ebca}details{margin:18px 0;padding:16px;background:#142e40;border-radius:12px}summary{cursor:pointer}pre{overflow:auto}video{width:100%}:focus-visible{outline:3px solid #ffbe72;outline-offset:3px}
+@media(max-width:700px){body{font-size:14px}.ctrl{gap:6px}button,select{padding:10px 7px}h1{font-size:6.1cqw;min-height:14.8cqw}.src{grid-template-columns:35% 10% 55%}.line{height:7.8cqw;font-size:4cqw}.labels{font-size:3cqw;height:7cqw}h2{font-size:4cqw;padding:2cqw}.out{grid-template-columns:100%;gap:2cqw}.count{flex-direction:row;justify-content:space-around;font-size:3.4cqw}.count b{font-size:5cqw}.count code{font-size:3.1cqw}.note{font-size:4cqw;min-height:12cqw}small{letter-spacing:0;font-size:3.2cqw}}
+
+#map{position:relative}.dims{display:grid;grid-template-columns:28% 38% 28%;gap:3%}.dim,.fact{background:#153046;border:1px solid #466278;border-radius:1.25cqw;overflow:hidden}.dim{height:16.5cqw;text-align:center;--ink:#80f0ce}.dim:nth-child(2){--ink:#ffc785}.dim:nth-child(3){--ink:#b9b6ff}.dim h2{font-weight:700;color:var(--ink);font-size:2cqw;padding:.8cqw}.content{font-size:1.95cqw;display:grid;height:12cqw;align-content:center;gap:.5cqw}.content strong{color:var(--ink)}.pr{display:flex;justify-content:center;gap:1cqw}.pr span{min-width:15cqw;text-align:left}.wire{height:6.4cqw;width:100%;display:block}.fact{width:86%;margin:auto}.fact h2{font-size:2.1cqw;padding:.8cqw 2cqw}.line{grid-template-columns:19% 22% 23% 14% 22%;height:4.3cqw}.labels{height:3.6cqw}.line span{padding:.4cqw 0}.summary{display:flex;align-items:center;justify-content:space-between;background:#184748;color:#92ffe1;font-size:2.35cqw;font-weight:bold;border-radius:1cqw;padding:1.2cqw 2cqw;margin:1.7cqw auto 0;width:86%}.note{font-size:2.05cqw;margin-top:1.4cqw;text-align:center;min-height:3cqw}h1{font-size:3.8cqw;margin:1cqw 0 2cqw}.target{background:#5a412a;color:#ffdc9d}.focus{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}.dim small{font-size:1.55cqw;color:#c3d6df;letter-spacing:0;font-weight:500}
+@media(max-width:700px){h1{font-size:5.7cqw;min-height:14cqw}.dims{gap:1%;grid-template-columns:29% 40% 29%}.dim{height:32cqw}.dim h2{font-size:3.6cqw;padding:1.3cqw 0}.content{font-size:3.45cqw;height:24cqw}.dim small{font-size:3.2cqw}.pr span{min-width:22cqw}.fact,.summary{width:100%}.fact h2{font-size:4cqw;padding:2cqw}.line{height:8cqw;font-size:3.65cqw}.labels{font-size:3.1cqw;height:7cqw}.wire{height:11cqw}.summary{font-size:4cqw;min-height:11cqw}.note{font-size:4cqw;min-height:17cqw;text-align:left}small{font-size:3cqw}}
+</style>
+<link rel="stylesheet" href="lector.css"><main><nav><a href="../Inicio.html#lab">← BI Visual Lab</a><label>Explorar venta <select id="sale"><option>1001</option><option>1002</option></select></label></nav>
+<div id="scene"><div class="head"><small>BI VISUAL LAB　/　MODELO ESTRELLA</small><small id="step"></small></div>
+<h1 id="title" aria-live="polite"></h1>
+<div id="map"><div class="dims"><div class="dim"><h2>Cliente</h2><div class="content"></div></div><div class="dim"><h2>Producto</h2><div class="content"></div></div><div class="dim"><h2>Tiempo</h2><div class="content"></div></div></div>
+<svg class="wire" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+<div class="fact"><h2 id="caption"></h2><div class="line labels"><span>Cliente</span><span>Producto</span><span>Fecha</span><span>Uds.</span><span>Importe</span></div><div id="facts"></div></div></div>
+<div class="summary"><span id="question"></span><span id="answer"></span></div><p class="note" id="note" aria-live="polite"></p></div>
+<input type=range min=0 max=18 step=.05 value=0 aria-label="Posición en segundos" id="seek">
+<div class="ctrl"><button id="prev">Anterior</button><button id="go">Ver demostración</button><button id="next">Siguiente</button><button id="replay">Repetir</button></div>
+<details open><summary>Consulta SQL sobre el modelo estrella</summary><pre id="sql"></pre><p>La escena muestra los identificadores de origen y la fecha para facilitar la lectura. En el <a href="../sql/Inicio.html">almacén de NovaMarket</a>, cada línea de FACT_VENTAS usa claves sustitutas para enlazar con DIM_CLIENTE, DIM_PRODUCTO y DIM_TIEMPO. Muchas líneas pueden compartir una misma fila de dimensión.</p><p>El importe de cada línea usa el precio registrado al vender. La consulta suma los importes de Hogar dentro de la venta elegida. Prueba la otra venta para ver cómo cambian los productos.</p><div id="calc"></div></details>
+<details><summary>Video · Venta 1001</summary><video aria-label="Modelo estrella" poster="estrella.jpg" controls playsinline preload="none" src="Modelo-estrella.mp4"></video></details>
+<div class="extra"><a href="../galeria.html#v5">Ver en la galería</a> · <a href="../Inicio.html#lab">Todos los simuladores</a></div><footer><a href="../ruta/04.html">Volver al modelo dimensional</a><a href="../guias/sql-7.html">Guía de diseño</a><a href="../datos/Inicio.html">Datos de NovaMarket</a></footer></main>
+<script>
+const $=s=>document.getElementById(s),data={"1001": ["67", "Daniela Castillo", "Santiago", "2023-01-02", [["107", "Cargador r\u00e1pido", "Tecnolog\u00eda", 1, 119270], ["114", "Balanza digital", "Hogar", 3, 15220]]], "1002": ["14", "Paula Castillo", "Santiago", "2023-01-05", [["126", "Power bank", "Accesorios", 1, 14200], ["132", "Set l\u00e1pices", "Oficina", 1, 14450], ["118", "Aspiradora compacta", "Hogar", 1, 65600]]]},reduce=matchMedia('(prefers-reduced-motion: reduce)'),times=[0,3.3,6.7,10.4,14],clamp=x=>Math.min(1,Math.max(0,x)),fmt=x=>x.toLocaleString('es-CL'),all=s=>[...document.querySelectorAll(s)];
+let manual=false,t=0,running=false,start,idx,last=-1,raf,id,k,name,city,date,items,day,total,amount;
+function geometry(){
+ let box=$('map').getBoundingClientRect(),mid=el=>{let r=el.getBoundingClientRect();return (r.left+r.width/2-box.left)*1000/box.width};
+ document.querySelector('.wire').innerHTML=all('.dim').map((el,i)=>{let a=mid(el),b=mid(all('.labels span')[i]),d='M'+a+' 0 C '+a+' 56 '+b+' 44 '+b+' 100';return '<path d="'+d+'" stroke="#486276" stroke-width="2" fill="none" vector-effect="non-scaling-stroke"/><path class="trace" d="'+d+'" stroke="'+['#80f0ce','#ffc785','#b9b6ff'][i]+'" stroke-width="4" fill="none" vector-effect="non-scaling-stroke" pathLength="1" stroke-dasharray="1"/>'}).join('');render(t)
+}
+function init(){
+ id=$('sale').value;[k,name,city,date,items]=data[id];day=date.slice(8);total=items.reduce((s,x)=>s+x[3]*x[4],0);amount=items.filter(x=>x[2]==='Hogar').reduce((s,x)=>s+x[3]*x[4],0);
+ $('caption').textContent='Hechos · Venta '+id+' · '+items.length+' líneas';
+ $('facts').innerHTML=items.map(([j,n,c,q,a])=>'<div class="line">'+[k,j,day+'/01/23',q,fmt(q*a)].map(v=>'<span>'+v+'</span>').join('')+'</div>').join('');
+ all('.content')[0].innerHTML='<strong>ID '+k+'</strong><div>'+name+'</div><small>'+city+'</small>';
+ all('.content')[1].innerHTML=items.map(([j,n,c])=>'<div class="pr"><strong>'+j+'</strong><span>'+c+'</span></div>').join('');
+ all('.content')[2].innerHTML='<strong>'+day+'/01/23</strong><div>Enero 2023</div><small>Trimestre 1</small>';
+ $('calc').innerHTML=items.map(([j,n,c,q,a])=>'<p>'+j+' · '+n+' · '+c+'<br>'+q+' × '+fmt(a)+' = '+fmt(q*a)+'</p>').join('');
+ $('sql').textContent=`SELECT c.nombre, p.categoria, t.mes, t.anio,
+       SUM(f.importe) AS importe
+FROM FACT_VENTAS f
+JOIN DIM_CLIENTE c ON c.sk_cliente = f.sk_cliente
+JOIN DIM_PRODUCTO p ON p.sk_producto = f.sk_producto
+JOIN DIM_TIEMPO t ON t.sk_tiempo = f.sk_tiempo
+WHERE f.id_venta_origen = ${id}
+  AND p.categoria = 'Hogar'
+GROUP BY c.nombre, p.categoria, t.mes, t.anio;`;
+ last=-1;geometry()
+}
+function render(sec){
+ t=Math.max(0,Math.min(18,sec));idx=times.filter(x=>x<=t).length-1;
+ let phase=(i,d=0)=>manual||reduce.matches?+(idx>=i):clamp((t-times[i]-d)/.7);
+ if(last!==idx){
+ last=idx;$('step').textContent='NOVAMARKET · 0'+(idx+1)+' / 05';
+ $('title').textContent=['Hechos · Una fila por línea de venta','Cliente · ¿Quién compró?','Producto · ¿Qué categoría se vendió?','Tiempo · ¿Cuándo se vendió?','¿Cuánto gastó '+name.split(' ')[0]+' en Hogar?'][idx];
+ $('note').textContent=['La tabla de hechos guarda las unidades y el importe de cada línea.','El ID '+k+' conecta todas las líneas de esta venta con '+name+'.','Cada código de producto permite buscar su categoría.','La fecha permite agrupar los importes por mes, trimestre o año.','Solo sumamos las líneas cuya categoría es Hogar.'][idx];
+ $('prev').disabled=idx===0;$('next').disabled=idx===4;
+ $('question').textContent=idx===4?'Hogar · Enero 2023':'Total de la venta';
+ $('answer').textContent=fmt(idx===4?amount:total);
+ all('.dim').forEach((el,i)=>el.classList.toggle('focus',i===idx-1));
+ all('.pr').forEach((el,i)=>el.classList.toggle('target',idx===4&&items[i][2]==='Hogar'));
+ }
+ all('.content').forEach((el,i)=>{el.style.opacity=phase(i+1,.35);all('.trace')[i].style.strokeDashoffset=phase(i+1)-1});
+ all('#facts .line').forEach((row,j)=>{
+ for(let i=0;i<3;i++)row.children[i].style.backgroundColor='rgba('+['60,185,150','220,150,64','150,129,240'][i]+','+(phase(i+1)*(idx===i+1?.42:.12))+')';
+ row.style.opacity=1-(items[j][2]==='Hogar'?0:.54)*phase(4);
+ row.classList.toggle('target',idx===4&&items[j][2]==='Hogar')
+ });
+ $('seek').value=t
+}
+function pause(){running=false;cancelAnimationFrame(raf);$('go').textContent=reduce.matches?'Paso a paso':t>=18?'Ver de nuevo':t?'Continuar':'Ver demostración'}
+function jump(i){pause();manual=true;render(times[Math.max(0,Math.min(4,i))]);pause()}
+function tick(now){if(!running)return;render((now-start)/1000);if(t>=18)pause();else raf=requestAnimationFrame(tick)}
+function play(){if(running)return pause();if(reduce.matches)return jump((idx+1)%5);if(t>=18)t=0;else if(manual&&idx>0)t=times[idx]+1.15;manual=false;running=true;start=performance.now()-t*1000;$('go').textContent='Pausar';raf=requestAnimationFrame(tick)}
+$('go').onclick=play;$('next').onclick=()=>jump(idx+1);$('prev').onclick=()=>jump(idx-1);$('replay').onclick=()=>{jump(0);if(!reduce.matches)play()};$('seek').oninput=e=>{pause();manual=false;render(+e.target.value);pause()};$('sale').onchange=()=>{pause();t=0;init();pause()};reduce.onchange=()=>jump(idx);init();pause();new ResizeObserver(geometry).observe($('scene'));
+</script></html>

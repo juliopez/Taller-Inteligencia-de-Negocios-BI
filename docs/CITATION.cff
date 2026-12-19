@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+title: "BI Abierto · Inteligencia de Negocios e Ingeniería de Datos"
+message: "El DOI corresponde al recurso original. Para esta adaptación, indica también la versión consultada del repositorio."
+type: software
+
+authors:
+  - family-names: "López Núñez"
+    given-names: "Julio"
+    affiliation: "Universidad de Konstanz"
+    orcid: "https://orcid.org/0000-0002-7920-1563"
+
+doi: 10.5281/zenodo.18967207
+
+repository-code: "https://github.com/juliopez/Taller-Inteligencia-de-Negocios-BI"
+
+keywords:
+  - Business Intelligence
+  - Data Analytics
+  - Data Warehouse
+  - Power BI
+  - Data Science
+  - Higher Education
+
+license: MIT

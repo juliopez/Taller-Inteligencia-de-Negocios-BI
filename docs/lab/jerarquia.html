@@ -1,0 +1,63 @@
+<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>OLAP · BI Visual Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#091c2b;color:#eff8ff;font:17px/1.4 system-ui}main{width:min(1120px,96%,max(760px,105vh));margin:auto}a{color:#81efd2}nav,.ctrl,.head,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}nav,footer{padding:16px 6px}button,select{background:#18394d;color:white;border:1px solid #58798b;padding:11px;border-radius:10px;font:inherit;cursor:pointer}button:disabled{opacity:.5}button:hover{border-color:white}#go{background:#76ebca;color:#092434;font-weight:bold}#scene{background:#0d2537;padding:3%;border-radius:22px;container-type:inline-size}small{font-size:clamp(12px,1.5cqw,18px);letter-spacing:.08em;font-weight:bold;color:#79eacd}h1{font-size:4.2cqw;letter-spacing:-.04em;margin:1.4cqw 0 2.5cqw;line-height:1.18}.src{display:grid;grid-template-columns:34% 16% 50%}.box{background:#152f44;border:1px solid #38576b;border-radius:1.3cqw;overflow:hidden;align-self:start}h2{font:600 2.1cqw system-ui;margin:0;padding:1cqw 1.5cqw;background:#203d53}.line{display:grid;text-align:center;align-items:center;height:4cqw;font:600 2.15cqw system-ui;font-variant-numeric:tabular-nums;border-top:1px solid #315166}.l{grid-template-columns:1fr 1fr}.r{grid-template-columns:repeat(3,1fr)}.labels{color:#bbcfdf;font-size:1.6cqw;font-weight:500;height:3.4cqw}.key{color:#7ef4d5}.hit{background:#124f4f;color:#92ffdb}.hit .key{background:#78ebcc;color:#102c37;border-radius:.6cqw;margin:0 1cqw}.gap{position:relative}.gap svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.out{display:grid;grid-template-columns:64% 34%;gap:2%;margin-top:2.5cqw}.o{grid-template-columns:repeat(4,1fr)}.o:not(.labels){color:#91f9d7;background:#123e44}.count{display:flex;flex-direction:column;justify-content:center;gap:1cqw;padding:1.5cqw;background:#1d3749;border-radius:1.3cqw;font-size:1.85cqw}.count b{font-size:3.1cqw;color:#ffc182;display:block}.count code{color:#d8e8f2;font-size:1.55cqw}.note{font-size:2.1cqw;color:#c6dbe8;margin:2cqw 0 0}.ctrl{justify-content:center;margin:12px 0}input{width:100%;accent-color:#76ebca}details{margin:18px 0;padding:16px;background:#142e40;border-radius:12px}summary{cursor:pointer}pre{overflow:auto}video{width:100%}:focus-visible{outline:3px solid #ffbe72;outline-offset:3px}
+@media(max-width:700px){body{font-size:14px}.ctrl{gap:6px}button,select{padding:10px 7px}h1{font-size:6.1cqw;min-height:14.8cqw}.src{grid-template-columns:35% 10% 55%}.line{height:7.8cqw;font-size:4cqw}.labels{font-size:3cqw;height:7cqw}h2{font-size:4cqw;padding:2cqw}.out{grid-template-columns:100%;gap:2cqw}.count{flex-direction:row;justify-content:space-around;font-size:3.4cqw}.count b{font-size:5cqw}.count code{font-size:3.1cqw}.note{font-size:4cqw;min-height:12cqw}small{letter-spacing:0;font-size:3.2cqw}}
+
+h1{font-size:3.9cqw;margin:1.4cqw 0 2cqw}.year{width:49%;margin:auto;background:#194a4b;border:2px solid #79edca;border-radius:1.4cqw;padding:1cqw;text-align:center;color:#9affdd;font-size:2cqw}.year strong{display:block;line-height:1.2;font-size:3.8cqw;color:white}.branches{display:block;width:100%;height:5.3cqw}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.4cqw}.grid{position:relative}.hint{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-size:3.25cqw;color:#8df1da;font-weight:650}.quarter{text-align:center;background:#1e3b52;border-radius:1cqw;border:1px solid #6393ae;font-size:1.95cqw;padding:1cqw;color:#bedff1}.quarter b{display:block;font-size:2.55cqw;color:white}.months{overflow:hidden;display:grid;gap:.65cqw;margin-top:1.2cqw}.month{background:#193448;position:relative;padding:.75cqw .95cqw 1.1cqw;display:flex;justify-content:space-between;border-radius:.6cqw;overflow:hidden;font-size:1.96cqw}.month i{position:absolute;bottom:0;left:0;height:.45cqw;background:#ffbe7c}.month span{color:#ffd69e}.foot{font-size:2.1cqw;background:#182f44;color:#c8dded;border-radius:1cqw;text-align:center;padding:1.1cqw;margin-top:2cqw}.foot b{color:#88efcf}.note{text-align:center;font-size:2.12cqw;margin:1.4cqw 0 0}#scene{font-variant-numeric:tabular-nums}.quarter.active{background:#24576b;border-color:#75edc9}.month.active{background:#244760}.actions{display:flex;justify-content:center;gap:8px}#explain{font-size:16px}button:disabled{cursor:default}
+@media(max-width:700px){.year{width:75%;font-size:4cqw}.year strong{font-size:6cqw}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:2.6cqw}.branches{display:none}.grid{margin-top:3cqw;overflow:hidden}.quarter{font-size:3.45cqw}.quarter b{font-size:4.35cqw}.month{font-size:3.8cqw;padding:1cqw 2cqw 1.6cqw}.month i{height:.7cqw}.foot{font-size:3.85cqw;padding:2cqw}.note{font-size:4cqw;min-height:12cqw}.hint{font-size:5.6cqw}h1{font-size:5.5cqw;min-height:14cqw}}
+</style>
+<link rel="stylesheet" href="lector.css"><main><nav><a href="../Inicio.html#lab">← BI Visual Lab</a><label>Año <select id="sale"><option>2023</option><option selected>2024</option><option>2025</option></select></label></nav>
+<div id="scene"><div class="head"><small>BI VISUAL LAB　/　OLAP</small><small id="step"></small></div>
+<h1 id="title" aria-live="polite"></h1>
+<div class="year">Ventas de <span id="year"></span><strong id="annual"></strong></div>
+<svg viewBox="0 0 1000 54" preserveAspectRatio="none" aria-hidden="true" class="branches"></svg>
+<div class="grid" id="grid"></div><div id="foot" class="foot"></div><p id="note" aria-live="polite" class="note"></p></div>
+<input type=range min=0 max=18 step=.05 value=0 aria-label="Posición en segundos" id="seek">
+<div class="ctrl"><button id="prev">Anterior</button><button id="go">Ver demostración</button><button id="next">Siguiente</button><button id="replay">Repetir</button></div>
+<div class="actions"><button id="down">Drill-down ↓</button><button id="up">Roll-up ↑</button></div>
+<details open><summary>Explorar la jerarquía temporal</summary><p>Elige un año y usa Drill-down para ver sus trimestres y meses. Roll-up vuelve a sumar los importes del nivel inferior. Las barras comparan las ventas mensuales en una escala común para los tres años.</p><p id="explain"></p><p>Los tres niveles representan las mismas ventas. Sumar el año y sus trimestres contaría los importes dos veces. Para medidas como el ticket promedio, vuelve a dividir el importe total por la cantidad de ventas distintas.</p></details>
+<details><summary>Video · Ventas de 2024</summary><video aria-label="Drill-down y Roll-up" poster="jerarquia.jpg" controls playsinline preload="none" src="Drill-down-Roll-up.mp4"></video></details>
+<div class="extra"><a href="../galeria.html#v10">Ver en la galería</a> · <a href="../Inicio.html#lab">Todos los simuladores</a></div><footer><a href="slice.html">Slice y Dice</a><a href="../ruta/07.html">Análisis OLAP</a><a href="../datos/Inicio.html">Datos de NovaMarket</a></footer></main>
+<script>
+const $=s=>document.getElementById(s),data={"2023": [1967540, 2774200, 2056240, 2189290, 3600990, 3365180, 4703630, 3762930, 5879830, 3885260, 5986410, 6329090], "2024": [4263150, 3031720, 1810730, 2311940, 6656550, 4115060, 3999900, 8840080, 8554930, 3829110, 6608190, 7684380], "2025": [5831880, 2814960, 4188380, 5944790, 4573360, 4243570, 6330220, 7970940, 4584590, 6611110, 10086950, 6959950]},reduce=matchMedia('(prefers-reduced-motion: reduce)'),times=[0,3.3,6.7,10.4,14],clamp=x=>Math.min(1,Math.max(0,x)),fmt=x=>x.toLocaleString('es-CL'),sum=v=>v.reduce((a,b)=>a+b,0),all=s=>[...document.querySelectorAll(s)];
+let manual=false,t=0,running=false,start,idx,last=-1,raf,year,m,q,total,level;
+const names='Ene Feb Mar Abr May Jun Jul Ago Sep Oct Nov Dic'.split(' '),max=Math.max(...Object.values(data).flat());
+function init(){
+ year=$('sale').value;m=data[year];q=[0,1,2,3].map(i=>sum(m.slice(i*3,i*3+3)));total=sum(q);
+ $('year').textContent=year;$('annual').textContent=fmt(total);
+ document.querySelector('.branches').innerHTML=q.map((n,i)=>'<path d="M500 0 V13 Q500 25 '+(i<2?488:512)+' 25 H'+(i*253.5+120+(i<2?12:-12))+' Q'+(i*253.5+120)+' 25 '+(i*253.5+120)+' 37 V54" fill="none" stroke="#79eaca" stroke-width="3" pathLength="1" stroke-dasharray="1"/>').join('');
+ $('grid').innerHTML=q.map((n,i)=>'<div><div class="quarter">Trimestre '+(i+1)+'<b>'+fmt(n)+'</b></div><div class="months">'+m.slice(i*3,i*3+3).map((v,j)=>'<div class="month"><span>'+names[i*3+j]+'</span><b>'+fmt(v)+'</b><i style="width:'+100*v/max+'%"></i></div>').join('')+'</div></div>').join('');
+ $('grid').insertAdjacentHTML('beforeend','<div class="hint" id="hint"></div>');
+ $('explain').textContent='Primer trimestre de '+year+' · '+m.slice(0,3).map(fmt).join(' + ')+' = '+fmt(q[0])+'.';
+ last=-1;render(t)
+}
+function render(sec){
+ t=Math.max(0,Math.min(18,sec));idx=times.filter(x=>x<=t).length-1;
+ let phase=(i,d=0)=>manual||reduce.matches?+(idx>=i):clamp((t-times[i]-d)/.75);
+ level=[0,1,2,1,0][idx];
+ if(last!==idx){
+ last=idx;$('step').textContent='NOVAMARKET · 0'+(idx+1)+' / 05';
+ $('title').textContent=['¿Cómo se distribuyen las ventas del año?','Drill-down · Del año a los trimestres','Drill-down · De trimestres a meses','Roll-up · Sumamos los meses','Roll-up · Volvemos al total anual'][idx];
+ $('note').textContent=['Partimos del importe anual de todas las ventas.','El mismo importe se reparte entre cuatro trimestres.','Cada trimestre se desglosa en sus tres meses.','Sumamos cada grupo de tres meses para recuperar su trimestre.','Cambió el nivel de detalle. El importe se mantuvo.'][idx];
+ $('foot').innerHTML=['Un año · 4 trimestres · 12 meses','4 trimestres = <b>'+fmt(sum(q))+'</b>','12 meses = <b>'+fmt(sum(m))+'</b>','T1 · '+m.slice(0,3).map(fmt).join(' + ')+' = <b>'+fmt(q[0])+'</b>','4 trimestres = <b>'+fmt(total)+'</b>'][idx];
+ $('prev').disabled=idx===0;$('next').disabled=idx===4;$('down').disabled=level===2;$('up').disabled=level===0;
+ all('.quarter').forEach(x=>x.classList.toggle('active',level===1));
+ }
+ $('hint').textContent=idx===0?'Drill-down ↓ Más detalle':'Roll-up ↑ Menos detalle';
+ $('hint').style.opacity=idx===0?1:idx===4?phase(4,.85):0;
+ let branch=phase(1)-phase(4,.44);
+ all('.branches path').forEach(e=>e.style.strokeDashoffset=1-branch);
+ all('.quarter').forEach((x,i)=>{
+ let a=phase(1,.32)-phase(4);x.style.opacity=a;x.style.transform='translate('+((1-a)*(1.5-i)*(innerWidth<=700?0:64))+'%,'+((a-1)*50)+'%) scale('+(0.65+.35*a)+')';x.setAttribute('aria-hidden',a<.5)
+ });
+ all('.month').forEach((x,j)=>{
+ let i=j%3,a=phase(2,i*.22)-phase(3,(2-i)*.22);
+ x.style.opacity=a;x.style.transform='translateY('+((a-1)*(i+1)*100)+'%)';x.setAttribute('aria-hidden',a<.5)
+ })
+}
+function pause(){running=false;cancelAnimationFrame(raf);$('go').textContent=reduce.matches?'Paso a paso':t>=18?'Ver de nuevo':t?'Continuar':'Ver demostración'}
+function jump(i){pause();manual=true;render(times[Math.max(0,Math.min(4,i))]);pause()}
+function tick(now){if(!running)return;render((now-start)/1000);if(t>=18)pause();else raf=requestAnimationFrame(tick)}
+function play(){if(running)return pause();if(reduce.matches)return jump((idx+1)%5);if(t>=18)t=0;else if(manual&&idx>0)t=times[idx]+1.3;manual=false;running=true;start=performance.now()-t*1000;$('go').textContent='Pausar';raf=requestAnimationFrame(tick)}
+$('go').onclick=play;$('next').onclick=()=>jump(idx+1);$('prev').onclick=()=>jump(idx-1);$('replay').onclick=()=>{jump(0);if(!reduce.matches)play()};$('seek').oninput=e=>{pause();manual=false;render(+e.target.value);pause()};$('sale').onchange=()=>{pause();t=0;init();pause()};reduce.onchange=()=>jump(idx);init();pause();$('down').onclick=()=>jump(level+1);$('up').onclick=()=>jump(level===2?3:4);
+</script></html>

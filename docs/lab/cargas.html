@@ -1,0 +1,72 @@
+<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>CARGAS ETL · BI Visual Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#091c2b;color:#eff8ff;font:17px/1.4 system-ui}main{width:min(1120px,96%,max(760px,105vh));margin:auto}a{color:#81efd2}nav,.ctrl,.head,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}nav,footer{padding:16px 6px}button,select{background:#18394d;color:white;border:1px solid #58798b;padding:11px;border-radius:10px;font:inherit;cursor:pointer}button:disabled{opacity:.5}button:hover{border-color:white}#go{background:#76ebca;color:#092434;font-weight:bold}#scene{background:#0d2537;padding:3%;border-radius:22px;container-type:inline-size}small{font-size:clamp(12px,1.5cqw,18px);letter-spacing:.08em;font-weight:bold;color:#79eacd}h1{font-size:4.2cqw;letter-spacing:-.04em;margin:1.4cqw 0 2.5cqw;line-height:1.18}.src{display:grid;grid-template-columns:34% 16% 50%}.box{background:#152f44;border:1px solid #38576b;border-radius:1.3cqw;overflow:hidden;align-self:start}h2{font:600 2.1cqw system-ui;margin:0;padding:1cqw 1.5cqw;background:#203d53}.line{display:grid;text-align:center;align-items:center;height:4cqw;font:600 2.15cqw system-ui;font-variant-numeric:tabular-nums;border-top:1px solid #315166}.l{grid-template-columns:1fr 1fr}.r{grid-template-columns:repeat(3,1fr)}.labels{color:#bbcfdf;font-size:1.6cqw;font-weight:500;height:3.4cqw}.key{color:#7ef4d5}.hit{background:#124f4f;color:#92ffdb}.hit .key{background:#78ebcc;color:#102c37;border-radius:.6cqw;margin:0 1cqw}.gap{position:relative}.gap svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.out{display:grid;grid-template-columns:64% 34%;gap:2%;margin-top:2.5cqw}.o{grid-template-columns:repeat(4,1fr)}.o:not(.labels){color:#91f9d7;background:#123e44}.count{display:flex;flex-direction:column;justify-content:center;gap:1cqw;padding:1.5cqw;background:#1d3749;border-radius:1.3cqw;font-size:1.85cqw}.count b{font-size:3.1cqw;color:#ffc182;display:block}.count code{color:#d8e8f2;font-size:1.55cqw}.note{font-size:2.1cqw;color:#c6dbe8;margin:2cqw 0 0}.ctrl{justify-content:center;margin:12px 0}input{width:100%;accent-color:#76ebca}details{margin:18px 0;padding:16px;background:#142e40;border-radius:12px}summary{cursor:pointer}pre{overflow:auto}video{width:100%}:focus-visible{outline:3px solid #ffbe72;outline-offset:3px}
+@media(max-width:700px){body{font-size:14px}.ctrl{gap:6px}button,select{padding:10px 7px}h1{font-size:6.1cqw;min-height:14.8cqw}.src{grid-template-columns:35% 10% 55%}.line{height:7.8cqw;font-size:4cqw}.labels{font-size:3cqw;height:7cqw}h2{font-size:4cqw;padding:2cqw}.out{grid-template-columns:100%;gap:2cqw}.count{flex-direction:row;justify-content:space-around;font-size:3.4cqw}.count b{font-size:5cqw}.count code{font-size:3.1cqw}.note{font-size:4cqw;min-height:12cqw}small{letter-spacing:0;font-size:3.2cqw}}
+
+h1{font-size:3.9cqw;margin:1cqw 0 2cqw}.panel{border:1px solid #48647a;background:#152f44;border-radius:1.3cqw;padding:1.6cqw;margin-bottom:1.4cqw}.label,.cells,.legend{display:flex;justify-content:space-between;align-items:center;gap:1cqw}.label{font-size:2.15cqw;font-weight:700}.label span{font-size:1.9cqw;color:#bfd5e5}.cells{margin-top:1.1cqw}.cell{width:19%;text-align:center;font-variant-numeric:tabular-nums;background:#29485e;border:1px solid #506f86;border-radius:.9cqw;padding:.6cqw;font-size:2.25cqw;font-weight:650}.cell i{font:500 1.55cqw system-ui;display:block}.empty{background:#102536;border:1px dashed #55748b;color:#b5cbd9}.new{background:#ffc482;color:#272232;border-color:#ffc482}.load{background:#7deacd;color:#09273a;border-color:#7deacd}.note{font-size:2.1cqw;text-align:center;margin-top:1cqw}.legend{font-size:1.8cqw;margin:1.3cqw 0;color:#c8dbe6}.legend span:last-child{color:#82f1cf}.legend span:first-child{color:#ffca8d}
+@media(max-width:700px){h1{font-size:5.7cqw;min-height:14cqw}.panel{padding:2.4cqw;margin-bottom:3cqw}.label{font-size:4cqw;flex-wrap:wrap}.label span{font-size:3.6cqw}.cells{margin-top:2cqw}.cell{font-size:4cqw;padding:1.5cqw .2cqw}.cell i{font-size:3cqw}.legend{font-size:3.5cqw;margin:3cqw 0}.note{font-size:4cqw;min-height:17cqw}}
+</style>
+<link rel="stylesheet" href="lector.css"><main><nav><a href="../Inicio.html#lab">← BI Visual Lab</a><label>Destino inicial <select id="sale"><option value="3">3 ventas</option><option value="1">1 venta</option><option value="5">5 ventas</option></select></label></nav>
+<div id="scene"><div class="head"><small>BI VISUAL LAB　/　CARGAS ETL</small><small id="step"></small></div>
+<h1 id="title" aria-live="polite"></h1>
+<div class="panel"><div class="label">Origen · ventas.csv<span id="source"></span></div><div class="cells" id="src"></div></div>
+<div class="legend"><span>Naranja · ID nuevo</span><span>Verde · Fila escrita</span></div>
+<div class="panel"><div class="label">Carga completa<span id="full"></span></div><div class="cells" id="a"></div></div>
+<div class="panel"><div class="label">Carga incremental<span id="inc"></span></div><div class="cells" id="b"></div></div>
+<p class="note" id="note" aria-live="polite"></p></div>
+<input type=range min=0 max=18 step=.05 value=0 aria-label="Posición en segundos" id="seek">
+<div class="ctrl"><button id="prev">Anterior</button><button id="go">Ver demostración</button><button id="next">Siguiente</button><button id="replay">Repetir</button></div>
+<details open><summary>Cómo se evita la duplicación</summary><p>Usamos cinco ventas de NovaMarket. Cada tarjeta representa una venta identificada por id_venta. Cambia el destino inicial para comprobar qué pasa cuando ya contiene todas las ventas.</p><p>La carga completa reemplaza la tabla de destino con una copia del origen. La incremental de este ejemplo compara los identificadores y solo inserta los ausentes. Ambas leen la muestra completa. El contador mide filas escritas en cada ejecución.</p>
+<pre>INSERT INTO destino (id_venta, id_cliente, fecha_venta)
+SELECT o.id_venta, o.id_cliente, o.fecha_venta
+FROM origen o
+WHERE NOT EXISTS (
+  SELECT 1 FROM destino d
+  WHERE d.id_venta = o.id_venta
+);</pre><p>El origen tiene una fila por venta y el destino usa id_venta como clave primaria. Si cambia el cliente de una venta existente o desaparece una fila del origen, esta estrategia de solo inserciones no replica ese cambio.</p></details>
+<details><summary>Video · Tres ventas iniciales</summary><video aria-label="Carga completa e incremental" poster="cargas.jpg" controls playsinline preload="none" src="Cargas-ETL.mp4"></video></details>
+<div class="extra"><a href="../galeria.html#v7">Ver en la galería</a> · <a href="../Inicio.html#lab">Todos los simuladores</a></div><footer><a href="etl.html">Repasar ETL</a><a href="../ruta/06.html">Volver a automatización</a><a href="../guias/etl-6.html">Guía de carga incremental</a></footer></main>
+<script>
+const $=s=>document.getElementById(s),ids=[1001, 1002, 1003, 1004, 1005],reduce=matchMedia('(prefers-reduced-motion: reduce)'),times=[0,3.3,6.7,10.4,14],clamp=x=>Math.min(1,Math.max(0,x));
+let manual=false,t=0,running=false,start,idx,last=-1,raf,initial,missing;
+function init(){
+ initial=ids.slice(0,+$('sale').value);missing=ids.filter(x=>!initial.includes(x));
+ for(let id of ['src','a','b'])$(id).innerHTML=ids.map(x=>'<div class="cell"><b></b><i></i></div>').join('');
+ last=-1;render(t)
+}
+function cell(id,j,num,txt,cls,p=1){
+ let el=$(id).children[j];el.className='cell '+cls;el.firstChild.textContent=num;el.lastChild.textContent=txt;el.style.opacity=.22+.78*p;el.style.transform='translateY('+(-9*(1-p))+'px)'
+}
+function render(sec){
+ t=Math.max(0,Math.min(18,sec));idx=times.filter(x=>x<=t).length-1;
+ const phase=(i,d=0)=>manual||reduce.matches?+(idx>=i):clamp((t-times[i]-d)/.44);
+ const repeat=idx===4,n=initial.length,m=missing.length;
+ if(last!==idx){
+ last=idx;$('step').textContent='NOVAMARKET · 0'+(idx+1)+' / 05';
+ $('title').textContent=['Dos destinos con las mismas ventas','Comparamos los ID con el destino','Completa · Reemplaza todas las filas','Incremental · Inserta solo los ID nuevos','Repetimos con el mismo archivo'][idx];
+ $('note').textContent=['Cada tarjeta representa una venta. El archivo contiene cinco.',m?'Faltan '+m+' ventas en cada destino.':'Los cinco ID ya están en ambos destinos.','La carga completa vuelve a escribir las cinco ventas.','Se conservan las filas existentes. Nuevas inserciones · '+m,'Cinco ventas en cada destino. La incremental agregó cero.'][idx];
+ $('prev').disabled=idx===0;$('next').disabled=idx===4;
+ }
+ $('source').textContent=idx===0?'5 ventas':repeat?'Sin cambios':m+' ID nuevos';
+ let full=0,inc=0;
+ ids.forEach((x,j)=>{
+ let old=initial.includes(x),check=phase(1,j*.19),pa=phase(repeat?4:2,.4+j*.27),pb=phase(3,Math.max(0,j-n)*.28);
+ cell('src',j,x,repeat?'Existe':check<.5?'Origen':old?'Existe':'Nuevo',!repeat&&!old&&check>=.5?'new':'');
+ if(idx<2)cell('a',j,old?x:'—',old?'Inicial':'Vacío',old?'':'empty');
+ else if(pa>0){cell('a',j,x,'Escrita','load',pa);full++}
+ else cell('a',j,'—','Vacío','empty');
+ if(repeat||old)cell('b',j,x,idx<3?'Inicial':'Conserva','');
+ else if(pb>0){cell('b',j,x,'Inserta','load',pb);inc++}
+ else cell('b',j,'—','Vacío','empty');
+ });
+ const count=n=>n+(n===1?' venta':' ventas');
+ $('full').textContent=idx<2?count(n):'Escritas · '+full;
+ $('inc').textContent=idx<3?count(n):'Escritas · '+inc;
+ $('seek').value=t
+}
+function pause(){running=false;cancelAnimationFrame(raf);$('go').textContent=reduce.matches?'Paso a paso':t>=18?'Ver de nuevo':t?'Continuar':'Ver demostración'}
+function jump(i){pause();manual=true;render(times[Math.max(0,Math.min(4,i))]);pause()}
+function tick(now){if(!running)return;render((now-start)/1000);if(t>=18)pause();else raf=requestAnimationFrame(tick)}
+function play(){if(running)return pause();if(reduce.matches)return jump((idx+1)%5);if(t>=18)t=0;else if(manual&&idx>0)t=times[idx]+2;manual=false;running=true;start=performance.now()-t*1000;$('go').textContent='Pausar';raf=requestAnimationFrame(tick)}
+$('go').onclick=play;$('next').onclick=()=>jump(idx+1);$('prev').onclick=()=>jump(idx-1);$('replay').onclick=()=>{jump(0);if(!reduce.matches)play()};$('seek').oninput=e=>{pause();manual=false;render(+e.target.value);pause()};$('sale').onchange=()=>{pause();t=0;init();pause()};reduce.onchange=()=>jump(idx);init();pause();
+</script></html>

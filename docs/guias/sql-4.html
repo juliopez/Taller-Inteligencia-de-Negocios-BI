@@ -1,0 +1,426 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Unir tablas con JOIN · BI Abierto</title><link rel="stylesheet" href="../portal.css"><script defer src="../portal.js"></script><body class="reader"><a class="skip" href="#main">Saltar al contenido</a><header><div class="wrap bar"><a class="brand" href="../Inicio.html"><svg width="35" height="32" viewBox="0 0 35 32" aria-hidden="true"><path fill="#6ff1c9" d="M0 17h8v15H0zM12 8h8v24h-8zM24 0h8v32h-8z"/></svg>BI Abierto</a><nav><a href="../Inicio.html#ruta">Ruta</a><a href="../Inicio.html#lab">Simuladores</a><a href="../galeria.html">Videos</a><a href="../Inicio.html#guias">Guías</a><a href="../biblioteca.html">Biblioteca</a><a href="../Inicio.html#proyectos">Proyectos</a><a href="../Inicio.html#recursos">Recursos</a></nav><a class="quiz" href="../retos/banco.html">Autoevaluación →</a></div></header><main id="main"><article><a href="../Inicio.html#guias">← Guías</a><h1 id="unir-tablas-con-join">Unir tablas con JOIN</h1><p>Explora en BI Visual Lab · <a href="../lab/join.html">INNER JOIN</a> · <a href="../lab/left.html">LEFT JOIN</a></p><details><summary>Secciones de la guía</summary><a class="toc" href="#2-qué-hace-join">2. ¿Qué hace JOIN?</a><a class="toc" href="#3-inner-join">3. INNER JOIN</a><a class="toc" href="#4-alias">4. Alias</a><a class="toc" href="#5-join-entre-ventas-y-detalle_ventas">5. JOIN entre VENTAS y
+DETALLE_VENTAS</a><a class="toc" href="#6-join-entre-múltiples-tablas">6. JOIN entre múltiples
+tablas</a><a class="toc" href="#7-construir-join-progresivamente">7. Construir JOIN
+progresivamente</a><a class="toc" href="#8-inner-join-vs-left-join">8. INNER JOIN vs LEFT JOIN</a><a class="toc" href="#taller-práctico">Taller práctico</a><a class="toc" href="#nivel-1--comprender-la-relación">Nivel 1 — Comprender la
+relación</a><a class="toc" href="#nivel-2--relacionar-productos-y-ventas">Nivel 2 — Relacionar
+productos y ventas</a><a class="toc" href="#nivel-3--reconstruir-una-transacción">Nivel 3 — Reconstruir una
+transacción</a><a class="toc" href="#nivel-4--left-join">Nivel 4 — LEFT JOIN</a><a class="toc" href="#nivel-5--detectar-ausencia-de-relaciones">Nivel 5 — Detectar
+ausencia de relaciones</a><a class="toc" href="#nivel-6--desafío">Nivel 6 — Desafío</a><a class="toc" href="#producto-de-la-práctica">Producto de la práctica</a><a class="toc" href="#cierre">Cierre</a></details>
+<h3 id="1-el-problema-los-datos-están-separados">1. El problema: los
+datos están separados</h3>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="op">*</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> ventas;</span></code></pre></div>
+<p>Podríamos obtener:</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: right;">id_venta</th>
+<th style="text-align: right;">id_cliente</th>
+<th>fecha_venta</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">101</td>
+<td style="text-align: right;">3</td>
+<td>15/09/2026</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">102</td>
+<td style="text-align: right;">1</td>
+<td>16/09/2026</td>
+</tr>
+</tbody>
+</table>
+<p>Pero el usuario no quiere saber que:</p>
+<blockquote>
+<p><code>id_cliente = 3</code></p>
+</blockquote>
+<p>Quiere saber:</p>
+<blockquote>
+<p><strong>¿Quién realizó la venta?</strong></p>
+</blockquote>
+<p>La respuesta se encuentra en otra tabla.</p>
+<pre class="text"><code>CLIENTES                      VENTAS
+
+id_cliente PK                 id_venta PK
+nombre                        id_cliente FK
+correo                        fecha_venta
+ciudad</code></pre>
+<p>Tenemos que <strong>relacionar ambas tablas</strong>.</p>
+<hr />
+<h1 id="2-qué-hace-join">2. ¿Qué hace JOIN?</h1>
+<p><code>JOIN</code> permite combinar registros de dos o más tablas
+utilizando una relación existente entre ellas.</p>
+<p>En nuestro modelo:</p>
+<pre class="text"><code>CLIENTES  1 ───── N  VENTAS</code></pre>
+<p>La conexión está definida por:</p>
+<pre class="text"><code>CLIENTES.id_cliente  PK
+          ↕
+VENTAS.id_cliente    FK</code></pre>
+<p>Por tanto, el modelamiento del modelo relacional comienza ahora a
+tener una consecuencia práctica directa.</p>
+<hr />
+<h1 id="3-inner-join">3. INNER JOIN</h1>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> columnas</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> tabla1</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="kw">INNER</span> <span class="kw">JOIN</span> tabla2</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    <span class="kw">ON</span> tabla1.campo <span class="op">=</span> tabla2.campo;</span></code></pre></div>
+<p>Aplicada al caso:</p>
+<div class="sourceCode" id="cb6"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> clientes.nombre,</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>       ventas.id_venta,</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>       ventas.fecha_venta</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> clientes</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="kw">INNER</span> <span class="kw">JOIN</span> ventas</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>    <span class="kw">ON</span> clientes.id_cliente <span class="op">=</span> ventas.id_cliente;</span></code></pre></div>
+<p>Resultado:</p>
+<table>
+<thead>
+<tr class="header">
+<th>nombre</th>
+<th style="text-align: right;">id_venta</th>
+<th>fecha_venta</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Ana Pérez</td>
+<td style="text-align: right;">101</td>
+<td>15/09/2026</td>
+</tr>
+<tr class="even">
+<td>Carlos Soto</td>
+<td style="text-align: right;">102</td>
+<td>16/09/2026</td>
+</tr>
+</tbody>
+</table>
+<p>La idea conceptual:</p>
+<blockquote>
+<p><strong>INNER JOIN muestra registros que poseen coincidencia entre
+las tablas relacionadas.</strong></p>
+</blockquote>
+<hr />
+<h1 id="4-alias">4. Alias</h1>
+<p>La consulta anterior funciona, pero podemos escribir:</p>
+<div class="sourceCode" id="cb7"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> c.nombre,</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>       v.id_venta,</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>       v.fecha_venta</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> clientes c</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="kw">INNER</span> <span class="kw">JOIN</span> ventas v</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    <span class="kw">ON</span> c.id_cliente <span class="op">=</span> v.id_cliente;</span></code></pre></div>
+<p>Explicar:</p>
+<pre class="text"><code>c → CLIENTES
+v → VENTAS</code></pre>
+<p>Los alias no cambian los datos ni las tablas.</p>
+<p>Son nombres temporales utilizados para simplificar y hacer más
+legible la consulta.</p>
+<p>Desde este momento los utilizaremos como <strong>buena práctica
+estándar</strong>.</p>
+<hr />
+<h1 id="5-join-entre-ventas-y-detalle_ventas">5. JOIN entre VENTAS y
+DETALLE_VENTAS</h1>
+<p>Ahora:</p>
+<pre class="text"><code>VENTAS 1 ───── N DETALLE_VENTAS</code></pre>
+<p>Consulta:</p>
+<div class="sourceCode" id="cb10"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> v.id_venta,</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>       v.fecha_venta,</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>       dv.id_producto,</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>       dv.cantidad</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> ventas v</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="kw">INNER</span> <span class="kw">JOIN</span> detalle_ventas dv</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>    <span class="kw">ON</span> v.id_venta <span class="op">=</span> dv.id_venta;</span></code></pre></div>
+<p>Pregunta:</p>
+<blockquote>
+<p>¿Por qué una misma venta puede aparecer varias veces?</p>
+</blockquote>
+<hr />
+<h1 id="6-join-entre-múltiples-tablas">6. JOIN entre múltiples
+tablas</h1>
+<p>Ahora queremos responder:</p>
+<blockquote>
+<p>¿Qué productos compró cada cliente?</p>
+</blockquote>
+<p>Necesitamos recorrer:</p>
+<pre class="text"><code>CLIENTES
+   ↓
+VENTAS
+   ↓
+DETALLE_VENTAS
+   ↓
+PRODUCTOS</code></pre>
+<p>Consulta:</p>
+<div class="sourceCode" id="cb12"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> c.nombre <span class="kw">AS</span> cliente,</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>       v.id_venta,</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>       p.nombre <span class="kw">AS</span> producto,</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>       dv.cantidad,</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>       dv.precio_unitario</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> clientes c</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a><span class="kw">INNER</span> <span class="kw">JOIN</span> ventas v</span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>    <span class="kw">ON</span> c.id_cliente <span class="op">=</span> v.id_cliente</span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a><span class="kw">INNER</span> <span class="kw">JOIN</span> detalle_ventas dv</span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>    <span class="kw">ON</span> v.id_venta <span class="op">=</span> dv.id_venta</span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a><span class="kw">INNER</span> <span class="kw">JOIN</span> productos p</span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>    <span class="kw">ON</span> dv.id_producto <span class="op">=</span> p.id_producto;</span></code></pre></div>
+<p><strong>A partir de cuatro tablas independientes reconstruimos una
+visión comprensible:</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Cliente</th>
+<th style="text-align: right;">Venta</th>
+<th>Producto</th>
+<th style="text-align: right;">Cantidad</th>
+<th style="text-align: right;">Precio</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Ana Pérez</td>
+<td style="text-align: right;">101</td>
+<td>Notebook</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">699990</td>
+</tr>
+<tr class="even">
+<td>Ana Pérez</td>
+<td style="text-align: right;">101</td>
+<td>Mouse</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">14990</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h1 id="7-construir-join-progresivamente">7. Construir JOIN
+progresivamente</h1>
+<p><strong>No construir inmediatamente una consulta de cuatro
+tablas.</strong></p>
+<p>Primero:</p>
+<pre class="text"><code>CLIENTES + VENTAS</code></pre>
+<p>Comprobar.</p>
+<p>Luego:</p>
+<pre class="text"><code>CLIENTES + VENTAS + DETALLE</code></pre>
+<p>Comprobar.</p>
+<p>Finalmente:</p>
+<pre class="text"><code>CLIENTES + VENTAS + DETALLE + PRODUCTOS</code></pre>
+<p>Comprobar.</p>
+<p>Esto permite detectar mucho más fácilmente:</p>
+<ul>
+<li>relaciones incorrectas;</li>
+<li>columnas equivocadas;</li>
+<li>resultados inesperados;</li>
+<li>errores en <code>ON</code>.</li>
+</ul>
+<hr />
+<h1 id="8-inner-join-vs-left-join">8. INNER JOIN vs LEFT JOIN</h1>
+<blockquote>
+<p>Queremos saber qué clientes han realizado compras.</p>
+</blockquote>
+<p><code>INNER JOIN</code> funciona perfectamente.</p>
+<p>Pero:</p>
+<blockquote>
+<p>¿Qué ocurre si queremos saber <strong>todos los clientes</strong>,
+incluso quienes nunca han comprado?</p>
+</blockquote>
+<p>Introducir:</p>
+<div class="sourceCode" id="cb16"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> c.nombre,</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>       v.id_venta</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> clientes c</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="kw">LEFT</span> <span class="kw">JOIN</span> ventas v</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>    <span class="kw">ON</span> c.id_cliente <span class="op">=</span> v.id_cliente;</span></code></pre></div>
+<p>La diferencia:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Tipo</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>INNER JOIN</code></td>
+<td>Solo registros relacionados</td>
+</tr>
+<tr class="even">
+<td><code>LEFT JOIN</code></td>
+<td>Todos los registros de la tabla izquierda</td>
+</tr>
+</tbody>
+</table>
+<p>Si un cliente no tiene ventas:</p>
+<pre class="text"><code>CLIENTE       ID_VENTA
+------------- --------
+Pedro Díaz    NULL</code></pre>
+<p>Esto nos permitirá posteriormente detectar información faltante.</p>
+<hr />
+<h1 id="taller-práctico">Taller práctico</h1>
+<h2 id="nivel-1--comprender-la-relación">Nivel 1 — Comprender la
+relación</h2>
+<h3 id="ejercicio-1">Ejercicio 1</h3>
+<p>Mostrar:</p>
+<ul>
+<li>nombre del cliente;</li>
+<li>identificador de venta;</li>
+<li>fecha de venta.</li>
+</ul>
+<p>Tablas:</p>
+<pre class="text"><code>CLIENTES
+VENTAS</code></pre>
+<p>Utilizar <code>INNER JOIN</code>.</p>
+<h3 id="ejercicio-2">Ejercicio 2</h3>
+<p>Modificar la consulta anterior utilizando alias:</p>
+<pre class="text"><code>c → CLIENTES
+v → VENTAS</code></pre>
+<hr />
+<h1 id="nivel-2--relacionar-productos-y-ventas">Nivel 2 — Relacionar
+productos y ventas</h1>
+<h3 id="ejercicio-3">Ejercicio 3</h3>
+<p>Mostrar:</p>
+<ul>
+<li>identificador de venta;</li>
+<li>identificador del producto;</li>
+<li>cantidad;</li>
+<li>precio unitario.</li>
+</ul>
+<p>Tablas:</p>
+<pre class="text"><code>VENTAS
+DETALLE_VENTAS</code></pre>
+<h3 id="ejercicio-4">Ejercicio 4</h3>
+<p>Modificar la consulta para mostrar el <strong>nombre del
+producto</strong> en lugar de solamente <code>id_producto</code>.</p>
+<p>Ahora necesitarán:</p>
+<pre class="text"><code>VENTAS
+     ↓
+DETALLE_VENTAS
+     ↓
+PRODUCTOS</code></pre>
+<p>Aquí comienza el JOIN múltiple.</p>
+<hr />
+<h1 id="nivel-3--reconstruir-una-transacción">Nivel 3 — Reconstruir una
+transacción</h1>
+<h3 id="ejercicio-5">Ejercicio 5</h3>
+<p>Construir una consulta que muestre:</p>
+<ul>
+<li>cliente;</li>
+<li>fecha de venta;</li>
+<li>producto;</li>
+<li>cantidad;</li>
+<li>precio unitario.</li>
+</ul>
+<hr />
+<h1 id="nivel-4--left-join">Nivel 4 — LEFT JOIN</h1>
+<h3 id="ejercicio-6">Ejercicio 6</h3>
+<p>Mostrar <strong>todos los clientes</strong>, tengan o no ventas.</p>
+<p>Visualizar:</p>
+<ul>
+<li>nombre;</li>
+<li>id_venta;</li>
+<li>fecha.</li>
+</ul>
+<p>Utilizar:</p>
+<div class="sourceCode" id="cb22"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="kw">LEFT</span> <span class="kw">JOIN</span></span></code></pre></div>
+<h3 id="ejercicio-7">Ejercicio 7</h3>
+<p>Mostrar todos los productos, incluso aquellos que nunca hayan sido
+vendidos.</p>
+<p>Visualizar:</p>
+<ul>
+<li>producto;</li>
+<li>id_detalle;</li>
+<li>cantidad.</li>
+</ul>
+<hr />
+<h1 id="nivel-5--detectar-ausencia-de-relaciones">Nivel 5 — Detectar
+ausencia de relaciones</h1>
+<h3 id="ejercicio-8">Ejercicio 8</h3>
+<p>Identificar exclusivamente los clientes que <strong>nunca han
+realizado una compra</strong>.</p>
+<p>Pista:</p>
+<pre class="text"><code>LEFT JOIN
++
+IS NULL</code></pre>
+<hr />
+<h1 id="nivel-6--desafío">Nivel 6 — Desafío</h1>
+<blockquote>
+<p><strong>El área comercial necesita un reporte que permita revisar
+todas las líneas de venta registradas. Para cada registro debe
+visualizarse el cliente, número de venta, fecha, producto, categoría,
+cantidad y precio unitario.</strong></p>
+</blockquote>
+<p>El resultado debería conceptualmente aproximarse a:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Cliente</th>
+<th style="text-align: right;">Venta</th>
+<th>Fecha</th>
+<th>Producto</th>
+<th>Categoría</th>
+<th style="text-align: right;">Cantidad</th>
+<th style="text-align: right;">Precio</th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table>
+<p>Aquí ya estamos dejando de preguntar:</p>
+<blockquote>
+<p>"Escriba un INNER JOIN".</p>
+</blockquote>
+<p>y comenzamos a preguntar:</p>
+<blockquote>
+<p>"La organización necesita esta información.
+<strong>Obténgala.</strong>"</p>
+</blockquote>
+<h1 id="producto-de-la-práctica">Producto de la práctica</h1>
+<p>Al finalizar, comprueba que tienes:</p>
+<p><strong><code>03_consultas_join.sql</code></strong></p>
+<p>incluyendo:</p>
+<ul>
+<li><code>INNER JOIN</code>;</li>
+<li>alias;</li>
+<li>JOIN de dos tablas;</li>
+<li>JOIN de tres tablas;</li>
+<li>JOIN de cuatro tablas;</li>
+<li><code>LEFT JOIN</code>;</li>
+<li>detección de registros sin relación.</li>
+</ul>
+<hr />
+<h1 id="cierre">Cierre</h1>
+<h3 id="1-join-depende-del-modelo">1. JOIN depende del modelo</h3>
+<p>No estamos relacionando tablas arbitrariamente:</p>
+<pre class="text"><code>PK ↔ FK</code></pre>
+<h3 id="2-inner-join-y-left-join-responden-preguntas-diferentes">2.
+INNER JOIN y LEFT JOIN responden preguntas diferentes</h3>
+<pre class="text"><code>INNER → coincidencias
+
+LEFT → todos los de la izquierda
+       + coincidencias cuando existan</code></pre>
+<h3
+id="3-una-mayor-cantidad-de-filas-no-significa-necesariamente-duplicidad">3.
+Una mayor cantidad de filas no significa necesariamente duplicidad</h3>
+<p>La <strong>granularidad</strong> de las tablas determina el
+resultado.</p>
+<p>Este concepto será extremadamente útil cuando lleguemos a Data
+Warehouse.</p>
+<h3 id="4-construir-consultas-progresivamente">4. Construir consultas
+progresivamente</h3>
+<pre class="text"><code>2 tablas
+   ↓
+validar
+   ↓
+3 tablas
+   ↓
+validar
+   ↓
+4 tablas</code></pre>
+<p><a href="../Inicio.html">Volver al inicio</a></p>
+</article></main><footer class="wrap">Dr. Julio López Núñez <a href="../LICENSE">Licencia MIT</a> <a href="../CITATION.cff">Citación</a> <a href="https://doi.org/10.5281/zenodo.18967207">DOI →</a><a href="#main">Subir ↑</a></footer></body></html>

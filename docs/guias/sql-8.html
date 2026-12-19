@@ -1,0 +1,459 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Construir el flujo ETL · BI Abierto</title><link rel="stylesheet" href="../portal.css"><script defer src="../portal.js"></script><body class="reader"><a class="skip" href="#main">Saltar al contenido</a><header><div class="wrap bar"><a class="brand" href="../Inicio.html"><svg width="35" height="32" viewBox="0 0 35 32" aria-hidden="true"><path fill="#6ff1c9" d="M0 17h8v15H0zM12 8h8v24h-8zM24 0h8v32h-8z"/></svg>BI Abierto</a><nav><a href="../Inicio.html#ruta">Ruta</a><a href="../Inicio.html#lab">Simuladores</a><a href="../galeria.html">Videos</a><a href="../Inicio.html#guias">Guías</a><a href="../biblioteca.html">Biblioteca</a><a href="../Inicio.html#proyectos">Proyectos</a><a href="../Inicio.html#recursos">Recursos</a></nav><a class="quiz" href="../retos/banco.html">Autoevaluación →</a></div></header><main id="main"><article><a href="../Inicio.html#guias">← Guías</a><h1 id="construir-el-flujo-etl">Construir el flujo ETL</h1><blockquote>Conserva id_detalle de la fuente como id_detalle_origen y guarda id_venta como id_venta_origen. Busca las claves sk_cliente, sk_producto y sk_tiempo antes de cargar la tabla de hechos.</blockquote><p>Explora en BI Visual Lab · <a href="../lab/etl.html">Proceso ETL</a> · <a href="../lab/cargas.html">Carga completa e incremental</a> · <a href="../lab/upsert.html">Insertar o actualizar</a></p><details><summary>Secciones de la guía</summary><a class="toc" href="#1-tenemos-dos-modelos-pero-falta-algo">1. Tenemos dos modelos,
+pero falta algo</a><a class="toc" href="#2-etl">2. ETL</a><a class="toc" href="#3-extract--qué-necesitamos-obtener">3. Extract — ¿qué
+necesitamos obtener?</a><a class="toc" href="#4-transform--por-qué-transformar">4. Transform — ¿por qué
+transformar?</a><a class="toc" href="#5-una-transformación-que-ya-conocemos">5. Una transformación que
+ya conocemos</a><a class="toc" href="#6-dim_tiempo-una-transformación-especial">6. DIM_TIEMPO: una
+transformación especial</a><a class="toc" href="#7-load--qué-cargamos-primero">7. Load — ¿qué cargamos
+primero?</a><a class="toc" href="#8-el-flujo-completo">8. El flujo completo</a><a class="toc" href="#9-qué-es-ssis">9. ¿Qué es SSIS?</a><a class="toc" href="#10-nuestro-etl">10. Nuestro ETL</a><a class="toc" href="#videos-de-apoyo--implementación-del-proceso-etl-con-ssis">Videos
+de apoyo — Implementación del proceso ETL con SSIS</a><a class="toc" href="#taller-práctico">Taller práctico</a><a class="toc" href="#etapa-1--preparar-el-entorno">Etapa 1 — Preparar el entorno</a><a class="toc" href="#etapa-2--primer-flujo-dim_cliente">Etapa 2 — Primer flujo:
+DIM_CLIENTE</a><a class="toc" href="#etapa-3--dim_producto">Etapa 3 — DIM_PRODUCTO</a><a class="toc" href="#etapa-4--dim_tiempo">Etapa 4 — DIM_TIEMPO</a><a class="toc" href="#etapa-5--fact_ventas">Etapa 5 — FACT_VENTAS</a><a class="toc" href="#etapa-6--ejecutar-el-proceso-completo">Etapa 6 — Ejecutar el
+proceso completo</a><a class="toc" href="#etapa-7--validación">Etapa 7 — Validación</a><a class="toc" href="#desafío-final">Desafío final</a><a class="toc" href="#producto-de-la-práctica">Producto de la práctica</a><a class="toc" href="#cierre">Cierre</a></details>
+<h2 id="1-tenemos-dos-modelos-pero-falta-algo">1. Tenemos dos modelos,
+pero falta algo</h2>
+<pre class="text"><code>BASE OPERACIONAL                       DATA WAREHOUSE
+
+CLIENTES                               DIM_CLIENTE
+PRODUCTOS                              DIM_PRODUCTO
+VENTAS                ???              DIM_TIEMPO
+DETALLE_VENTAS                         FACT_VENTAS</code></pre>
+<blockquote>
+<p><strong>¿Cómo llegan los datos desde el sistema operacional hasta el
+Data Warehouse?</strong></p>
+</blockquote>
+<p>No basta con crear las tablas destino.</p>
+<p>Necesitamos un proceso capaz de:</p>
+<ol type="1">
+<li>obtener los datos;</li>
+<li>prepararlos;</li>
+<li>cargarlos.</li>
+</ol>
+<hr />
+<h1 id="2-etl">2. ETL</h1>
+<p>Ahora la conectamos directamente con nuestro caso:</p>
+<pre class="text"><code>BASE OPERACIONAL
+      │
+      ▼
+   EXTRACT
+      │
+      ▼
+  TRANSFORM
+      │
+      ▼
+    LOAD
+      │
+      ▼
+DATA WAREHOUSE</code></pre>
+<h3 id="extract">Extract</h3>
+<p>Obtener los datos necesarios desde las fuentes.</p>
+<h3 id="transform">Transform</h3>
+<p>Prepararlos para cumplir con las necesidades del modelo destino.</p>
+<h3 id="load">Load</h3>
+<p>Insertarlos en las dimensiones y tabla de hechos del Data
+Warehouse.</p>
+<hr />
+<h1 id="3-extract--qué-necesitamos-obtener">3. Extract — ¿qué
+necesitamos obtener?</h1>
+<p>No necesariamente trasladamos toda la base operacional.</p>
+<p>Por ejemplo, para construir:</p>
+<pre class="text"><code>DIM_CLIENTE</code></pre>
+<p>necesitamos datos provenientes de:</p>
+<pre class="text"><code>CLIENTES</code></pre>
+<p>Para:</p>
+<pre class="text"><code>DIM_PRODUCTO</code></pre>
+<p>utilizaremos:</p>
+<pre class="text"><code>PRODUCTOS</code></pre>
+<p>Pero <code>FACT_VENTAS</code> necesita integrar:</p>
+<pre class="text"><code>VENTAS
+      +
+DETALLE_VENTAS</code></pre>
+<p>Por tanto, una primera idea fundamental:</p>
+<blockquote>
+<p><strong>ETL no significa copiar tablas.</strong></p>
+</blockquote>
+<p>El modelo destino determina qué datos necesitamos extraer.</p>
+<hr />
+<h1 id="4-transform--por-qué-transformar">4. Transform — ¿por qué
+transformar?</h1>
+<p>Supongamos que encontramos:</p>
+<pre class="text"><code>Nombre:     ana perez
+Ciudad:     VALPARAISO
+Categoría:  tecnologia</code></pre>
+<p>Podríamos querer almacenar:</p>
+<pre class="text"><code>Ana Perez
+Valparaiso
+Tecnología</code></pre>
+<p>Otros problemas habituales:</p>
+<ul>
+<li>espacios innecesarios;</li>
+<li>valores nulos;</li>
+<li>formatos diferentes;</li>
+<li>tipos incompatibles;</li>
+<li>fechas inconsistentes;</li>
+<li>duplicados;</li>
+<li>categorías escritas de distintas maneras.</li>
+</ul>
+<blockquote>
+<p><strong>Mover datos no garantiza calidad de datos.</strong></p>
+</blockquote>
+<hr />
+<h1 id="5-una-transformación-que-ya-conocemos">5. Una transformación que
+ya conocemos</h1>
+<p>Tenemos:</p>
+<pre class="text"><code>cantidad
+precio_unitario</code></pre>
+<p>Pero en <code>FACT_VENTAS</code> diseñamos:</p>
+<pre class="text"><code>importe</code></pre>
+<p>Por tanto:</p>
+<pre class="text"><code>importe = cantidad × precio_unitario</code></pre>
+<p>Esto permite conectar nuevamente con las agregaciones.</p>
+<p>Antes calculábamos:</p>
+<div class="sourceCode" id="cb13"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">SUM</span>(cantidad <span class="op">*</span> precio_unitario)</span></code></pre></div>
+<p>Ahora podemos generar <code>importe</code> durante el proceso de
+transformación y almacenarlo como medida en el modelo analítico.</p>
+<hr />
+<h1 id="6-dim_tiempo-una-transformación-especial">6. DIM_TIEMPO: una
+transformación especial</h1>
+<p>En el modelo operacional tenemos:</p>
+<pre class="text"><code>fecha_venta</code></pre>
+<p>Pero nuestra dimensión contiene:</p>
+<pre class="text"><code>fecha
+dia
+mes
+nombre_mes
+trimestre
+anio</code></pre>
+<p>El ETL deberá transformar:</p>
+<pre class="text"><code>2026-09-21</code></pre>
+<p>en algo conceptualmente equivalente a:</p>
+<pre class="text"><code>fecha        2026-09-21
+dia          21
+mes          9
+nombre_mes   Septiembre
+trimestre    3
+anio         2026</code></pre>
+<blockquote>
+<p><strong>El Data Warehouse no es una copia de la fuente.</strong></p>
+</blockquote>
+<hr />
+<h1 id="7-load--qué-cargamos-primero">7. Load — ¿qué cargamos
+primero?</h1>
+<pre class="text"><code>DIM_CLIENTE
+DIM_PRODUCTO
+DIM_TIEMPO
+       ↓
+FACT_VENTAS</code></pre>
+<blockquote>
+<p>¿Podemos cargar primero <code>FACT_VENTAS</code>?</p>
+</blockquote>
+<p>Conceptualmente no deberíamos, porque los registros de hechos deben
+poder relacionarse con las dimensiones.</p>
+<p>Por tanto:</p>
+<p><strong>primero dimensiones → después hechos.</strong></p>
+<hr />
+<h1 id="8-el-flujo-completo">8. El flujo completo</h1>
+<pre class="text"><code>┌─────────────────────┐
+│ BASE OPERACIONAL    │
+│                     │
+│ CLIENTES            │
+│ PRODUCTOS           │
+│ VENTAS              │
+│ DETALLE_VENTAS      │
+└──────────┬──────────┘
+           │
+           │ EXTRACT
+           ▼
+┌─────────────────────┐
+│ TRANSFORM           │
+│                     │
+│ limpieza            │
+│ estandarización     │
+│ cálculo importe     │
+│ tratamiento fechas  │
+└──────────┬──────────┘
+           │
+           │ LOAD
+           ▼
+┌─────────────────────┐
+│ DATA WAREHOUSE      │
+│                     │
+│ DIM_CLIENTE         │
+│ DIM_PRODUCTO        │
+│ DIM_TIEMPO          │
+│ FACT_VENTAS         │
+└─────────────────────┘</code></pre>
+<hr />
+<h1 id="9-qué-es-ssis">9. ¿Qué es SSIS?</h1>
+<p><strong>SQL Server Integration Services (SSIS)</strong> permite
+construir procesos de integración y transformación de datos.</p>
+<p>Para nuestra práctica utilizaremos principalmente:</p>
+<pre class="text"><code>SSIS Package
+     │
+     ├── Control Flow
+     │
+     └── Data Flow</code></pre>
+<h3 id="control-flow">Control Flow</h3>
+<p>Define <strong>qué tareas se ejecutan y en qué
+secuencia</strong>.</p>
+<h3 id="data-flow">Data Flow</h3>
+<p>Define <strong>cómo se mueven y transforman los datos</strong>.</p>
+<hr />
+<h1 id="10-nuestro-etl">10. Nuestro ETL</h1>
+<pre class="text"><code>CARGA DIM_CLIENTE
+        ↓
+CARGA DIM_PRODUCTO
+        ↓
+CARGA DIM_TIEMPO
+        ↓
+CARGA FACT_VENTAS</code></pre>
+<p>Cada bloque será un <code>Data Flow Task</code>.</p>
+<h1 id="videos-de-apoyo--implementación-del-proceso-etl-con-ssis">Videos
+de apoyo — Implementación del proceso ETL con SSIS</h1>
+<p>Los siguientes videos complementan el trabajo práctico de esta
+práctica y pueden utilizarse como guía durante la implementación del
+proceso ETL.</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Video</th>
+<th>Contenido</th>
+<th style="text-align: center;">Enlace</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1️⃣</td>
+<td><strong>ETL Básico en SSIS | Visual Studio Data Tools (Paso a
+Paso)</strong></td>
+<td style="text-align: center;"><a
+href="https://youtu.be/IcPZkuTDWuE">▶️ Ver video</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2️⃣</td>
+<td><strong>ETL Intermedio en SSIS: Transformación de Datos con Columnas
+Derivadas</strong></td>
+<td style="text-align: center;"><a
+href="https://youtu.be/aC-Aa-9fOXA">▶️ Ver video</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3️⃣</td>
+<td><strong>Carga Incremental en SSIS | ETL con Visual Studio Data
+Tools</strong></td>
+<td style="text-align: center;"><a
+href="https://youtu.be/gNtDZkjeoas">▶️ Ver video</a></td>
+</tr>
+</tbody>
+</table>
+<div class="tip">
+<div class="title">
+<p>Tip</p>
+</div>
+<p>Mantenga estos videos disponibles durante el laboratorio. Puede
+utilizarlos como guía para repetir los procedimientos realizados durante
+la demostración.</p>
+</div>
+<div class="important">
+<div class="title">
+<p>Important</p>
+</div>
+<p>El objetivo no es únicamente reproducir los pasos mostrados en los
+videos.<br />
+Al finalizar el trabajo debe ser capaz de reconocer qué operaciones
+corresponden a <strong>Extract</strong>, <strong>Transform</strong> y
+<strong>Load</strong>, y comprender cómo estas permiten poblar el modelo
+dimensional.</p>
+</div>
+<h1 id="taller-práctico">Taller práctico</h1>
+<h1 id="etapa-1--preparar-el-entorno">Etapa 1 — Preparar el entorno</h1>
+<p>Mostrar:</p>
+<ul>
+<li>SQL Server;</li>
+<li>base operacional;</li>
+<li>base <code>DW_COMERCIAL</code>;</li>
+<li>Visual Studio;</li>
+<li>proyecto Integration Services;</li>
+<li>paquete SSIS.</li>
+</ul>
+<p>Verificar que existen las estructuras destino:</p>
+<pre class="text"><code>DIM_CLIENTE
+DIM_PRODUCTO
+DIM_TIEMPO
+FACT_VENTAS</code></pre>
+<hr />
+<h1 id="etapa-2--primer-flujo-dim_cliente">Etapa 2 — Primer flujo:
+DIM_CLIENTE</h1>
+<p>Construir:</p>
+<pre class="text"><code>CLIENTES
+   │
+   ▼
+OLE DB Source
+   │
+   ▼
+Transformación
+   │
+   ▼
+OLE DB Destination
+   │
+   ▼
+DIM_CLIENTE</code></pre>
+<p>Ejemplo de transformación:</p>
+<pre class="text"><code>nombre → TRIM
+ciudad → estandarización</code></pre>
+<p>Ejecutar.</p>
+<p>Después verificar mediante SQL:</p>
+<div class="sourceCode" id="cb25"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="op">*</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> DIM_CLIENTE;</span></code></pre></div>
+<blockquote>
+<p><strong>Un ETL no termina cuando aparece el check verde. Termina
+cuando validamos el destino.</strong></p>
+</blockquote>
+<hr />
+<h1 id="etapa-3--dim_producto">Etapa 3 — DIM_PRODUCTO</h1>
+<pre class="text"><code>PRODUCTOS
+    ↓
+Transformación
+    ↓
+DIM_PRODUCTO</code></pre>
+<p>Campos:</p>
+<pre class="text"><code>id_producto
+nombre_producto
+categoria</code></pre>
+<p>Validar:</p>
+<div class="sourceCode" id="cb28"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="op">*</span></span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> DIM_PRODUCTO;</span></code></pre></div>
+<hr />
+<h1 id="etapa-4--dim_tiempo">Etapa 4 — DIM_TIEMPO</h1>
+<p>Este será probablemente el flujo conceptualmente más interesante.</p>
+<p>Origen:</p>
+<pre class="text"><code>VENTAS.fecha_venta</code></pre>
+<p>Destino:</p>
+<pre class="text"><code>DIM_TIEMPO</code></pre>
+<p>Generar:</p>
+<pre class="text"><code>fecha
+dia
+mes
+nombre_mes
+trimestre
+anio</code></pre>
+<hr />
+<h1 id="etapa-5--fact_ventas">Etapa 5 — FACT_VENTAS</h1>
+<p>Ahora integramos:</p>
+<pre class="text"><code>VENTAS
+   +
+DETALLE_VENTAS</code></pre>
+<p>Necesitamos obtener:</p>
+<pre class="text"><code>id_venta
+id_cliente
+id_producto
+fecha
+cantidad
+precio_unitario
+importe</code></pre>
+<p>La transformación fundamental:</p>
+<pre class="text"><code>importe = cantidad * precio_unitario</code></pre>
+<p>y posteriormente relacionar la fecha con <code>DIM_TIEMPO</code>.</p>
+<p>Destino:</p>
+<pre class="text"><code>FACT_VENTAS</code></pre>
+<hr />
+<h1 id="etapa-6--ejecutar-el-proceso-completo">Etapa 6 — Ejecutar el
+proceso completo</h1>
+<p>Control Flow:</p>
+<pre class="text"><code>[Cargar DIM_CLIENTE]
+          ↓
+[Cargar DIM_PRODUCTO]
+          ↓
+[Cargar DIM_TIEMPO]
+          ↓
+[Cargar FACT_VENTAS]</code></pre>
+<p>Ejecutar.</p>
+<p>Observar:</p>
+<pre class="text"><code>✓ DIM_CLIENTE
+      ↓
+✓ DIM_PRODUCTO
+      ↓
+✓ DIM_TIEMPO
+      ↓
+✓ FACT_VENTAS</code></pre>
+<hr />
+<h1 id="etapa-7--validación">Etapa 7 — Validación</h1>
+<p>Solicitar consultas como:</p>
+<div class="sourceCode" id="cb38"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="fu">COUNT</span>(<span class="op">*</span>)</span>
+<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> DIM_CLIENTE;</span></code></pre></div>
+<div class="sourceCode" id="cb39"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="fu">COUNT</span>(<span class="op">*</span>)</span>
+<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> DIM_PRODUCTO;</span></code></pre></div>
+<div class="sourceCode" id="cb40"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="fu">COUNT</span>(<span class="op">*</span>)</span>
+<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> DIM_TIEMPO;</span></code></pre></div>
+<div class="sourceCode" id="cb41"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="fu">COUNT</span>(<span class="op">*</span>)</span>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> FACT_VENTAS;</span></code></pre></div>
+<p>Luego:</p>
+<div class="sourceCode" id="cb42"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="fu">SUM</span>(importe)</span>
+<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> FACT_VENTAS;</span></code></pre></div>
+<p>Y comparar con el sistema operacional:</p>
+<div class="sourceCode" id="cb43"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="fu">SUM</span>(cantidad <span class="op">*</span> precio_unitario)</span>
+<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> DETALLE_VENTAS;</span></code></pre></div>
+<p>Pregunta:</p>
+<blockquote>
+<p><strong>¿Los resultados deberían coincidir?</strong></p>
+</blockquote>
+<blockquote>
+<p><strong>No validamos únicamente filas. También validamos
+métricas.</strong></p>
+</blockquote>
+<h1 id="desafío-final">Desafío final</h1>
+<blockquote>
+<p>Modifique el flujo para que el Data Warehouse almacene una única
+representación consistente de la categoría.</p>
+</blockquote>
+<h1 id="producto-de-la-práctica">Producto de la práctica</h1>
+<p>Comprueba que tienes:</p>
+<h3 id="1-script-de-creación">1. Script de creación</h3>
+<p><strong><code>06_creacion_dw.sql</code></strong></p>
+<h3 id="2-proyecto-ssis">2. Proyecto SSIS</h3>
+<p>Con los flujos:</p>
+<pre class="text"><code>DFT_DIM_CLIENTE
+DFT_DIM_PRODUCTO
+DFT_DIM_TIEMPO
+DFT_FACT_VENTAS</code></pre>
+<h3 id="3-script-de-validación">3. Script de validación</h3>
+<p><strong><code>07_validacion_etl.sql</code></strong></p>
+<p>con:</p>
+<ul>
+<li>conteos de registros;</li>
+<li>comprobación de dimensiones;</li>
+<li>comprobación de hechos;</li>
+<li>comparación de ingresos origen/destino.</li>
+</ul>
+<h1 id="cierre">Cierre</h1>
+<pre class="text"><code>SISTEMA OPERACIONAL
+CLIENTES
+PRODUCTOS
+VENTAS
+DETALLE
+        │
+        ▼
+       ETL
+        │
+ ┌──────┼───────┐
+ │      │       │
+ ▼      ▼       ▼
+Extract Transform Load
+        │
+        ▼
+DATA WAREHOUSE
+DIM_CLIENTE
+DIM_PRODUCTO
+DIM_TIEMPO
+FACT_VENTAS</code></pre>
+<p>Al crear tablas escribíamos datos directamente en una base.</p>
+<p>Durante la integración estamos <strong>moviendo, transformando y
+validando datos entre sistemas con propósitos diferentes</strong>.</p>
+<p><a href="../Inicio.html">Volver al inicio</a></p>
+</article></main><footer class="wrap">Dr. Julio López Núñez <a href="../LICENSE">Licencia MIT</a> <a href="../CITATION.cff">Citación</a> <a href="https://doi.org/10.5281/zenodo.18967207">DOI →</a><a href="#main">Subir ↑</a></footer></body></html>

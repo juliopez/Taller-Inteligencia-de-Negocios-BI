@@ -1,0 +1,318 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Crear una base de datos · BI Abierto</title><link rel="stylesheet" href="../portal.css"><script defer src="../portal.js"></script><body class="reader"><a class="skip" href="#main">Saltar al contenido</a><header><div class="wrap bar"><a class="brand" href="../Inicio.html"><svg width="35" height="32" viewBox="0 0 35 32" aria-hidden="true"><path fill="#6ff1c9" d="M0 17h8v15H0zM12 8h8v24h-8zM24 0h8v32h-8z"/></svg>BI Abierto</a><nav><a href="../Inicio.html#ruta">Ruta</a><a href="../Inicio.html#lab">Simuladores</a><a href="../galeria.html">Videos</a><a href="../Inicio.html#guias">Guías</a><a href="../biblioteca.html">Biblioteca</a><a href="../Inicio.html#proyectos">Proyectos</a><a href="../Inicio.html#recursos">Recursos</a></nav><a class="quiz" href="../retos/banco.html">Autoevaluación →</a></div></header><main id="main"><article><a href="../Inicio.html#guias">← Guías</a><h1 id="crear-una-base-de-datos">Crear una base de datos</h1><blockquote>Los ejemplos de creación de tablas usan un esquema de práctica separado del script completo de NovaMarket.</blockquote><p>Explora en BI Visual Lab · <a href="../lab/claves.html">Integridad referencial</a></p><details><summary>Secciones de la guía</summary><a class="toc" href="#1-del-modelo-a-la-implementación">1. Del modelo a la
+implementación</a><a class="toc" href="#2-qué-es-ddl">2. ¿Qué es DDL?</a><a class="toc" href="#3-conociendo-oracle-apex">3. Conociendo Oracle APEX</a><a class="toc" href="#4-create-table">4. CREATE TABLE</a><a class="toc" href="#5-tipos-de-datos">5. Tipos de datos</a><a class="toc" href="#6-primary-key">6. PRIMARY KEY</a><a class="toc" href="#7-foreign-key">7. FOREIGN KEY</a><a class="toc" href="#8-integridad-referencial">8. Integridad referencial</a><a class="toc" href="#taller-práctico">Taller práctico</a><a class="toc" href="#etapa-1--preparación-de-oracle-apex">Etapa 1 — Preparación de
+Oracle APEX</a><a class="toc" href="#etapa-2--crear-clientes">Etapa 2 — Crear CLIENTES</a><a class="toc" href="#etapa-3--crear-productos">Etapa 3 — Crear PRODUCTOS</a><a class="toc" href="#etapa-4--crear-ventas">Etapa 4 — Crear VENTAS</a><a class="toc" href="#etapa-5--crear-detalle_ventas">Etapa 5 — Crear
+DETALLE_VENTAS</a><a class="toc" href="#etapa-6--inspeccionar-el-modelo">Etapa 6 — Inspeccionar el
+modelo</a><a class="toc" href="#etapa-7--primera-carga-de-datos">Etapa 7 — Primera carga de
+datos</a><a class="toc" href="#etapa-8--provocar-un-error">Etapa 8 — Provocar un error</a><a class="toc" href="#cierre">Cierre</a><a class="toc" href="#producto-de-la-práctica">Producto de la práctica</a></details>
+<h2 id="1-del-modelo-a-la-implementación">1. Del modelo a la
+implementación</h2>
+<img alt="Modelo de clientes, ventas y productos" src="../image/IMG_01.png" width="800">
+
+<p>Hasta ahora tenemos una <strong>representación del
+problema</strong>.</p>
+<p>Pero todavía no existe ninguna base de datos.</p>
+<p>El siguiente paso consiste en traducir:</p>
+<p><strong>Entidad → Tabla</strong></p>
+<p><strong>Atributo → Columna</strong></p>
+<p><strong>PK → PRIMARY KEY</strong></p>
+<p><strong>FK → FOREIGN KEY</strong></p>
+<p><strong>Cardinalidad → Restricción entre tablas</strong></p>
+<hr />
+<h1 id="2-qué-es-ddl">2. ¿Qué es DDL?</h1>
+<p>SQL no es solamente un lenguaje para consultar datos.</p>
+<p>Existen diferentes familias de instrucciones.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Categoría</th>
+<th>Función</th>
+<th>Ejemplos</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>DDL</td>
+<td>Definir estructuras</td>
+<td><code>CREATE</code>, <code>ALTER</code>, <code>DROP</code></td>
+</tr>
+<tr class="even">
+<td>DML</td>
+<td>Manipular datos</td>
+<td><code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code></td>
+</tr>
+<tr class="odd">
+<td>DQL</td>
+<td>Consultar datos</td>
+<td><code>SELECT</code></td>
+</tr>
+</tbody>
+</table>
+<p>En esta práctica trabajaremos fundamentalmente con:</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span></span></code></pre></div>
+<p>y comenzaremos a utilizar:</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">INSERT</span></span></code></pre></div>
+<p>La manipulación y consulta de datos se profundizará en la Guía 3.</p>
+<hr />
+<h1 id="3-conociendo-oracle-apex">3. Conociendo Oracle APEX</h1>
+<p><a
+href="https://youtu.be/le0TFfD1DtA">https://youtu.be/le0TFfD1DtA</a></p>
+<h3 id="sql-scripts">SQL Scripts</h3>
+<p>Para ejecutar conjuntos de instrucciones.</p>
+<h3 id="sql-commands">SQL Commands</h3>
+<p>Para probar instrucciones individuales.</p>
+<h3 id="object-browser">Object Browser</h3>
+<p>Para inspeccionar tablas, columnas, claves y datos.</p>
+<p>Practica con una tabla de ejemplo. Usa Oracle APEX como <strong>el
+laboratorio</strong>.</p>
+<hr />
+<h1 id="4-create-table">4. CREATE TABLE</h1>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> clientes (</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    id_cliente <span class="dt">NUMBER</span>,</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    nombre <span class="dt">VARCHAR2</span>(<span class="dv">100</span>),</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    correo <span class="dt">VARCHAR2</span>(<span class="dv">150</span>),</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    ciudad <span class="dt">VARCHAR2</span>(<span class="dv">100</span>)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>);</span></code></pre></div>
+<pre class="text"><code>clientes        → tabla
+id_cliente      → columna
+NUMBER          → tipo de dato
+VARCHAR2(100)   → tipo y longitud</code></pre>
+<hr />
+<h1 id="5-tipos-de-datos">5. Tipos de datos</h1>
+<table>
+<thead>
+<tr class="header">
+<th>Tipo</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>NUMBER</code></td>
+<td>números</td>
+</tr>
+<tr class="even">
+<td><code>VARCHAR2(n)</code></td>
+<td>texto</td>
+</tr>
+<tr class="odd">
+<td><code>DATE</code></td>
+<td>fechas</td>
+</tr>
+</tbody>
+</table>
+<p>Ejemplos del modelo:</p>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>precio <span class="dt">NUMBER</span>(<span class="dv">10</span>,<span class="dv">2</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb6"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>nombre <span class="dt">VARCHAR2</span>(<span class="dv">100</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb7"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>fecha_venta <span class="dt">DATE</span></span></code></pre></div>
+<hr />
+<h1 id="6-primary-key">6. PRIMARY KEY</h1>
+<div class="sourceCode" id="cb8"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> clientes (</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    id_cliente <span class="dt">NUMBER</span> <span class="kw">PRIMARY</span> <span class="kw">KEY</span>,</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    nombre <span class="dt">VARCHAR2</span>(<span class="dv">100</span>) <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    correo <span class="dt">VARCHAR2</span>(<span class="dv">150</span>),</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    ciudad <span class="dt">VARCHAR2</span>(<span class="dv">100</span>)</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>);</span></code></pre></div>
+<blockquote>
+<p>¿Qué ocurriría si intentamos ingresar dos clientes con el mismo
+<code>id_cliente</code>?</p>
+</blockquote>
+<hr />
+<h1 id="7-foreign-key">7. FOREIGN KEY</h1>
+<p>Ahora vamos a introducir <code>VENTAS</code>.</p>
+<div class="sourceCode" id="cb9"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> ventas (</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    id_venta <span class="dt">NUMBER</span> <span class="kw">PRIMARY</span> <span class="kw">KEY</span>,</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    id_cliente <span class="dt">NUMBER</span> <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    fecha_venta <span class="dt">DATE</span> <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>    <span class="kw">CONSTRAINT</span> fk_ventas_cliente</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>        <span class="kw">FOREIGN</span> <span class="kw">KEY</span> (id_cliente)</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>        <span class="kw">REFERENCES</span> clientes(id_cliente)</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>);</span></code></pre></div>
+<p>Visualmente:</p>
+<pre class="text"><code>CLIENTES
+id_cliente PK
+     │
+     │ 1:N
+     ▼
+VENTAS
+id_venta   PK
+id_cliente FK</code></pre>
+<hr />
+<h1 id="8-integridad-referencial">8. Integridad referencial</h1>
+<p>Supongamos que no existe el cliente 99:</p>
+<div class="sourceCode" id="cb11"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="kw">INSERT</span> <span class="kw">INTO</span> ventas</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>(id_venta, id_cliente, fecha_venta)</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="kw">VALUES</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>(<span class="dv">1</span>, <span class="dv">99</span>, <span class="fu">SYSDATE</span>);</span></code></pre></div>
+<p>La operación debería ser rechazada.</p>
+<blockquote>
+<p>¿Es esto un problema de Oracle o es precisamente lo que queremos que
+ocurra?</p>
+</blockquote>
+<p>La respuesta:</p>
+<p><strong>La base de datos está protegiendo la consistencia del
+modelo.</strong></p>
+<hr />
+<hr />
+<h1 id="taller-práctico">Taller práctico</h1>
+<p>Esta vez la práctica tendrá un producto muy concreto:</p>
+<blockquote>
+<p><strong>Transformar el modelo relacional en una base de datos
+funcional.</strong></p>
+</blockquote>
+<hr />
+<h1 id="etapa-1--preparación-de-oracle-apex">Etapa 1 — Preparación de
+Oracle APEX</h1>
+<p>Tu objetivo</p>
+<ol type="1">
+<li>ingresar a Oracle APEX;</li>
+<li>acceder a su Workspace;</li>
+<li>ingresar a <code>SQL Workshop</code>;</li>
+<li>localizar <code>SQL Scripts</code>;</li>
+<li>localizar <code>Object Browser</code>.</li>
+</ol>
+<p>Crear un script denominado:</p>
+<pre class="text"><code>01_modelo_comercial</code></pre>
+<hr />
+<h1 id="etapa-2--crear-clientes">Etapa 2 — Crear CLIENTES</h1>
+<p>Implementar:</p>
+<pre class="text"><code>CLIENTES
+---------------------
+id_cliente
+nombre
+correo
+ciudad</code></pre>
+<p>Determina:</p>
+<ul>
+<li>tipos de datos;</li>
+<li>PK;</li>
+<li>campos obligatorios.</li>
+</ul>
+<hr />
+<h1 id="etapa-3--crear-productos">Etapa 3 — Crear PRODUCTOS</h1>
+<p>Implementar:</p>
+<pre class="text"><code>PRODUCTOS
+---------------------
+id_producto
+nombre
+categoria
+precio
+stock</code></pre>
+<hr />
+<h1 id="etapa-4--crear-ventas">Etapa 4 — Crear VENTAS</h1>
+<pre class="text"><code>VENTAS
+---------------------
+id_venta
+id_cliente
+fecha_venta</code></pre>
+<hr />
+<h1 id="etapa-5--crear-detalle_ventas">Etapa 5 — Crear
+DETALLE_VENTAS</h1>
+<pre class="text"><code>DETALLE_VENTAS
+---------------------
+id_detalle
+id_venta
+id_producto
+cantidad
+precio_unitario</code></pre>
+<p>Debe contener dos claves foráneas:</p>
+<pre class="text"><code>id_venta
+     ↓
+VENTAS.id_venta</code></pre>
+<p>y:</p>
+<pre class="text"><code>id_producto
+     ↓
+PRODUCTOS.id_producto</code></pre>
+<p>Al finalizar, el modelo físico deberá representar:</p>
+<pre class="text"><code>CLIENTES
+   1
+   │
+   N
+VENTAS
+   1
+   │
+   N
+DETALLE_VENTAS
+   N
+   │
+   1
+PRODUCTOS</code></pre>
+<hr />
+<h1 id="etapa-6--inspeccionar-el-modelo">Etapa 6 — Inspeccionar el
+modelo</h1>
+<p>Ingresar a:</p>
+<pre class="text"><code>SQL Workshop
+→ Object Browser
+→ Tables</code></pre>
+<p>Comprobar:</p>
+<ul>
+<li>cuatro tablas;</li>
+<li>columnas;</li>
+<li>tipos;</li>
+<li>PK;</li>
+<li>FK.</li>
+</ul>
+<hr />
+<h1 id="etapa-7--primera-carga-de-datos">Etapa 7 — Primera carga de
+datos</h1>
+<h3 id="clientes">CLIENTES</h3>
+<p>3 clientes.</p>
+<h3 id="productos">PRODUCTOS</h3>
+<p>5 productos.</p>
+<h3 id="ventas">VENTAS</h3>
+<p>3 ventas.</p>
+<h3 id="detalle_ventas">DETALLE_VENTAS</h3>
+<p>al menos 6 registros.</p>
+<hr />
+<h1 id="etapa-8--provocar-un-error">Etapa 8 — Provocar un error</h1>
+<p>Intenta insertar un detalle con un producto inexistente.</p>
+<p>Por ejemplo:</p>
+<div class="sourceCode" id="cb21"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="kw">INSERT</span> <span class="kw">INTO</span> detalle_ventas</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>(id_detalle, id_venta, id_producto, cantidad, precio_unitario)</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a><span class="kw">VALUES</span></span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>(<span class="dv">100</span>, <span class="dv">1</span>, <span class="dv">9999</span>, <span class="dv">2</span>, <span class="dv">1500</span>);</span></code></pre></div>
+<p>Observar el error.</p>
+<p>Luego responder:</p>
+<p><strong>¿Por qué Oracle rechazó el registro?</strong></p>
+<hr />
+<h1 id="cierre">Cierre</h1>
+<div class="sourceCode" id="cb22"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="op">*</span> <span class="kw">FROM</span> clientes;</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="op">*</span> <span class="kw">FROM</span> productos;</span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="op">*</span> <span class="kw">FROM</span> ventas;</span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="op">*</span> <span class="kw">FROM</span> detalle_ventas;</span></code></pre></div>
+<p>Al final de esta práctica usted deberá tener:</p>
+<ul>
+<li>cuatro tablas creadas;</li>
+<li>PK correctamente definidas;</li>
+<li>FK correctamente definidas;</li>
+<li>relaciones funcionando;</li>
+<li>datos iniciales cargados;</li>
+<li>comprensión básica de integridad referencial.</li>
+</ul>
+<hr />
+<h1 id="producto-de-la-práctica">Producto de la práctica</h1>
+<p><strong>Script <code>01_modelo_comercial.sql</code></strong></p>
+<p>que contendrá:</p>
+<pre class="text"><code>CREATE TABLE CLIENTES
+CREATE TABLE PRODUCTOS
+CREATE TABLE VENTAS
+CREATE TABLE DETALLE_VENTAS
+
++ carga inicial mediante INSERT</code></pre>
+<hr />
+<p><a href="../Inicio.html">Volver al inicio</a></p>
+</article></main><footer class="wrap">Dr. Julio López Núñez <a href="../LICENSE">Licencia MIT</a> <a href="../CITATION.cff">Citación</a> <a href="https://doi.org/10.5281/zenodo.18967207">DOI →</a><a href="#main">Subir ↑</a></footer></body></html>

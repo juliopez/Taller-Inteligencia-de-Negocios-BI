@@ -2,178 +2,69 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.18967207.svg)](https://doi.org/10.5281/zenodo.18967207) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-**Biblioteca educativa abierta** de Business Intelligence, Ingeniería de Datos, SQL y Power BI. Reúne tres rutas de formación independientes y proyectos aplicados para el aprendizaje autónomo.
-
-📘 **[Explorar el portal educativo](https://juliopez.github.io/Taller-Inteligencia-de-Negocios-BI/)** *(la publicación requiere activar GitHub Pages desde `main` y `/docs` después de integrar el PR)*.
-
-| Ruta | Recursos |
-|---|---|
-| [Inteligencia de Negocios](sesiones/README.md) | Fundamentos, ETL, SSIS, Pentaho, Power Automate y OLAP |
-| [Ingeniería de Datos y SQL](Fundamentos-SQL/README.md) | Nueve guías, datasets, scripts y proyecto NovaMarket |
-| [Power BI aplicado](Power_BI/README.md) | Taller de dashboards y dataset simulado de productividad científica |
-| [Proyectos](proyecto/) | Proyecto EduBI Chile y orientaciones de evaluación |
-
-Los nombres cronológicos de archivos y sesiones se mantienen por compatibilidad; el portal presenta una organización temática permanente. Las instrucciones curriculares y de evaluación del curso se conservan a continuación como documentación original.
-
----
-
-## Documentación original de la asignatura
-
-# Curso de Inteligencia de Negocios
-
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.18967207.svg)](https://doi.org/10.5281/zenodo.18967207)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-![Status](https://img.shields.io/badge/status-active%20development-brightgreen)
-
-Repositorio del curso **Inteligencia de Negocios**, centrado en el desarrollo de una solución de Business Intelligence utilizando datos abiertos del sistema educativo chileno.
-
-Open Educational Resource (OER) for Business Intelligence courses.
-
-## Estructura del repositorio
-
-- **sesiones/**
-  Presentaciones y materiales de cada sesión del curso.
-
-- **proyecto/**
-  Instrucciones, rúbrica y plantillas para el proyecto aplicado del curso.
-
-- **COURSE_INFO.md**
-  Información general del curso.
-
-- **CITATION.cff**
-  Metadatos para citar este repositorio académico.
-
-## Flujo del curso
-El curso sigue una progresión desde la gestión de datos hasta la visualización analítica y la introducción a técnicas de minería de datos. El siguiente diagrama resume el flujo de contenidos y evaluaciones del semestre.
-```mermaid
-flowchart TD
-
-A[Introduccion a BI] --> B[Gestion y almacenamiento de datos]
-
-B --> C[Modelos multidimensionales]
-
-C --> D[Evaluacion 1 - Modelo de datos]
-
-D --> E[ETL basico]
-
-E --> F[ETL avanzado - columnas derivadas y carga incremental]
-
-F --> G[Pentaho y automatizacion]
-
-G --> H[Evaluacion 2 - Procesos ETL]
-
-H --> I[Construccion de cubo OLAP]
-
-I --> J[Evaluacion 3 - Modelo analitico]
-
-J --> K[Visualizacion con Power BI]
-
-K --> L[Evaluacion final - Dashboard y analisis]
-
-L --> M[Introduccion a mineria de datos]
-```
-
-El curso se organiza en torno un proyecto aplicado, cuyo objetivo es construir un sistema de análisis de matrícula escolar mediante técnicas de BI.
-
----
-
-# Objetivo del curso
-
-Comprender cómo las organizaciones utilizan datos para apoyar la toma de decisiones mediante procesos de:
-
-- integración de datos
-- modelamiento analítico
-- construcción de indicadores
-- visualización mediante dashboards
-
----
-
-# Proyecto del curso
-
-Durante el semestre los estudiantes desarrollarán un sistema BI basado en datos abiertos del Ministerio de Educación de Chile.
-
-Producto final del curso:
-
-**Dashboard analítico de matrícula escolar en Chile**
-
----
-
-# Arquitectura del proyecto
-
-
-Datos abiertos MINEDUC
-↓
-Exploración de datos
-↓
-Procesos ETL
-↓
-Modelo dimensional
-↓
-Dashboard BI
-↓
-Análisis para toma de decisiones
-
-
----
-
-# Modelo dimensional
-
-El modelo analítico se basa en un **esquema estrella**.
-
-## Tabla de hechos
-
-**Hecho_Matricula**
-
-Medida principal:
-
-- matrícula_total
-
-## Dimensiones
-
-- Dim_Tiempo
-- Dim_Establecimiento
-- Dim_Territorio
-- Dim_Dependencia
-- Dim_Nivel_Educativo
-
----
-
-# Dashboard final esperado
-
-El dashboard del proyecto incluye cuatro vistas analíticas:
-
-1. Vista ejecutiva
-2. Análisis territorial
-3. Análisis institucional
-4. Exploración por establecimiento
-
----
-
-# Estructura del curso
-
-El curso se desarrolla en **15 sesiones**.
-
-| Unidad | Tema |
-|------|------|
-| U1 | Introducción a Business Intelligence |
-| U2 | Analítica de negocios |
-| U3 | Gobierno de datos |
-| U4 | Gestión de proyectos BI |
-
-
----
-
-# Recursos del curso
-
-- Presentaciones
-- datasets
-- guías de trabajo
-- videos del canal de YouTube
-
----
-
-# Autor
-
-Julio López Núñez  
-Ingeniero en Computación e Informática  
-Doctor en Política y Gestión Educativa
+El DOI identifica el recurso original. Para citar esta adaptación indica también la versión del repositorio consultada.
+
+[**Abrir el portal BI Abierto**](https://juliopez.github.io/Taller-Inteligencia-de-Negocios-BI/) · [Simuladores](https://juliopez.github.io/Taller-Inteligencia-de-Negocios-BI/Inicio.html#lab) · [Videos](https://juliopez.github.io/Taller-Inteligencia-de-Negocios-BI/galeria.html)
+
+## De los datos a las decisiones
+
+Aprende a convertir registros en una recomendación que puedas defender. Elige una entrada según lo que quieras hacer.
+
+- [Empiezo desde cero](docs/ruta/01.md) · calcula una venta con una hoja de cálculo.
+- [Quiero consultar datos](docs/ruta/03.md) · practica SQL con NovaMarket.
+- [Quiero integrar y automatizar](docs/ruta/05.md) · compara dos cargas.
+- [Quiero crear un tablero](docs/ruta/08.md) · utiliza datos simulados de investigación.
+- [Quiero desarrollar un proyecto](docs/ruta/10.md) · elige un problema y verifica tu solución.
+
+## Cómo explorar el portal
+
+Para usarlo sin conexión, descarga el repositorio y abre `docs/Inicio.html`. En línea, abre [Inicio.html](https://juliopez.github.io/Taller-Inteligencia-de-Negocios-BI/Inicio.html). También puedes servir la carpeta `docs` como sitio estático. Los recursos externos y la obtención de datos de EduBI Chile requieren conexión.
+
+- [BI Visual Lab](https://juliopez.github.io/Taller-Inteligencia-de-Negocios-BI/Inicio.html#lab) reúne 18 simuladores con control de reproducción, selección de escenarios y alternativa paso a paso.
+- [Galería](https://juliopez.github.io/Taller-Inteligencia-de-Negocios-BI/galeria.html) permite revisar los 18 videos.
+- [Biblioteca](https://juliopez.github.io/Taller-Inteligencia-de-Negocios-BI/biblioteca.html) organiza 22 presentaciones, 10 lecturas y 5 fichas.
+- [Preparación](https://juliopez.github.io/Taller-Inteligencia-de-Negocios-BI/preparacion.html) orienta sobre los entornos para las prácticas.
+
+## Ruta completa
+
+1. [Fundamentos de BI](docs/ruta/01.md) · ¿Cuánto se vendió en la venta 1001?
+2. [Modelo relacional](docs/ruta/02.md) · ¿Cómo reconstruirías una compra sin repetir los datos del cliente?
+3. [SQL y consultas](docs/ruta/03.md) · ¿Por qué aumentan las filas al unir tablas?
+4. [Modelo dimensional](docs/ruta/04.md) · ¿Cómo conservar el precio histórico?
+5. [Integración y ETL](docs/ruta/05.md) · ¿Se perdió información al integrar las fuentes?
+6. [Automatización](docs/ruta/06.md) · ¿Qué pasa si el mismo archivo llega dos veces?
+7. [Análisis OLAP](docs/ruta/07.md) · ¿Cómo se explica el importe anual por zona?
+8. [Power BI](docs/ruta/08.md) · ¿Cómo explorar publicaciones sin duplicar proyectos?
+9. [Indicadores y decisiones](docs/ruta/09.md) · ¿Qué decisión justifica el indicador?
+10. [Proyecto integrador](docs/ruta/10.md) · ¿Puede alguien reproducir tu conclusión?
+
+## Laboratorio local
+
+Descomprime el paquete completo. Desde la carpeta `docs` que contiene [laboratorio.py](docs/laboratorio.py), ejecuta `python3 laboratorio.py` o `py laboratorio.py` en Windows con Python 3 instalado. No requiere paquetes externos. La base temporal se crea en memoria y desaparece al cerrar el programa. Para probar tus propias consultas, añade una línea al final del script, por ejemplo `print(consulta("SELECT COUNT(*) FROM ventas"))`.
+
+Las guías de SQL incluyen ejemplos didácticos con datos propios. Usa esquemas de prueba separados si vas a crear tablas o practicar modificaciones. Para verificar los resultados de la ruta usa los [CSV incluidos](docs/datos/README.md).
+
+## Biblioteca de prácticas
+
+- [Extraer y cargar datos](docs/guias/etl-4.md)
+- [Calcular columnas derivadas](docs/guias/etl-5.md)
+- [Cargas incrementales](docs/guias/etl-6.md)
+- [Servicios web con Pentaho](docs/guias/etl-7.md)
+- [Extracción web con Pentaho](docs/guias/etl-8.md)
+- [Flujos con Power Automate](docs/guias/etl-9.md)
+- [De los datos al modelo relacional](docs/guias/sql-1.md)
+- [Crear una base de datos](docs/guias/sql-2.md)
+- [Consultar y modificar registros](docs/guias/sql-3.md)
+- [Unir tablas con JOIN](docs/guias/sql-4.md)
+- [Agregaciones e indicadores](docs/guias/sql-5.md)
+- [Resolver preguntas con SQL](docs/guias/sql-6.md)
+- [Diseñar un almacén de datos](docs/guias/sql-7.md)
+- [Construir el flujo ETL](docs/guias/sql-8.md)
+- [Explorar datos con OLAP](docs/guias/sql-9.md)
+- [Productividad científica en Power BI](docs/guias/tablero.md)
+- [Transición entre motores](docs/sql/README.md)
+- [Banco de 123 preguntas](docs/retos/banco.md)
+
+## Autoría
+
+Dr. Julio López Núñez · [Citación](CITATION.cff) · [Licencia MIT](LICENSE) · [DOI](https://doi.org/10.5281/zenodo.18967207)

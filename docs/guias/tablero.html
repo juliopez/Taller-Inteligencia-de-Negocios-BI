@@ -1,0 +1,1009 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Productividad científica en Power BI · BI Abierto</title><link rel="stylesheet" href="../portal.css"><script defer src="../portal.js"></script><body class="reader"><a class="skip" href="#main">Saltar al contenido</a><header><div class="wrap bar"><a class="brand" href="../Inicio.html"><svg width="35" height="32" viewBox="0 0 35 32" aria-hidden="true"><path fill="#6ff1c9" d="M0 17h8v15H0zM12 8h8v24h-8zM24 0h8v32h-8z"/></svg>BI Abierto</a><nav><a href="../Inicio.html#ruta">Ruta</a><a href="../Inicio.html#lab">Simuladores</a><a href="../galeria.html">Videos</a><a href="../Inicio.html#guias">Guías</a><a href="../biblioteca.html">Biblioteca</a><a href="../Inicio.html#proyectos">Proyectos</a><a href="../Inicio.html#recursos">Recursos</a></nav><a class="quiz" href="../retos/banco.html">Autoevaluación →</a></div></header><main id="main"><article><a href="../Inicio.html#guias">← Guías</a><h1 id="productividad-científica-en-power-bi">Productividad científica
+en Power BI</h1><blockquote>Los datos de investigación son simulados. En 30 de las 100 publicaciones, el año de publicación precede al inicio del proyecto vinculado. Usa las relaciones para practicar conteos. Verifica las fechas antes de atribuir resultados a la financiación.</blockquote><p>Explora en BI Visual Lab · <a href="../lab/relaciones.html">Filtros en Power BI</a> · <a href="../lab/contexto.html">Contexto de filtro en DAX</a> · <a href="../lab/meta.html">Indicador y meta</a></p><details><summary>Secciones de la guía</summary><a class="toc" href="#1-introducción">1. Introducción</a><a class="toc" href="#2-objetivo-del-laboratorio">2. Objetivo del laboratorio</a><a class="toc" href="#3-qué-es-power-bi">3. ¿Qué es Power BI?</a><a class="toc" href="#4-diferencias-entre-excel-y-power-bi">4. Diferencias entre
+<em>Excel y Power BI</em></a><a class="toc" href="#41-ejemplo-conceptual">4.1 Ejemplo conceptual</a><a class="toc" href="#5-caso-de-estudio-del-laboratorio">5. Caso de estudio del
+laboratorio</a><a class="toc" href="#6-modelo-de-datos-y-relaciones">6. Modelo de datos y
+relaciones</a><a class="toc" href="#61-tablas-del-modelo">6.1 Tablas del modelo</a><a class="toc" href="#62-explicación-simple-de-primary-key-y-foreign-key">6.2
+Explicación simple de Primary Key y Foreign Key</a><a class="toc" href="#63-importancia-del-modelo-relacional">6.3 Importancia del modelo
+relacional</a><a class="toc" href="#7-ejercicios">7. Ejercicios</a><a class="toc" href="#ejercicio-1--importación-y-relación-de-datos">Ejercicio 1 —
+Importación y relación de datos</a><a class="toc" href="#ejercicio-2--visualizaciones">Ejercicio 2 — Visualizaciones</a><a class="toc" href="#ejercicio-3--filtros-e-interactividad-del-dashboard">Ejercicio 3
+— Filtros e interactividad del dashboard</a><a class="toc" href="#ejercicio-4--dashboard">Ejercicio 4 — Dashboard</a><a class="toc" href="#8-reflexiones-finales">8. Reflexiones finales</a><a class="toc" href="#9-próximos-pasos-y-aplicaciones-posibles">9. Próximos pasos y
+aplicaciones posibles</a></details>
+<p>Usa los tres CSV de investigación del <a
+href="../datos/Inicio.html">índice de datos</a>.</p>
+<h1 id="1-introducción">1. Introducción</h1>
+<p>En los últimos años, las organizaciones han incrementado
+significativamente la cantidad de datos disponibles para apoyar procesos
+de gestión, monitoreo y toma de decisiones. En el contexto
+universitario, esta información puede encontrarse en ámbitos como:</p>
+<ul>
+<li>productividad científica;</li>
+<li>proyectos de investigación;</li>
+<li>matrícula;</li>
+<li>indicadores académicos;</li>
+<li>gestión administrativa;</li>
+<li>y seguimiento institucional.</li>
+</ul>
+<p>Tradicionalmente, gran parte de estos análisis se realizan utilizando
+<em>Microsoft Excel</em>, especialmente mediante:</p>
+<ul>
+<li>tablas dinámicas;</li>
+<li>gráficos;</li>
+<li>filtros;</li>
+<li>y funciones de búsqueda.</li>
+</ul>
+<p>Sin embargo, a medida que los datos aumentan en volumen y
+complejidad, surgen nuevas necesidades relacionadas con:</p>
+<ul>
+<li>integración de múltiples fuentes;</li>
+<li>automatización de reportes;</li>
+<li>análisis interactivo;</li>
+<li>y construcción de dashboards ejecutivos.</li>
+</ul>
+<p>En este contexto, <strong>Power BI</strong> se ha consolidado como
+una de las principales herramientas de <em>Business Intelligence</em>
+utilizadas para:</p>
+<ul>
+<li>analizar datos;</li>
+<li>construir visualizaciones;</li>
+<li>integrar múltiples tablas;</li>
+<li>y generar informes dinámicos e interactivos.</li>
+</ul>
+<p>El presente laboratorio tiene un enfoque principalmente práctico y
+busca introducir los fundamentos básicos de <strong>Power BI
+Desktop</strong> utilizando un caso de estudio relacionado con
+productividad científica universitaria. En esta práctica trabajarás con
+múltiples tablas conectadas entre sí, construyendo visualizaciones y
+<em>dashboards</em> similares a los utilizados en entornos
+institucionales reales.</p>
+<p><img src="IMG-1.png" alt="Análisis visual de datos" /></p>
+<hr />
+<h1 id="2-objetivo-del-laboratorio">2. Objetivo del laboratorio</h1>
+<p>Comprender los fundamentos básicos de <strong>Power BI
+Desktop</strong> mediante la construcción guiada de un
+<em>dashboard</em> institucional de productividad científica, utilizando
+múltiples tablas relacionadas (03) y visualizaciones interactivas.</p>
+<hr />
+<h1 id="3-qué-es-power-bi">3. ¿Qué es Power BI?</h1>
+<p><strong>Power BI</strong> es una herramienta de análisis y
+visualización de datos desarrollada por <em>Microsoft</em> que
+permite:</p>
+<ul>
+<li>conectar múltiples fuentes de información;</li>
+<li>construir modelos de datos;</li>
+<li>crear visualizaciones dinámicas;</li>
+<li>y diseñar <em>dashboards</em> interactivos.</li>
+</ul>
+<p>A diferencia de una planilla tradicional <em>(Excel)</em>,
+<strong>Power BI</strong> trabaja utilizando múltiples tablas
+relacionadas, permitiendo integrar información de manera más eficiente y
+escalable.</p>
+<p>Entre sus principales capacidades se encuentran:</p>
+<ul>
+<li>análisis interactivo;</li>
+<li>actualización dinámica de información;</li>
+<li>integración de múltiples tablas;</li>
+<li>construcción de indicadores;</li>
+<li>y creación de <em>dashboards</em> ejecutivos.</li>
+</ul>
+<p><strong>Power BI</strong> ofrece dos alternativas de trabajo: en la
+nube y en escritorio. En este laboratorio se utilizará <strong>Power BI
+Desktop</strong> la versión gratuita de la herramienta, instalada
+localmente en cada computador.</p>
+<p><img src="IMG-2.png" alt="Power BI Desktop" /></p>
+<hr />
+<h1 id="4-diferencias-entre-excel-y-power-bi">4. Diferencias entre
+<em>Excel y Power BI</em></h1>
+<p><em>Excel y Power BI</em> son herramientas complementarias y ambas
+cumplen un rol importante en el análisis de datos. Sin embargo,
+presentan diferencias importantes en la forma de trabajar la
+información.</p>
+<p><em>Excel</em> posee grandes fortalezas para:</p>
+<ul>
+<li>cálculos;</li>
+<li>trabajo tabular;</li>
+<li>análisis rápidos;</li>
+<li>funciones;</li>
+<li>y elaboración de reportes simples.</li>
+</ul>
+<p><strong>Power BI</strong>, en cambio, se orienta especialmente a:</p>
+<ul>
+<li>integrar múltiples tablas;</li>
+<li>automatizar análisis;</li>
+<li>construir <em>dashboards</em>;</li>
+<li>y explorar información de manera interactiva.</li>
+</ul>
+<p><strong>Comparación general</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Excel</th>
+<th>Power BI</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Trabaja principalmente con hojas independientes</td>
+<td>Trabaja con múltiples tablas relacionadas</td>
+</tr>
+<tr class="even">
+<td>Uso frecuente de BUSCARV/BUSCARX</td>
+<td>Uso de relaciones entre tablas</td>
+</tr>
+<tr class="odd">
+<td>Tablas dinámicas manuales</td>
+<td>Visualizaciones dinámicas automáticas</td>
+</tr>
+<tr class="even">
+<td>Gráficos generalmente estáticos</td>
+<td>Dashboards interactivos</td>
+</tr>
+<tr class="odd">
+<td>Orientado a análisis individuales</td>
+<td>Orientado a análisis integrados</td>
+</tr>
+<tr class="even">
+<td>Menor escalabilidad</td>
+<td>Mayor capacidad para integrar datos</td>
+</tr>
+</tbody>
+</table>
+<p><img src="IMG-3.png" alt="Comparación de Excel y Power BI" /></p>
+<hr />
+<h2 id="41-ejemplo-conceptual">4.1 Ejemplo conceptual</h2>
+<p>En <em>Excel</em>, si se desea conectar información entre hojas,
+normalmente se utilizan:</p>
+<ul>
+<li>BUSCARV;</li>
+<li>BUSCARX;</li>
+<li>referencias;</li>
+<li>o consolidación manual.</li>
+</ul>
+<p>En <strong>Power BI</strong>, las tablas se relacionan mediante
+identificadores comunes, permitiendo que la información “converse”
+automáticamente. Esto permite construir visualizaciones integradas sin
+necesidad de copiar información manualmente entre tablas.</p>
+<p><img src="IMG-4.png" alt="Relaciones entre tablas" /></p>
+<hr />
+<h1 id="5-caso-de-estudio-del-laboratorio">5. Caso de estudio del
+laboratorio</h1>
+<p>Durante el laboratorio se trabajará con un caso de estudio
+relacionado con productividad científica universitaria.</p>
+<p>El objetivo será construir un <em>dashboard</em> institucional
+utilizando información asociada a:</p>
+<ul>
+<li>investigadores;</li>
+<li>proyectos de investigación;</li>
+<li>y publicaciones científicas.</li>
+</ul>
+<p>Para ello se utilizarán tres archivos <em>CSV</em> relacionados entre
+sí:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Tabla</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Investigadores</td>
+<td>Información general de académicos e investigadores</td>
+</tr>
+<tr class="even">
+<td>Proyectos</td>
+<td>Información sobre proyectos de investigación</td>
+</tr>
+<tr class="odd">
+<td>Publicaciones</td>
+<td>Registro de publicaciones científicas</td>
+</tr>
+</tbody>
+</table>
+<p>El caso de estudio simula un escenario institucional real donde
+distintas fuentes de información deben integrarse para apoyar procesos
+de análisis y toma de decisiones.</p>
+<hr />
+<h1 id="6-modelo-de-datos-y-relaciones">6. Modelo de datos y
+relaciones</h1>
+<p>Uno de los conceptos más importantes de <strong>Power BI</strong> es
+la posibilidad de trabajar con múltiples tablas relacionadas.</p>
+<p>En este laboratorio, las tablas estarán conectadas mediante
+identificadores comunes, permitiendo construir un modelo integrado de
+información.</p>
+<hr />
+<h2 id="61-tablas-del-modelo">6.1 Tablas del modelo</h2>
+<p><strong>Tabla: Investigadores</strong></p>
+<p>Contiene información relacionada con:</p>
+<ul>
+<li>nombre del investigador;</li>
+<li>departamento;</li>
+<li>categoría académica;</li>
+<li>jornada.</li>
+</ul>
+<p>La columna: <code>ID_Investigador</code> corresponde al identificador
+único de cada investigador.</p>
+<p><strong>Tabla: Proyectos</strong></p>
+<p>Contiene información relacionada con:</p>
+<ul>
+<li>proyectos de investigación;</li>
+<li>tipo de proyecto;</li>
+<li>estado;</li>
+<li>monto adjudicado;</li>
+<li>año de inicio.</li>
+</ul>
+<p>La columna: <code>ID_Proyecto</code> identifica de manera única cada
+proyecto.</p>
+<p><strong>Tabla: Publicaciones</strong></p>
+<p>Contiene información relacionada con:</p>
+<ul>
+<li>publicaciones científicas;</li>
+<li>año;</li>
+<li>tipo de publicación;</li>
+<li>revista;</li>
+<li>indexación;</li>
+<li>investigador asociado;</li>
+<li>proyecto asociado.</li>
+</ul>
+<p>Esta tabla actúa como punto central del modelo.</p>
+<p><strong>Relaciones entre tablas</strong></p>
+<p>Esta es una representación de como se vera nuestro modelo de datos
+cargado en <strong>Power BI.</strong></p>
+<p><img src="IMG-5.png" alt="Modelo de productividad científica" /></p>
+<p>Basándonos en este modelo de datos, la lectura correcta seria la
+siguiente:</p>
+<ul>
+<li>Un <strong>investigador</strong> puede tener muchas
+<strong>publicaciones</strong>.</li>
+<li>Un <strong>proyecto</strong> puede estar asociado a muchas
+<strong>publicaciones</strong>.</li>
+</ul>
+<hr />
+<h2 id="62-explicación-simple-de-primary-key-y-foreign-key">6.2
+Explicación simple de Primary Key y Foreign Key</h2>
+<p>La <strong>Primary Key</strong> corresponde a un identificador único
+dentro de una tabla.</p>
+<p>Por ejemplo: <code>ID_Investigador</code> permite identificar
+individualmente a cada investigador.</p>
+<p>La <strong>Foreign Key</strong> corresponde a un campo utilizado para
+conectar una tabla con otra.</p>
+<p>Por ejemplo: <code>ID_Investigador</code> también aparece en la tabla
+<code>Publicaciones</code>, permitiendo asociar cada publicación con un
+investigador específico.</p>
+<hr />
+<h2 id="63-importancia-del-modelo-relacional">6.3 Importancia del modelo
+relacional</h2>
+<p>A diferencia de <em>Excel</em>, donde muchas veces toda la
+información se concentra en una única hoja, <strong>Power BI</strong>
+permite:</p>
+<ul>
+<li>mantener tablas separadas;</li>
+<li>reducir duplicidad de información;</li>
+<li>automatizar relaciones;</li>
+<li>y construir análisis más escalables.</li>
+</ul>
+<p>Este enfoque constituye una de las principales bases del trabajo en
+<em>Business Intelligence.</em></p>
+<hr />
+<hr />
+<h1 id="7-ejercicios">7. Ejercicios</h1>
+<h2 id="ejercicio-1--importación-y-relación-de-datos">Ejercicio 1 —
+Importación y relación de datos</h2>
+<h3 id="objetivo-del-ejercicio">Objetivo del ejercicio</h3>
+<p>Comprender cómo <strong>Power BI</strong> permite trabajar con
+múltiples tablas relacionadas para construir un modelo de datos
+integrado.</p>
+<hr />
+<hr />
+<h3 id="archivos-utilizados">Archivos utilizados</h3>
+<ul>
+<li><code>Investigadores.csv</code></li>
+<li><code>Proyectos.csv</code></li>
+<li><code>Publicaciones.csv</code></li>
+</ul>
+<hr />
+<h3 id="introducción">Introducción</h3>
+<p>En este ejercicio se trabajará con un conjunto de datos relacionados
+con productividad científica universitaria. La información se encuentra
+distribuida en múltiples tablas, simulando una situación real de gestión
+institucional.</p>
+<p>A diferencia de <em>Excel</em>, donde muchas veces toda la
+información se consolida manualmente en una sola hoja, <strong>Power
+BI</strong> permite trabajar con tablas separadas que se conectan
+mediante relaciones.</p>
+<p>Este enfoque facilita:</p>
+<ul>
+<li>organizar mejor los datos;</li>
+<li>evitar duplicidad de información;</li>
+<li>automatizar análisis;</li>
+<li>y construir dashboards más escalables.</li>
+</ul>
+<hr />
+<h3 id="parte-1--importación-de-archivos-csv">Parte 1 — Importación de
+archivos CSV</h3>
+<h4 id="paso-1">Paso 1</h4>
+<p>Abrir Power BI Desktop.</p>
+<hr />
+<h4 id="paso-2">Paso 2</h4>
+<p>Seleccionar: <code>Inicio → Obtener datos → Texto/CSV</code></p>
+<hr />
+<h4 id="paso-3">Paso 3</h4>
+<p>Importar los siguientes archivos:</p>
+<ul>
+<li><code>Investigadores.csv</code></li>
+<li><code>Proyectos.csv</code></li>
+<li><code>Publicaciones.csv</code></li>
+</ul>
+<hr />
+<h4 id="paso-4">Paso 4</h4>
+<p>Seleccionar la opción: <code>Cargar</code> para incorporar las tablas
+al modelo de datos.</p>
+<hr />
+<h3 id="parte-2--exploración-de-tablas">Parte 2 — Exploración de
+tablas</h3>
+<p>Una vez cargados los datos, revisar:</p>
+<ul>
+<li>nombres de tablas;</li>
+<li>nombres de columnas;</li>
+<li>tipos de datos;</li>
+<li>cantidad de registros.</li>
+</ul>
+<p>Observar especialmente:</p>
+<ul>
+<li>identificadores;</li>
+<li>columnas de texto;</li>
+<li>columnas numéricas;</li>
+<li>años;</li>
+<li>relaciones potenciales entre tablas.</li>
+</ul>
+<hr />
+<h3 id="parte-3--creación-de-relaciones">Parte 3 — Creación de
+relaciones</h3>
+<p><strong>Power BI</strong> permite conectar tablas mediante campos
+comunes.</p>
+<p>En este caso se crearán las siguientes relaciones:</p>
+<h4 id="relación-1">Relación 1</h4>
+<p><code>Publicaciones.ID_Investigador → Investigadores.ID_Investigador</code></p>
+<hr />
+<h4 id="relación-2">Relación 2</h4>
+<p><code>Publicaciones.ID_Proyecto → Proyectos.ID_Proyecto</code></p>
+<hr />
+<h3 id="conceptos-principales-del-ejercicio">Conceptos principales del
+ejercicio</h3>
+<p>Durante esta actividad se introducen los siguientes conceptos:</p>
+<ul>
+<li>tablas;</li>
+<li>columnas;</li>
+<li>tipos de datos;</li>
+<li>relaciones;</li>
+<li>Primary Key;</li>
+<li>Foreign Key.</li>
+</ul>
+<hr />
+<h3
+id="diferencias-respecto-al-trabajo-tradicional-en-excel">Diferencias
+respecto al trabajo tradicional en Excel</h3>
+<p>En <em>Excel</em>, este tipo de tareas normalmente requiere:</p>
+<ul>
+<li>múltiples hojas;</li>
+<li>funciones <code>BUSCARV</code> o <code>BUSCARH</code>;</li>
+<li>copia manual de columnas;</li>
+<li>consolidación manual de datos.</li>
+</ul>
+<p>En <strong>Power BI</strong>:</p>
+<ul>
+<li>las tablas permanecen separadas;</li>
+<li>las relaciones conectan automáticamente la información;</li>
+<li>no es necesario duplicar datos;</li>
+<li>y el modelo queda centralizado.</li>
+</ul>
+<hr />
+<h3 id="resultado-esperado">Resultado esperado</h3>
+<p>Al finalizar el ejercicio, comprueba que ves:</p>
+<ul>
+<li>tres tablas independientes;</li>
+<li>relaciones conectadas entre ellas;</li>
+<li>y un modelo de datos funcional listo para construir
+visualizaciones.</li>
+</ul>
+<hr />
+<h3 id="reflexión-final-del-ejercicio">Reflexión final del
+ejercicio</h3>
+<p>Este ejercicio introduce uno de los conceptos más importantes de
+<strong>Power BI</strong>:</p>
+<blockquote>
+<p>Los datos no necesitan estar en una sola hoja para poder analizarse
+conjuntamente.</p>
+</blockquote>
+<p>Las relaciones permiten que múltiples tablas “conversen” entre sí de
+manera automática, facilitando la construcción de <em>dashboards</em> e
+informes interactivos.</p>
+<h2 id="ejercicio-2--visualizaciones">Ejercicio 2 — Visualizaciones</h2>
+<h3 id="objetivo-del-ejercicio-1">Objetivo del ejercicio</h3>
+<p>Construir visualizaciones interactivas utilizando información
+proveniente de múltiples tablas relacionadas.</p>
+<hr />
+<hr />
+<h3 id="introducción-1">Introducción</h3>
+<p>Una vez construido el modelo de datos, Power BI permite generar
+visualizaciones automáticamente utilizando la información conectada
+entre tablas.</p>
+<p>A diferencia de <em>Excel</em>, donde normalmente se requiere:</p>
+<ul>
+<li>crear tablas dinámicas;</li>
+<li>seleccionar rangos manualmente;</li>
+<li>actualizar gráficos;</li>
+<li>o reorganizar información;</li>
+</ul>
+<p><strong>Power BI</strong> permite construir visualizaciones dinámicas
+simplemente arrastrando campos al área de trabajo.</p>
+<p>En este ejercicio se crearán las primeras visualizaciones de un
+<em>dashboard</em>.</p>
+<hr />
+<h3 id="parte-1--crear-gráfico-de-publicaciones-por-año">Parte 1 — Crear
+gráfico de publicaciones por año</h3>
+<h4 id="paso-1-1">Paso 1</h4>
+<p>Seleccionar un gráfico de columnas.</p>
+<hr />
+<h4 id="paso-2-1">Paso 2</h4>
+<p>Incorporar los siguientes campos:</p>
+<p><strong>Eje X</strong> <code>Año_Publicacion</code></p>
+<p><strong>Valores</strong> <code>Conteo de ID_Publicacion</code></p>
+<h4 id="resultado-esperado-1">Resultado esperado</h4>
+<p>Visualizar la cantidad de publicaciones por año.</p>
+<hr />
+<h3 id="parte-2--crear-gráfico-de-publicaciones-por-departamento">Parte
+2 — Crear gráfico de publicaciones por departamento</h3>
+<h4 id="paso-1-2">Paso 1</h4>
+<p>Insertar un gráfico de barras.</p>
+<hr />
+<h4 id="paso-2-2">Paso 2</h4>
+<p>Agregar:</p>
+<p><strong>Eje</strong> <code>Departamento</code></p>
+<p><strong>Valores</strong> <code>Conteo de ID_Publicacion</code></p>
+<p><strong>Concepto importante</strong></p>
+<p>Este gráfico utiliza información proveniente de:</p>
+<ul>
+<li>la tabla <code>Investigadores</code>;</li>
+<li>y la tabla <code>Publicaciones</code>.</li>
+</ul>
+<p>La relación creada en el ejercicio anterior permite combinar
+automáticamente los datos.</p>
+<hr />
+<h3 id="parte-3--crear-gráfico-por-indexación">Parte 3 — Crear gráfico
+por indexación</h3>
+<h4 id="paso-1-3">Paso 1</h4>
+<p>Insertar un gráfico circular o de barras.</p>
+<hr />
+<h4 id="paso-2-3">Paso 2</h4>
+<p>Agregar:</p>
+<p><strong>Categoría</strong> <code>Indexacion</code></p>
+<p><strong>Valores</strong> <code>Conteo de ID_Publicacion</code></p>
+<hr />
+<p><strong>Resultado esperado</strong></p>
+<p>Visualizar la distribución de publicaciones según tipo de
+indexación:</p>
+<ul>
+<li>WoS;</li>
+<li>Scopus;</li>
+<li>SciELO;</li>
+<li>Otra.</li>
+</ul>
+<hr />
+<h3 id="parte-4--crear-indicador-kpi">Parte 4 — Crear indicador KPI</h3>
+<h4 id="paso-1-4">Paso 1</h4>
+<p>Insertar una visualización tipo <strong>Tarjeta</strong></p>
+<hr />
+<h4 id="paso-2-4">Paso 2</h4>
+<p>Agregar: <code>Conteo de ID_Publicacion</code></p>
+<hr />
+<p><strong>Resultado esperado</strong></p>
+<p>Visualizar el total general de publicaciones registradas en el
+sistema.</p>
+<hr />
+<h3 id="conceptos-principales-del-ejercicio-1">Conceptos principales del
+ejercicio</h3>
+<p>Durante esta actividad se introducen los siguientes conceptos:</p>
+<ul>
+<li>visualizaciones;</li>
+<li>agregación automática;</li>
+<li>conteo de registros;</li>
+<li>gráficos interactivos;</li>
+<li>KPIs;</li>
+<li>análisis integrado.</li>
+</ul>
+<p>Aunque no se explique formalmente, este ejercicio introduce:</p>
+<ol type="1">
+<li><strong>Agregación automática de datos</strong> <strong>Power
+BI</strong> resume información automáticamente sin necesidad de crear
+tablas dinámicas manuales.</li>
+<li><strong>Uso simultáneo de múltiples tablas</strong> Las
+visualizaciones combinan información proveniente de distintas tablas
+relacionadas.</li>
+<li><strong>Modelo centralizado</strong> El análisis se realiza sobre el
+modelo completo y no sobre hojas aisladas.</li>
+</ol>
+<hr />
+<h4
+id="diferencias-respecto-al-trabajo-tradicional-en-excel-1">Diferencias
+respecto al trabajo tradicional en Excel</h4>
+<p>En <em>Excel</em>, este tipo de análisis normalmente requiere:</p>
+<ul>
+<li>tablas dinámicas;</li>
+<li>consolidación manual;</li>
+<li>actualización de rangos;</li>
+<li>copia de gráficos;</li>
+<li>y reorganización frecuente de datos.</li>
+</ul>
+<p>En <strong>Power BI</strong>:</p>
+<ul>
+<li>las visualizaciones se construyen automáticamente;</li>
+<li>los gráficos permanecen conectados al modelo;</li>
+<li>y cualquier actualización de datos se refleja dinámicamente.</li>
+</ul>
+<hr />
+<h3 id="resultado-esperado-2">Resultado esperado</h3>
+<p>Al finalizar el ejercicio, comprueba que tienes:</p>
+<ul>
+<li>múltiples visualizaciones;</li>
+<li>gráficos dinámicos;</li>
+<li>un KPI institucional;</li>
+<li>y un panel inicial de análisis académico.</li>
+</ul>
+<p>Las visualizaciones deberían mostrar:</p>
+<ul>
+<li>publicaciones por año;</li>
+<li>publicaciones por departamento;</li>
+<li>publicaciones por indexación;</li>
+<li>total de publicaciones.</li>
+</ul>
+<hr />
+<h3 id="reflexión-final-del-ejercicio-1">Reflexión final del
+ejercicio</h3>
+<p>Este ejercicio introduce una de las principales fortalezas de
+<strong>Power BI</strong>:</p>
+<blockquote>
+<p>La capacidad de transformar múltiples tablas relacionadas en
+visualizaciones dinámicas e interactivas de manera rápida y
+automatizada.</p>
+</blockquote>
+<p>A diferencia de <em>Excel</em>, donde gran parte del trabajo implica
+preparar manualmente los datos, <strong>Power BI</strong> permite
+enfocarse directamente en el análisis y la interpretación de la
+información.</p>
+<h2 id="ejercicio-3--filtros-e-interactividad-del-dashboard">Ejercicio 3
+— Filtros e interactividad del dashboard</h2>
+<h4 id="objetivo-del-ejercicio-2">Objetivo del ejercicio</h4>
+<p>Comprender cómo <strong>Power BI</strong> permite crear
+<em>dashboards</em> interactivos mediante filtros y segmentadores que
+modifican simultáneamente múltiples visualizaciones.</p>
+<hr />
+<h1></h1>
+<hr />
+<h4 id="introducción-2">Introducción</h4>
+<p>Uno de los principales diferenciadores de <strong>Power BI</strong>
+respecto a <em>Excel</em> es la capacidad de generar interactividad
+automática entre gráficos, tablas e indicadores.</p>
+<p>En <em>Excel</em>, normalmente:</p>
+<ul>
+<li>cada gráfico funciona de manera independiente;</li>
+<li>los filtros deben aplicarse manualmente;</li>
+<li>o se requieren configuraciones adicionales con tablas dinámicas y
+segmentadores.</li>
+</ul>
+<p>En <strong>Power BI</strong>, las visualizaciones se encuentran
+conectadas al modelo de datos y reaccionan automáticamente a las
+selecciones realizadas por el usuario.</p>
+<p>En este ejercicio se incorporarán filtros interactivos al
+<em>dashboard</em> institucional.</p>
+<hr />
+<h3 id="parte-1--crear-segmentador-por-departamento">Parte 1 — Crear
+segmentador por departamento</h3>
+<h4 id="paso-1-5">Paso 1</h4>
+<p>Seleccionar la visualización: <code>Segmentación de datos</code></p>
+<hr />
+<h4 id="paso-2-5">Paso 2</h4>
+<p>Agregar el campo: <code>Departamento</code></p>
+<hr />
+<h4 id="resultado-esperado-3">Resultado esperado</h4>
+<p>El usuario podrá filtrar todas las visualizaciones del
+<em>dashboard</em> según departamento académico.</p>
+<p>Por ejemplo:</p>
+<ul>
+<li>Ingeniería;</li>
+<li>Educación;</li>
+<li>Ciencias Sociales;</li>
+<li>Ciencias de la Salud.</li>
+</ul>
+<hr />
+<h3 id="parte-2--crear-segmentador-por-indexación">Parte 2 — Crear
+segmentador por indexación</h3>
+<h4 id="paso-1-6">Paso 1</h4>
+<p>Insertar un nuevo segmentador.</p>
+<hr />
+<h4 id="paso-2-6">Paso 2</h4>
+<p>Agregar el campo: <code>Indexacion</code></p>
+<hr />
+<h4 id="resultado-esperado-4">Resultado esperado</h4>
+<p>El <em>dashboard</em> podrá mostrar únicamente publicaciones:</p>
+<ul>
+<li>WoS;</li>
+<li>Scopus;</li>
+<li>SciELO;</li>
+<li>u otras categorías.</li>
+</ul>
+<hr />
+<h3 id="parte-3--crear-segmentador-por-año">Parte 3 — Crear segmentador
+por año</h3>
+<h4 id="paso-1-7">Paso 1</h4>
+<p>Agregar un nuevo segmentador.</p>
+<hr />
+<h4 id="paso-2-7">Paso 2</h4>
+<p>Incorporar: <code>Año_Publicacion</code></p>
+<hr />
+<h4 id="resultado-esperado-5">Resultado esperado</h4>
+<p>Explora la evolución temporal de la productividad científica.</p>
+<hr />
+<h3 id="parte-4--explorar-interactividad">Parte 4 — Explorar
+interactividad</h3>
+<p>Interactuar con:</p>
+<ul>
+<li>gráficos;</li>
+<li>barras;</li>
+<li>filtros;</li>
+<li>y segmentadores.</li>
+</ul>
+<p>Observar cómo:</p>
+<ul>
+<li>todas las visualizaciones cambian simultáneamente;</li>
+<li>los KPIs se actualizan automáticamente;</li>
+<li>y el dashboard responde dinámicamente a las selecciones
+realizadas.</li>
+</ul>
+<hr />
+<h3 id="conceptos-principales-del-ejercicio-2">Conceptos principales del
+ejercicio</h3>
+<p>Durante esta actividad se introducen los siguientes conceptos:</p>
+<ul>
+<li>filtros;</li>
+<li>segmentadores;</li>
+<li>interactividad;</li>
+<li>análisis dinámico;</li>
+<li>dashboards interactivos;</li>
+<li>exploración visual de datos.</li>
+</ul>
+<p>Aunque no se expliquen formalmente, este ejercicio introduce:</p>
+<ol type="1">
+<li><strong>Modelo interactivo de análisis</strong> Las visualizaciones
+ya no son estáticas. El usuario puede explorar la información
+dinámicamente.</li>
+<li><strong>Conexión automática entre visualizaciones</strong> Todos los
+gráficos se encuentran vinculados al modelo de datos central.</li>
+<li><strong>Navegación analítica</strong> El <em>dashboard</em> deja de
+ser un reporte fijo y se transforma en una herramienta de
+exploración.</li>
+</ol>
+<hr />
+<h3
+id="diferencias-respecto-al-trabajo-tradicional-en-excel-2">Diferencias
+respecto al trabajo tradicional en <em>Excel</em></h3>
+<p>En <em>Excel</em>, este tipo de interacción normalmente requiere:</p>
+<ul>
+<li>múltiples tablas dinámicas;</li>
+<li>segmentadores independientes;</li>
+<li>actualización manual;</li>
+<li>o configuraciones adicionales complejas.</li>
+</ul>
+<p>En <strong>Power BI</strong>:</p>
+<ul>
+<li>todas las visualizaciones reaccionan automáticamente;</li>
+<li>los filtros afectan simultáneamente todo el <em>dashboard</em>;</li>
+<li>y el análisis se vuelve mucho más dinámico.</li>
+</ul>
+<hr />
+<h3 id="resultado-esperado-6">Resultado esperado</h3>
+<p>Al finalizar el ejercicio, comprueba que tienes:</p>
+<ul>
+<li>un <em>dashboard</em> interactivo;</li>
+<li>múltiples filtros dinámicos;</li>
+<li>visualizaciones conectadas;</li>
+<li>y capacidad de explorar información institucional en tiempo
+real.</li>
+</ul>
+<hr />
+<h3 id="reflexión-final-del-ejercicio-2">Reflexión final del
+ejercicio</h3>
+<p>Este ejercicio introduce una de las capacidades más potentes de
+<strong>Power BI</strong>:</p>
+<blockquote>
+<p>La posibilidad de construir <em>dashboards</em> dinámicos e
+interactivos donde toda la información se encuentra conectada
+automáticamente.</p>
+</blockquote>
+<p>Más que generar gráficos estáticos, <strong>Power BI</strong> permite
+explorar datos institucionales de manera flexible, rápida y visual.</p>
+<h2 id="ejercicio-4--dashboard">Ejercicio 4 — Dashboard</h2>
+<h3 id="objetivo-del-ejercicio-3">Objetivo del ejercicio</h3>
+<p>Integrar visualizaciones, indicadores y filtros en un
+<em>dashboard</em> que permita analizar información de productividad
+científica de manera clara, interactiva y visual.</p>
+<hr />
+<hr />
+<h3 id="introducción-3">Introducción</h3>
+<p>En los ejercicios anteriores se construyó:</p>
+<ul>
+<li>el modelo de datos;</li>
+<li>las relaciones entre tablas;</li>
+<li>las visualizaciones;</li>
+<li>y los filtros interactivos.</li>
+</ul>
+<p>En esta actividad final, todos esos elementos serán organizados en un
+dashboard institucional similar a los utilizados en contextos reales de
+gestión universitaria.</p>
+<p>El objetivo no es únicamente construir gráficos, sino transformar
+datos en información visual que facilite:</p>
+<ul>
+<li>análisis;</li>
+<li>monitoreo;</li>
+<li>toma de decisiones;</li>
+<li>y comunicación de resultados.</li>
+</ul>
+<hr />
+<h3 id="parte-1--organización-del-espacio-de-trabajo">Parte 1 —
+Organización del espacio de trabajo</h3>
+<h4 id="paso-1-8">Paso 1</h4>
+<p>Reorganizar las visualizaciones construidas previamente dentro de una
+misma página del informe.</p>
+<hr />
+<h4 id="paso-2-8">Paso 2</h4>
+<p>Distribuir los elementos considerando:</p>
+<ul>
+<li>orden visual;</li>
+<li>alineación;</li>
+<li>legibilidad;</li>
+<li>tamaño;</li>
+<li>y claridad.</li>
+</ul>
+<hr />
+<h4 id="recomendación-visual">Recomendación visual</h4>
+<p>Se recomienda ubicar:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Elemento</th>
+<th>Ubicación sugerida</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>KPI principal</td>
+<td>Parte superior</td>
+</tr>
+<tr class="even">
+<td>Segmentadores</td>
+<td>Lado izquierdo o superior</td>
+</tr>
+<tr class="odd">
+<td>Gráficos temporales</td>
+<td>Zona central</td>
+</tr>
+<tr class="even">
+<td>Rankings y distribución</td>
+<td>Parte inferior</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="parte-2--incorporar-título-institucional">Parte 2 — Incorporar
+título institucional</h3>
+<h4 id="paso-1-9">Paso 1</h4>
+<p>Insertar un cuadro de texto.</p>
+<hr />
+<h4 id="paso-2-9">Paso 2</h4>
+<p>Agregar un título similar a:
+<code>Dashboard de Productividad Científica</code></p>
+<hr />
+<h4 id="paso-3-1">Paso 3</h4>
+<p>Opcionalmente incorporar:</p>
+<ul>
+<li>fecha;</li>
+<li>nombre de la facultad;</li>
+<li>o subtítulo descriptivo.</li>
+</ul>
+<hr />
+<h3 id="parte-3--ajustar-visualizaciones">Parte 3 — Ajustar
+visualizaciones</h3>
+<p>Revisar:</p>
+<ul>
+<li>tamaños;</li>
+<li>colores;</li>
+<li>títulos;</li>
+<li>etiquetas;</li>
+<li>y legibilidad de gráficos.</li>
+</ul>
+<hr />
+<h4 id="recomendaciones">Recomendaciones</h4>
+<p>Evitar:</p>
+<ul>
+<li>exceso de colores;</li>
+<li>demasiados gráficos;</li>
+<li>saturación visual.</li>
+</ul>
+<p>Priorizar:</p>
+<ul>
+<li>claridad;</li>
+<li>simplicidad;</li>
+<li>lectura rápida.</li>
+</ul>
+<hr />
+<h3 id="parte-4--validar-interactividad">Parte 4 — Validar
+interactividad</h3>
+<p>Probar:</p>
+<ul>
+<li>filtros;</li>
+<li>segmentadores;</li>
+<li>selección de gráficos;</li>
+<li>interacción entre visualizaciones.</li>
+</ul>
+<p>Verificar que:</p>
+<ul>
+<li>los KPIs cambien;</li>
+<li>los gráficos respondan;</li>
+<li>y el dashboard permanezca coherente.</li>
+</ul>
+<hr />
+<h3 id="parte-5--interpretación-del-dashboard">Parte 5 — Interpretación
+del dashboard</h3>
+<p>Analizar visualmente preguntas como:</p>
+<ul>
+<li>¿Qué departamento presenta mayor productividad?</li>
+<li>¿Qué tipo de indexación predomina?</li>
+<li>¿Cómo evoluciona la producción científica en el tiempo?</li>
+<li>¿Qué investigadores destacan?</li>
+<li>¿Qué proyectos presentan mayor actividad?</li>
+</ul>
+<hr />
+<h3 id="conceptos-principales-del-ejercicio-3">Conceptos principales del
+ejercicio</h3>
+<p>Durante esta actividad se introducen los siguientes conceptos:</p>
+<ul>
+<li><em>dashboards</em>;</li>
+<li>diseño visual;</li>
+<li>indicadores ejecutivos;</li>
+<li>análisis institucional;</li>
+<li>integración de visualizaciones;</li>
+<li><em>storytelling</em> visual básico.</li>
+</ul>
+<p>Aunque no se expliquen formalmente, este ejercicio introduce:</p>
+<ol type="1">
+<li><strong>Comunicación visual de datos</strong> Los
+<em>dashboards</em> permiten transformar datos complejos en información
+comprensible.</li>
+<li><strong>Análisis integrado</strong> Múltiples indicadores pueden
+analizarse simultáneamente en un mismo entorno visual.</li>
+<li><strong>Toma de decisiones basada en datos</strong> El
+<em>dashboard</em> facilita identificar:
+<ul>
+<li>tendencias;</li>
+<li>comportamientos;</li>
+<li>áreas destacadas;</li>
+<li>y oportunidades de mejora.</li>
+</ul></li>
+</ol>
+<hr />
+<h3
+id="diferencias-respecto-al-trabajo-tradicional-en-excel-3">Diferencias
+respecto al trabajo tradicional en Excel</h3>
+<p>En <em>Excel</em>, construir un panel similar normalmente
+requiere:</p>
+<ul>
+<li>múltiples hojas;</li>
+<li>gráficos independientes;</li>
+<li>segmentadores separados;</li>
+<li>actualización manual;</li>
+<li>y reorganización frecuente de datos.</li>
+</ul>
+<p>En <strong>Power BI</strong>:</p>
+<ul>
+<li>todas las visualizaciones permanecen conectadas;</li>
+<li>los filtros afectan automáticamente todo el informe;</li>
+<li>y el dashboard se actualiza dinámicamente.</li>
+</ul>
+<hr />
+<h3 id="resultado-esperado-7">Resultado esperado</h3>
+<p>Al finalizar el ejercicio, comprueba que tienes:</p>
+<ul>
+<li>un <em>dashboard</em> ejecutivo funcional;</li>
+<li>múltiples visualizaciones conectadas;</li>
+<li>filtros interactivos;</li>
+<li>KPIs institucionales;</li>
+<li>y un entorno visual listo para análisis académico.</li>
+</ul>
+<hr />
+<h3 id="reflexión-final-del-ejercicio-3">Reflexión final del
+ejercicio</h3>
+<p>Este ejercicio integra los principales conceptos trabajados durante
+el laboratorio:</p>
+<ul>
+<li>modelos de datos;</li>
+<li>relaciones entre tablas;</li>
+<li>visualizaciones;</li>
+<li>filtros interactivos;</li>
+<li>y dashboards ejecutivos.</li>
+</ul>
+<p>Más que reemplazar <em>Excel</em>, <strong>Power BI</strong> permite
+ampliar las capacidades tradicionales de análisis institucional mediante
+herramientas visuales, dinámicas e integradas.</p>
+<hr />
+<h1 id="8-reflexiones-finales">8. Reflexiones finales</h1>
+<p>Durante el desarrollo del laboratorio se trabajaron algunos de los
+conceptos fundamentales de <strong>Power BI Desktop</strong> utilizando
+un caso de estudio basado en productividad científica universitaria.</p>
+<p>A lo largo de los ejercicios se abordaron aspectos relacionados
+con:</p>
+<ul>
+<li>importación de datos;</li>
+<li>relaciones entre tablas;</li>
+<li>visualizaciones;</li>
+<li>filtros interactivos;</li>
+<li>y construcción de <em>dashboards</em> ejecutivos.</li>
+</ul>
+<p>Uno de los principales elementos trabajados fue la diferencia entre
+el enfoque tradicional de análisis en <em>Excel</em> y el trabajo
+mediante modelos de datos relacionados en <strong>Power BI.</strong></p>
+<p>Mientras <em>Excel</em> continúa siendo una herramienta
+extremadamente útil para:</p>
+<ul>
+<li>cálculos;</li>
+<li>análisis tabular;</li>
+<li>y construcción rápida de reportes;</li>
+</ul>
+<p><strong>Power BI</strong> permite ampliar estas capacidades
+mediante:</p>
+<ul>
+<li>integración de múltiples fuentes;</li>
+<li><em>dashboards</em> interactivos;</li>
+<li>análisis dinámico;</li>
+<li>y automatización visual de información.</li>
+</ul>
+<p>El objetivo del laboratorio no fue reemplazar <em>Excel</em>, sino
+mostrar cómo ambas herramientas pueden complementarse dentro de procesos
+modernos de análisis y gestión institucional.</p>
+<hr />
+<h1 id="9-próximos-pasos-y-aplicaciones-posibles">9. Próximos pasos y
+aplicaciones posibles</h1>
+<p>Los conceptos trabajados en este laboratorio pueden aplicarse
+posteriormente a múltiples contextos institucionales, por ejemplo:</p>
+<ul>
+<li>productividad científica;</li>
+<li>seguimiento de proyectos;</li>
+<li>indicadores académicos;</li>
+<li>matrícula;</li>
+<li>gestión administrativa;</li>
+<li>análisis financiero;</li>
+<li>control de gestión;</li>
+<li>y construcción de reportes ejecutivos.</li>
+</ul>
+<p>Entre los próximos pasos recomendados se encuentran:</p>
+<ul>
+<li>importar archivos <em>Excel</em> institucionales reales;</li>
+<li>construir nuevos <em>dashboards</em>;</li>
+<li>incorporar más tablas relacionadas;</li>
+<li>explorar nuevas visualizaciones;</li>
+<li>y automatizar procesos de análisis de información.</li>
+</ul>
+<p><strong>Power BI</strong> constituye actualmente una de las
+principales herramientas utilizadas en entornos de <em>Business
+Intelligence</em> y análisis institucional, permitiendo transformar
+datos en información visual útil para apoyar procesos de gestión y toma
+de decisiones.</p>
+<hr />
+<p>Por último, no debemos olvidar que el tipo de visualización que
+utilizamos depende de lo que queremos demostrar. Para esto, se
+recomienda estudiar en profundidad lo expuesto por Abela, A. (2006).
+<em><strong>Chart Suggestions – A Thought-Starter. Extreme
+Presentation</strong></em>. <a
+href="https://extremepresentation.com/2006/09/choosing_a_good-1/">https://extremepresentation.com/2006/09/choosing_a_good-1/</a></p>
+<p><img src="IMG-8.jpeg"
+alt="Guía de selección de gráficos de Andrew Abela" /></p>
+<p><a href="../Inicio.html">Volver al inicio</a></p>
+</article></main><footer class="wrap">Dr. Julio López Núñez <a href="../LICENSE">Licencia MIT</a> <a href="../CITATION.cff">Citación</a> <a href="https://doi.org/10.5281/zenodo.18967207">DOI →</a><a href="#main">Subir ↑</a></footer></body></html>

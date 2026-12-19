@@ -1,0 +1,164 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cargas incrementales · BI Abierto</title><link rel="stylesheet" href="../portal.css"><script defer src="../portal.js"></script><body class="reader"><a class="skip" href="#main">Saltar al contenido</a><header><div class="wrap bar"><a class="brand" href="../Inicio.html"><svg width="35" height="32" viewBox="0 0 35 32" aria-hidden="true"><path fill="#6ff1c9" d="M0 17h8v15H0zM12 8h8v24h-8zM24 0h8v32h-8z"/></svg>BI Abierto</a><nav><a href="../Inicio.html#ruta">Ruta</a><a href="../Inicio.html#lab">Simuladores</a><a href="../galeria.html">Videos</a><a href="../Inicio.html#guias">Guías</a><a href="../biblioteca.html">Biblioteca</a><a href="../Inicio.html#proyectos">Proyectos</a><a href="../Inicio.html#recursos">Recursos</a></nav><a class="quiz" href="../retos/banco.html">Autoevaluación →</a></div></header><main id="main"><article><a href="../Inicio.html#guias">← Guías</a><h1 id="cargas-incrementales">Cargas incrementales</h1><p>Explora en BI Visual Lab · <a href="../lab/cargas.html">Carga completa e incremental</a> · <a href="../lab/upsert.html">Insertar o actualizar</a></p><details><summary>Secciones de la guía</summary><a class="toc" href="#por-qué-es-importante-la-carga-incremental">¿Por qué es
+importante la carga incremental?</a><a class="toc" href="#idea-clave-de-la-práctica">Idea clave de la práctica</a><a class="toc" href="#reflexión">Reflexión</a></details>
+<h2 id="por-qué-es-importante-la-carga-incremental">¿Por qué es
+importante la carga incremental?</h2>
+<p>En entornos reales, los sistemas de información generan datos de
+manera continua.</p>
+<p>Si un proceso ETL carga todos los datos en cada ejecución:</p>
+<ul>
+<li>Aumenta innecesariamente el tiempo de procesamiento</li>
+<li>Se consumen más recursos computacionales</li>
+<li>Se incrementa el riesgo de duplicar información</li>
+</ul>
+<p>La carga incremental permite resolver este problema al enfocarse
+únicamente en los cambios:</p>
+<p>✔ Registros nuevos<br />
+✔ Registros que no han sido previamente cargados</p>
+<p>Desde una perspectiva de Business Intelligence, este enfoque no es
+solo una optimización técnica, sino una condición necesaria para:</p>
+<ul>
+<li>Escalar soluciones en el tiempo</li>
+<li>Mantener la integridad de los datos</li>
+<li>Garantizar procesos eficientes</li>
+</ul>
+<p>En otras palabras, un proceso ETL sin carga incremental difícilmente
+es viable en escenarios reales.</p>
+<h3 id="1-configuración-de-los-orígenes-de-datos">1. Configuración de
+los Orígenes de Datos</h3>
+<p>El proceso requiere conectar dos fuentes distintas:</p>
+<ul>
+<li><strong>Origen Transaccional (Fuente):</strong> Se conecta a la base
+de datos <em>Northwind</em>. Debido a que la información del "Empleado"
+está dispersa, se utiliza una consulta SQL con <em>joins</em> para
+extraer datos de las tablas de empleados, territorios y regiones. De
+aquí se extraen <strong>todos los atributos</strong> que se desean
+cargar.</li>
+<li><strong>Origen Dimensional (Destino actual):</strong> Se conecta a
+la base de datos donde se cargaron los datos anteriormente (hace un mes,
+en el ejemplo). De esta fuente <strong>solo se extrae la Primary
+Key</strong> (el ID del empleado) para usarla como punto de
+comparación.</li>
+</ul>
+<h3 id="2-preparación-el-componente-sort-ordenar">2. Preparación: El
+componente "Sort" (Ordenar)</h3>
+<p>Antes de realizar la comparación, es obligatorio utilizar el objeto
+<strong>Sort</strong> en ambos flujos de datos.</p>
+<ul>
+<li>Se deben ordenar los registros de forma ascendente basándose en el
+ID del empleado (<em>EmployeeID</em>).</li>
+<li>Esto es un requisito técnico indispensable para que el siguiente
+componente (Merge Join) pueda funcionar correctamente.</li>
+</ul>
+<h3 id="3-comparación-merge-join-combinación-de-mezclas">3. Comparación:
+"Merge Join" (Combinación de mezclas)</h3>
+<p>Se utiliza este componente para poner frente a frente los datos de
+ambas bases de datos.</p>
+<ul>
+<li><strong>Lógica de flujo:</strong> Se define el flujo transaccional
+como el "lado izquierdo" (el que manda), ya que se quiere verificar si
+lo que está en el origen ya existe en el destino.</li>
+<li><strong>Manejo de nombres:</strong> Como ambas tablas tienen una
+columna llamada igual (ej. <em>EmployeeID</em>), el sistema renombra
+automáticamente la columna del destino (por ejemplo, a
+<code>EmployeeID1</code>) para poder diferenciarlas en el flujo de
+salida.</li>
+</ul>
+<h3 id="4-filtrado-conditional-split-división-condicional">4. Filtrado:
+"Conditional Split" (División condicional)</h3>
+<p>Este es el punto crucial donde se decide qué se carga. El instructor
+explica que:</p>
+<ul>
+<li>Si un registro existe en el origen pero no en el destino, la columna
+del destino (<code>EmployeeID1</code>) llegará <strong>nula o en
+blanco</strong>.</li>
+<li>Se configura una condición usando la función
+<code>ISNULL([EmployeeID1])</code>.</li>
+<li>Este filtro crea un flujo de salida llamado <strong>"Registros
+nuevos"</strong>, que contiene exclusivamente a las personas contratadas
+recientemente que aún no figuran en el Data Warehouse.</li>
+</ul>
+<h3 id="5-ejecución-y-resultado">5. Ejecución y Resultado</h3>
+<p>El video finaliza mostrando una prueba real:</p>
+<ul>
+<li>Se eliminan algunos registros del destino para simular que son
+nuevos.</li>
+<li>Al ejecutar el paquete, el sistema identifica, por ejemplo, que de
+49 registros totales, 42 ya existían y solo <strong>7 son
+nuevos</strong>.</li>
+<li>El flujo dirige únicamente esos 7 registros hacia el destino final,
+completando la carga incremental de manera exitosa.</li>
+</ul>
+<p>En este flujo de carga incremental, el componente <strong>Merge
+Join</strong> (o Combinación de mezclas) cumple la función crítica de
+<strong>comparar y emparejar los registros</strong> provenientes de dos
+fuentes distintas para identificar qué información es nueva.</p>
+<p>Sus funciones específicas dentro del proceso son:</p>
+<ul>
+<li><strong>Poner los datos "frente a frente":</strong> El componente
+toma los registros del origen transaccional (datos actuales) y los del
+destino dimensional (datos cargados previamente) y los coloca uno al
+lado del otro basándose en un atributo común, generalmente la
+<strong>Primary Key</strong> (como el ID del empleado),.</li>
+<li><strong>Establecer una relación de referencia:</strong> Permite
+definir cuál es el flujo que "manda". En este caso, se configura el
+flujo transaccional a la izquierda como el dominante para verificar si
+sus datos ya existen en la base de datos dimensional,.</li>
+<li><strong>Generar un flujo de salida combinado:</strong> Crea una
+salida que contiene los atributos de ambas fuentes. Si un registro
+existe en ambas, los campos de ambas tablas aparecerán con datos; si el
+registro es nuevo y solo existe en la fuente transaccional, los campos
+correspondientes a la base dimensional aparecerán <strong>en blanco o
+nulos</strong>,.</li>
+<li><strong>Facilitar la identificación de novedades:</strong> Gracias a
+esta combinación, el sistema puede detectar registros donde el ID de la
+base dimensional es nulo, lo que indica que esa persona acaba de ser
+contratada y debe ser cargada al sistema,.</li>
+</ul>
+<p>Es importante destacar que, para que el <strong>Merge Join</strong>
+funcione correctamente, los datos de ambas fuentes deben haber pasado
+previamente por un componente de <strong>Ordenación (Sort)</strong> para
+estar organizados de forma ascendente.</p>
+<p>El componente <strong>Sort</strong> (Ordenar) cumple una función
+técnica <strong>obligatoria e indispensable</strong> para que el
+componente <em>Merge Join</em> pueda funcionar correctamente dentro del
+flujo de datos.</p>
+<p>Sus funciones específicas son:</p>
+<ul>
+<li><strong>Organización ascendente:</strong> Se encarga de ordenar los
+registros de ambos flujos de datos (el origen transaccional y el destino
+dimensional) de forma <strong>ascendente</strong> basándose en un
+atributo común, como la <em>Primary Key</em> o el ID del empleado,.</li>
+<li><strong>Habilitar la comparación:</strong> El <em>Merge Join</em>
+requiere que las entradas estén previamente ordenadas para poder
+realizar la "mezcla" o combinación de los datos. Sin este paso previo,
+el sistema no podría poner los registros "uno frente al otro" para
+comparar si la información del origen ya existe en el destino,.</li>
+<li><strong>Identificación de flujos:</strong> Al configurar el
+componente <em>Sort</em>, se definen qué atributos pasarán a través del
+flujo ordenado para ser comparados posteriormente en el proceso de
+mezcla,.</li>
+</ul>
+<p>En resumen, el <strong>Sort</strong> prepara los datos para que el
+<em>Merge Join</em> pueda realizar el emparejamiento lógico necesario
+para identificar registros nuevos o existentes de manera eficiente.</p>
+<h2 id="idea-clave-de-la-práctica">Idea clave de la práctica</h2>
+<blockquote>
+<p>La carga incremental no es solo una optimización técnica, es el
+mecanismo que permite mantener actualizado un sistema analítico sin
+comprometer su integridad.</p>
+</blockquote>
+<blockquote>
+<p>En otras palabras, el valor del BI está en saber qué datos deben
+incorporarse y cuáles no.</p>
+</blockquote>
+<h2 id="reflexión">Reflexión</h2>
+<p>¿Qué ocurriría en un sistema real si no se implementa carga
+incremental?</p>
+<p>Considere:</p>
+<ul>
+<li>Volumen de datos</li>
+<li>Tiempo de procesamiento</li>
+<li>Riesgo de duplicidad</li>
+</ul>
+<p><a href="../Inicio.html">Volver al inicio</a></p>
+</article></main><footer class="wrap">Dr. Julio López Núñez <a href="../LICENSE">Licencia MIT</a> <a href="../CITATION.cff">Citación</a> <a href="https://doi.org/10.5281/zenodo.18967207">DOI →</a><a href="#main">Subir ↑</a></footer></body></html>

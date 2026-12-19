@@ -1,0 +1,47 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>De Oracle a SQL Server · BI Abierto</title><link rel="stylesheet" href="../portal.css"><script defer src="../portal.js"></script><body class="reader"><a class="skip" href="#main">Saltar al contenido</a><header><div class="wrap bar"><a class="brand" href="../Inicio.html"><svg width="35" height="32" viewBox="0 0 35 32" aria-hidden="true"><path fill="#6ff1c9" d="M0 17h8v15H0zM12 8h8v24h-8zM24 0h8v32h-8z"/></svg>BI Abierto</a><nav><a href="../Inicio.html#ruta">Ruta</a><a href="../Inicio.html#lab">Simuladores</a><a href="../galeria.html">Videos</a><a href="../Inicio.html#guias">Guías</a><a href="../biblioteca.html">Biblioteca</a><a href="../Inicio.html#proyectos">Proyectos</a><a href="../Inicio.html#recursos">Recursos</a></nav><a class="quiz" href="../retos/banco.html">Autoevaluación →</a></div></header><main id="main"><article><a href="../Inicio.html#recursos">← Recursos</a><h1 id="de-oracle-a-sql-server">De Oracle a SQL Server</h1><a class="card" style="margin-top:12px" href="../lab/estrella.html"><b>Modelo estrella · De la venta a sus dimensiones →</b><span>Relaciona hechos con cliente, producto y tiempo.</span></a>
+<p>Puedes trabajar con el <a href="../laboratorio.py">laboratorio
+local</a> o construir el almacén con herramientas de base de datos. El
+laboratorio reproduce los controles con SQLite y una tabla plana en
+memoria. Para practicar el modelo estrella sigue estos pasos en un
+entorno de pruebas vacío.</p>
+<h2 id="origen-operacional">Origen operacional</h2>
+<p>En un esquema vacío de Oracle ejecuta <a
+href="novamarket_completo.sql">novamarket_completo.sql</a> como script.
+Si ya creaste tablas en los ejercicios, usa un esquema distinto.
+Verifica 120 clientes, 60 productos, 900 ventas y 2.250 detalles. El
+maestro geográfico está en un CSV independiente.</p>
+<h2 id="destino-analítico">Destino analítico</h2>
+<ol type="1">
+<li>En SQL Server, abre <a href="creacion_dw.sql">creacion_dw.sql</a>
+con SQL Server Management Studio. Comprueba los permisos para crear la
+base y que no exista un despliegue anterior. Ejecútalo una vez. Crea el
+esquema vacío de DW_NovaMarket.</li>
+<li>Para evitar un conector entre motores, usa los cinco <a
+href="../datos/Inicio.html">CSV de NovaMarket</a> como instantánea
+equivalente del origen. Crea en SSIS cinco orígenes de archivo plano con
+encabezado, UTF-8 y coma. Importa a tablas auxiliares con prefijo stg_.
+Usa enteros para claves y cantidades, fecha ISO para fecha_venta y
+decimal para precios.</li>
+<li>Une clientes con maestro_geografico por ciudad. Carga DIM_CLIENTE y
+DIM_PRODUCTO conservando las claves de origen. Deja que SQL Server
+genere las claves IDENTITY. Crea DIM_TIEMPO con una fila por fecha,
+clave entera AAAAMMDD y atributos de calendario.</li>
+<li>Une detalles con ventas por id_venta. Busca las claves sustitutas de
+cliente, producto y fecha en sus dimensiones. Separa las búsquedas
+fallidas para revisarlas. Calcula importe con el precio del detalle.
+Inserta las líneas nuevas en FACT_VENTAS, omitiendo su clave
+IDENTITY.</li>
+<li>En la siguiente ejecución compara las claves de origen en cada
+destino. Solo inserta las ausentes. Los cambios de registros previos
+requieren una política de actualización adicional.</li>
+</ol>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="kw">AS</span> lineas, <span class="fu">COUNT</span>(<span class="kw">DISTINCT</span> id_venta_origen) <span class="kw">AS</span> ventas,</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>       <span class="fu">SUM</span>(cantidad) <span class="kw">AS</span> unidades, <span class="fu">SUM</span>(importe) <span class="kw">AS</span> total</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> dbo.FACT_VENTAS;</span></code></pre></div>
+<p>Debes obtener 2.250 líneas, 900 ventas, 4.603 unidades y 178.347.030
+de importe. Si los conteos bajan, revisa las filas rechazadas. Si
+aumentan, revisa si alguna búsqueda devolvió más de una
+coincidencia.</p>
+<p><a href="../Inicio.html">Volver al inicio</a></p>
+</article></main><footer class="wrap">Dr. Julio López Núñez <a href="../LICENSE">Licencia MIT</a> <a href="../CITATION.cff">Citación</a> <a href="https://doi.org/10.5281/zenodo.18967207">DOI →</a><a href="#main">Subir ↑</a></footer></body></html>

@@ -1,0 +1,284 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Explorar datos con OLAP · BI Abierto</title><link rel="stylesheet" href="../portal.css"><script defer src="../portal.js"></script><body class="reader"><a class="skip" href="#main">Saltar al contenido</a><header><div class="wrap bar"><a class="brand" href="../Inicio.html"><svg width="35" height="32" viewBox="0 0 35 32" aria-hidden="true"><path fill="#6ff1c9" d="M0 17h8v15H0zM12 8h8v24h-8zM24 0h8v32h-8z"/></svg>BI Abierto</a><nav><a href="../Inicio.html#ruta">Ruta</a><a href="../Inicio.html#lab">Simuladores</a><a href="../galeria.html">Videos</a><a href="../Inicio.html#guias">Guías</a><a href="../biblioteca.html">Biblioteca</a><a href="../Inicio.html#proyectos">Proyectos</a><a href="../Inicio.html#recursos">Recursos</a></nav><a class="quiz" href="../retos/banco.html">Autoevaluación →</a></div></header><main id="main"><article><a href="../Inicio.html#guias">← Guías</a><h1 id="explorar-datos-con-olap">Explorar datos con OLAP</h1><p>Explora en BI Visual Lab · <a href="../lab/cubo.html">Cubo OLAP</a> · <a href="../lab/slice.html">Slice y Dice</a> · <a href="../lab/jerarquia.html">Drill-down y Roll-up</a> · <a href="../lab/pivot.html">Pivot</a></p><details><summary>Secciones de la guía</summary><a class="toc" href="#1-dónde-estamos">1. ¿Dónde estamos?</a><a class="toc" href="#2-business-intelligence">2. Business Intelligence</a><a class="toc" href="#3-qué-es-olap">3. ¿Qué es OLAP?</a><a class="toc" href="#4-medidas">4. Medidas</a><a class="toc" href="#5-dimensiones">5. Dimensiones</a><a class="toc" href="#6-jerarquías">6. Jerarquías</a><a class="toc" href="#7-drill-down-y-roll-up">7. Drill-down y roll-up</a><a class="toc" href="#8-slice-y-dice">8. Slice y dice</a><a class="toc" href="#9-del-modelo-estrella-al-modelo-olap">9. Del modelo estrella al
+modelo OLAP</a><a class="toc" href="#taller-práctico">Taller práctico</a><a class="toc" href="#etapa-1--crear-proyecto-analysis-services">Etapa 1 — Crear
+proyecto Analysis Services</a><a class="toc" href="#etapa-2--data-source-view">Etapa 2 — Data Source View</a><a class="toc" href="#etapa-3--construcción-de-dimensiones">Etapa 3 — Construcción de
+dimensiones</a><a class="toc" href="#etapa-4--jerarquía-temporal">Etapa 4 — Jerarquía temporal</a><a class="toc" href="#etapa-5--construcción-del-cubo">Etapa 5 — Construcción del
+cubo</a><a class="toc" href="#etapa-6--procesar">Etapa 6 — Procesar</a><a class="toc" href="#etapa-7--primera-exploración">Etapa 7 — Primera exploración</a><a class="toc" href="#etapa-8--análisis-multidimensional">Etapa 8 — Análisis
+multidimensional</a><a class="toc" href="#desafío-integrador">Desafío integrador</a><a class="toc" href="#producto-de-la-práctica">Producto de la práctica</a></details>
+<h2 id="1-dónde-estamos">1. ¿Dónde estamos?</h2>
+<pre class="text"><code>BASE OPERACIONAL
+      │
+      │
+      ▼
+     ETL
+      │
+      ▼
+DATA WAREHOUSE
+      │
+      ├── DIM_CLIENTE
+      ├── DIM_PRODUCTO
+      ├── DIM_TIEMPO
+      └── FACT_VENTAS</code></pre>
+<p>Nuestro Data Warehouse contiene información preparada para
+análisis.</p>
+<p>Podemos ejecutar:</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="fu">SUM</span>(importe)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> FACT_VENTAS;</span></code></pre></div>
+<p>o:</p>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> p.categoria,</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>       <span class="fu">SUM</span>(f.importe)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> FACT_VENTAS f</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="kw">INNER</span> <span class="kw">JOIN</span> DIM_PRODUCTO p</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    <span class="kw">ON</span> f.sk_producto <span class="op">=</span> p.sk_producto</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> p.categoria;</span></code></pre></div>
+<p>SQL continúa funcionando perfectamente.</p>
+<p>Entonces planteamos:</p>
+<blockquote>
+<p>¿Cómo facilitamos que un usuario pueda analizar esta información
+repetidamente desde diferentes perspectivas?</p>
+</blockquote>
+<hr />
+<h1 id="2-business-intelligence">2. Business Intelligence</h1>
+<blockquote>
+<p>Business Intelligence comprende metodologías, procesos y tecnologías
+destinadas a transformar datos en información útil para apoyar la toma
+de decisiones.</p>
+</blockquote>
+<img alt="Análisis multidimensional de ventas" src="../image/IMG_06.png" width="800">
+
+<hr />
+<h1 id="3-qué-es-olap">3. ¿Qué es OLAP?</h1>
+<p>Queremos analizar:</p>
+<p><strong>¿Qué?</strong></p>
+<pre class="text"><code>VENTAS</code></pre>
+<p><strong>¿Cuándo?</strong></p>
+<pre class="text"><code>TIEMPO</code></pre>
+<p><strong>¿Qué producto?</strong></p>
+<pre class="text"><code>PRODUCTO</code></pre>
+<p><strong>¿Quién compró?</strong></p>
+<pre class="text"><code>CLIENTE</code></pre>
+<p>Visualmente:</p>
+<img alt="Tabla de hechos y dimensiones relacionadas" src="../image/IMG_03.png" width="800">
+
+<hr />
+<h1 id="4-medidas">4. Medidas</h1>
+<p>Nuestro modelo contiene:</p>
+<pre class="text"><code>cantidad
+precio_unitario
+importe</code></pre>
+<p>Pero no todas tienen necesariamente el mismo comportamiento
+analítico.</p>
+<p>Las medidas principales podrían ser:</p>
+<pre class="text"><code>Unidades vendidas = SUM(cantidad)
+
+Ingresos = SUM(importe)</code></pre>
+<p>Y podríamos agregar:</p>
+<pre class="text"><code>Cantidad de transacciones</code></pre>
+<blockquote>
+<p><strong>Las medidas representan aquello que queremos
+cuantificar.</strong></p>
+</blockquote>
+<p>Las dimensiones representan:</p>
+<blockquote>
+<p><strong>desde qué perspectiva queremos analizarlo.</strong></p>
+</blockquote>
+<hr />
+<h1 id="5-dimensiones">5. Dimensiones</h1>
+<h3 id="dim_producto">DIM_PRODUCTO</h3>
+<pre class="text"><code>Producto
+Categoría</code></pre>
+<h3 id="dim_cliente">DIM_CLIENTE</h3>
+<pre class="text"><code>Cliente
+Ciudad</code></pre>
+<h3 id="dim_tiempo">DIM_TIEMPO</h3>
+<pre class="text"><code>Fecha
+Mes
+Trimestre
+Año</code></pre>
+<blockquote>
+<p>Diseñamos dimensiones en el modelo estrella precisamente porque
+queríamos proporcionar perspectivas de análisis.</p>
+</blockquote>
+<hr />
+<h1 id="6-jerarquías">6. Jerarquías</h1>
+<p>En <code>DIM_TIEMPO</code> tenemos:</p>
+<pre class="text"><code>Año
+ ↓
+Trimestre
+ ↓
+Mes
+ ↓
+Fecha</code></pre>
+<p>Esto constituye una jerarquía natural, y descender hacia:</p>
+<pre class="text"><code>2025
+ ├── Q1
+ ├── Q2
+ ├── Q3
+ │    ├── Julio
+ │    ├── Agosto
+ │    └── Septiembre
+ └── Q4</code></pre>
+<blockquote>
+<p><strong>Una jerarquía permite navegar entre distintos niveles de
+detalle dentro de una dimensión.</strong></p>
+</blockquote>
+<hr />
+<h1 id="7-drill-down-y-roll-up">7. Drill-down y roll-up</h1>
+<h3 id="roll-up">Roll-up</h3>
+<pre class="text"><code>Mes → Trimestre → Año</code></pre>
+<p>Menor nivel de detalle.</p>
+<h3 id="drill-down">Drill-down</h3>
+<pre class="text"><code>Año → Trimestre → Mes</code></pre>
+<p>Mayor nivel de detalle.</p>
+<hr />
+<h1 id="8-slice-y-dice">8. Slice y dice</h1>
+<h3 id="slice">Slice</h3>
+<blockquote>
+<p>Muéstreme solamente las ventas del año 2025.</p>
+</blockquote>
+<p>Seleccionamos un valor de una dimensión.</p>
+<h3 id="dice">Dice</h3>
+<blockquote>
+<p>Muéstreme ventas de Tecnología y Accesorios durante determinados
+meses de 2025.</p>
+</blockquote>
+<p>Seleccionamos subconjuntos de diferentes dimensiones.</p>
+<hr />
+<h1 id="9-del-modelo-estrella-al-modelo-olap">9. Del modelo estrella al
+modelo OLAP</h1>
+<img alt="Jerarquías para explorar las ventas" src="../image/IMG_07.png" width="800">
+
+<hr />
+<h1 id="taller-práctico">Taller práctico</h1>
+<h1 id="etapa-1--crear-proyecto-analysis-services">Etapa 1 — Crear
+proyecto Analysis Services</h1>
+<p>En Visual Studio:</p>
+<ol type="1">
+<li>crear proyecto de Analysis Services;</li>
+<li>establecer conexión con <code>DW_COMERCIAL</code>;</li>
+<li>crear Data Source;</li>
+<li>verificar conexión.</li>
+</ol>
+<hr />
+<h1 id="etapa-2--data-source-view">Etapa 2 — Data Source View</h1>
+<p>Incorporar:</p>
+<pre class="text"><code>DIM_CLIENTE
+DIM_PRODUCTO
+DIM_TIEMPO
+FACT_VENTAS</code></pre>
+<blockquote>
+<p>¿Por qué SSAS reconoce estas relaciones?</p>
+</blockquote>
+<p>Porque las estructuras fueron diseñadas previamente.</p>
+<hr />
+<h1 id="etapa-3--construcción-de-dimensiones">Etapa 3 — Construcción de
+dimensiones</h1>
+<p>Crear:</p>
+<pre class="text"><code>DIM CLIENTE
+DIM PRODUCTO
+DIM TIEMPO</code></pre>
+<p>Incorporar atributos.</p>
+<h3 id="cliente">Cliente</h3>
+<pre class="text"><code>Nombre
+Ciudad</code></pre>
+<h3 id="producto">Producto</h3>
+<pre class="text"><code>Nombre Producto
+Categoría</code></pre>
+<h3 id="tiempo">Tiempo</h3>
+<pre class="text"><code>Fecha
+Mes
+Trimestre
+Año</code></pre>
+<hr />
+<h1 id="etapa-4--jerarquía-temporal">Etapa 4 — Jerarquía temporal</h1>
+<p>Construir:</p>
+<pre class="text"><code>Año
+ ↓
+Trimestre
+ ↓
+Mes
+ ↓
+Fecha</code></pre>
+<hr />
+<h1 id="etapa-5--construcción-del-cubo">Etapa 5 — Construcción del
+cubo</h1>
+<p>Crear:</p>
+<p><strong><code>CUBO_VENTAS</code></strong></p>
+<p>Seleccionar la tabla:</p>
+<pre class="text"><code>FACT_VENTAS</code></pre>
+<p>Definir medidas:</p>
+<pre class="text"><code>Ingresos
+Unidades Vendidas</code></pre>
+<p>y, si la configuración lo permite sin complicaciones
+innecesarias:</p>
+<pre class="text"><code>Cantidad de registros / transacciones</code></pre>
+<p>Verificar relaciones con:</p>
+<pre class="text"><code>DIM_CLIENTE
+DIM_PRODUCTO
+DIM_TIEMPO</code></pre>
+<hr />
+<h1 id="etapa-6--procesar">Etapa 6 — Procesar</h1>
+<p>Ejecutar procesamiento.</p>
+<blockquote>
+<p><strong>Que el proceso termine correctamente no significa todavía que
+el modelo sea correcto.</strong></p>
+</blockquote>
+<p>Necesitamos validarlo.</p>
+<hr />
+<h1 id="etapa-7--primera-exploración">Etapa 7 — Primera exploración</h1>
+<p>Construir:</p>
+<p><strong>Ingresos por categoría</strong></p>
+<pre class="text"><code>Categoría             Ingresos
+Tecnología             ...
+Accesorios             ...
+...</code></pre>
+<p>Luego:</p>
+<p><strong>Ingresos por año</strong></p>
+<pre class="text"><code>Año                    Ingresos
+2024                    ...
+2025                    ...</code></pre>
+<p>Comparar al menos una medida con SQL:</p>
+<div class="sourceCode" id="cb30"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="fu">SUM</span>(importe)</span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> FACT_VENTAS;</span></code></pre></div>
+<hr />
+<h1 id="etapa-8--análisis-multidimensional">Etapa 8 — Análisis
+multidimensional</h1>
+<p>Construir una matriz:</p>
+<pre class="text"><code>                    2024       2025
+Tecnología           ...        ...
+Accesorios           ...        ...
+Hogar                ...        ...</code></pre>
+<p>Estamos cruzando:</p>
+<pre class="text"><code>DIM_PRODUCTO
+      ×
+DIM_TIEMPO
+      ×
+MEDIDA INGRESOS</code></pre>
+<h1 id="desafío-integrador">Desafío integrador</h1>
+<blockquote>
+<p><strong>La gerencia necesita analizar la evolución de los ingresos y
+unidades vendidas por categoría de producto durante los distintos
+períodos disponibles. Además, necesita poder descender desde el año
+hasta el mes y filtrar los resultados según ciudad del
+cliente.</strong></p>
+</blockquote>
+<h1 id="producto-de-la-práctica">Producto de la práctica</h1>
+<p>Comprueba que tienes un modelo OLAP que incluya:</p>
+<ul>
+<li>fuente de datos;</li>
+<li>Data Source View;</li>
+<li><code>DIM_CLIENTE</code>;</li>
+<li><code>DIM_PRODUCTO</code>;</li>
+<li><code>DIM_TIEMPO</code>;</li>
+<li>jerarquía temporal;</li>
+<li><code>CUBO_VENTAS</code>;</li>
+<li>medida de ingresos;</li>
+<li>medida de unidades vendidas;</li>
+<li>evidencia de procesamiento;</li>
+<li>evidencia de análisis multidimensional.</li>
+</ul>
+<p><strong><code>07_modelo_olap_comercial</code></strong></p>
+<p><a href="../Inicio.html">Volver al inicio</a></p>
+</article></main><footer class="wrap">Dr. Julio López Núñez <a href="../LICENSE">Licencia MIT</a> <a href="../CITATION.cff">Citación</a> <a href="https://doi.org/10.5281/zenodo.18967207">DOI →</a><a href="#main">Subir ↑</a></footer></body></html>

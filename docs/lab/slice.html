@@ -1,0 +1,94 @@
+<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>SLICE Y DICE · BI Visual Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#091c2b;color:#eff8ff;font:17px/1.4 system-ui}main{width:min(1120px,96%,max(760px,105vh));margin:auto}a{color:#81efd2}nav,.ctrl,.head,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}nav,footer{padding:16px 6px}button,select{background:#18394d;color:white;border:1px solid #58798b;padding:11px;border-radius:10px;font:inherit;cursor:pointer}button:disabled{opacity:.5}button:hover{border-color:white}#go{background:#76ebca;color:#092434;font-weight:bold}#scene{background:#0d2537;padding:3%;border-radius:22px;container-type:inline-size}small{font-size:clamp(12px,1.5cqw,18px);letter-spacing:.08em;font-weight:bold;color:#79eacd}h1{font-size:4.2cqw;letter-spacing:-.04em;margin:1.4cqw 0 2.5cqw;line-height:1.18}.src{display:grid;grid-template-columns:34% 16% 50%}.box{background:#152f44;border:1px solid #38576b;border-radius:1.3cqw;overflow:hidden;align-self:start}h2{font:600 2.1cqw system-ui;margin:0;padding:1cqw 1.5cqw;background:#203d53}.line{display:grid;text-align:center;align-items:center;height:4cqw;font:600 2.15cqw system-ui;font-variant-numeric:tabular-nums;border-top:1px solid #315166}.l{grid-template-columns:1fr 1fr}.r{grid-template-columns:repeat(3,1fr)}.labels{color:#bbcfdf;font-size:1.6cqw;font-weight:500;height:3.4cqw}.key{color:#7ef4d5}.hit{background:#124f4f;color:#92ffdb}.hit .key{background:#78ebcc;color:#102c37;border-radius:.6cqw;margin:0 1cqw}.gap{position:relative}.gap svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.out{display:grid;grid-template-columns:64% 34%;gap:2%;margin-top:2.5cqw}.o{grid-template-columns:repeat(4,1fr)}.o:not(.labels){color:#91f9d7;background:#123e44}.count{display:flex;flex-direction:column;justify-content:center;gap:1cqw;padding:1.5cqw;background:#1d3749;border-radius:1.3cqw;font-size:1.85cqw}.count b{font-size:3.1cqw;color:#ffc182;display:block}.count code{color:#d8e8f2;font-size:1.55cqw}.note{font-size:2.1cqw;color:#c6dbe8;margin:2cqw 0 0}.ctrl{justify-content:center;margin:12px 0}input{width:100%;accent-color:#76ebca}details{margin:18px 0;padding:16px;background:#142e40;border-radius:12px}summary{cursor:pointer}pre{overflow:auto}video{width:100%}:focus-visible{outline:3px solid #ffbe72;outline-offset:3px}
+@media(max-width:700px){body{font-size:14px}.ctrl{gap:6px}button,select{padding:10px 7px}h1{font-size:6.1cqw;min-height:14.8cqw}.src{grid-template-columns:35% 10% 55%}.line{height:7.8cqw;font-size:4cqw}.labels{font-size:3cqw;height:7cqw}h2{font-size:4cqw;padding:2cqw}.out{grid-template-columns:100%;gap:2cqw}.count{flex-direction:row;justify-content:space-around;font-size:3.4cqw}.count b{font-size:5cqw}.count code{font-size:3.1cqw}.note{font-size:4cqw;min-height:12cqw}small{letter-spacing:0;font-size:3.2cqw}}
+
+#layout{display:grid;grid-template-columns:59% 41%;align-items:center}svg{width:100%;display:block}#info{padding-left:1.7cqw}.item,.answer{background:#16344a;border:1px solid #416079;border-radius:1.2cqw;padding:1.25cqw 1.5cqw;margin:1cqw 0}.item{display:flex;align-items:center;justify-content:space-between;font-size:1.9cqw;color:#c6dce9}.item b{font-size:2.2cqw;color:white}.active{border-color:#76ecca;background:#174841}.active b{color:#8ff6db}.answer{background:#20364a}.answer span,.answer output{display:block}.answer span{font-size:1.9cqw}.answer output{font-size:3.85cqw;color:#ffc682;font-weight:720;font-variant-numeric:tabular-nums}.answer div{font-size:1.75cqw;color:#cedfec}h1{font-size:3.75cqw;margin:1cqw 0}.note{margin:.6cqw 0;font-size:2cqw;text-align:center}#explore{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:14px 0}label{display:grid;gap:4px}select{max-width:100%}#explore button{align-self:end}.item span{font-weight:500}
+@media(max-width:700px){#layout{display:block}svg{max-height:73cqw}#info{display:grid;padding:0;grid-template-columns:27% 28% 41%;gap:2%}.item{display:block;text-align:center;font-size:3.4cqw;padding:1cqw}.item b{display:block;font-size:3.7cqw}.answer{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;padding:1.4cqw 3cqw}.answer span,.answer div{font-size:3.5cqw}.answer output{grid-row:1/3;grid-column:2;text-align:right;font-size:5.8cqw;align-self:center}h1{font-size:5.35cqw;min-height:13cqw}.note{font-size:3.9cqw;min-height:12cqw}small{font-size:3cqw}#explore{gap:5px}}
+
+.twins{display:grid;grid-template-columns:1fr 1fr;gap:2cqw}.panel{background:#132f44;border:1px solid #42617a;border-radius:1.5cqw;padding:1.4cqw;text-align:center}.panel strong{color:#80f1d3;font-size:2.75cqw}.panel+ .panel strong{color:#ffca80}.desc{font-size:1.95cqw;min-height:3cqw}.panel svg{width:100%;height:auto;max-height:none}.n{font-size:2.25cqw;font-weight:650}.amount{font-size:1.95cqw;color:#cee4f1}.note{font-size:2.15cqw;margin-top:1.4cqw}h1{font-size:3.65cqw}#explore{align-items:end}table{width:100%;font-size:16px;border-collapse:collapse}td,th{padding:6px;border-bottom:1px solid #476579;text-align:left}.scroll{overflow:auto}
+@media(max-width:700px){.panel{padding:1.5cqw}.panel strong{font-size:5cqw}.desc{font-size:3.8cqw;min-height:11cqw}.n{font-size:3.8cqw;min-height:11cqw}.amount{font-size:3.6cqw}.note{font-size:4.1cqw;min-height:18cqw}h1{font-size:5.6cqw;min-height:14cqw}.twins{margin:3cqw 0}.panel svg{margin:3cqw 0}#explore{display:grid;grid-template-columns:1fr 1fr}select{width:100%;min-width:0}label{min-width:0}}
+.zoom{display:none}@media(max-width:700px){.zoom{display:block;margin:6px auto;font-size:13px}.panel.big{grid-column:1/-1;grid-row:1}.twins:has(.big) .panel:not(.big){display:none}.big .desc,.big .n{min-height:0}.big svg{margin:0}}</style>
+<link rel="stylesheet" href="lector.css"><main><nav><a href="../Inicio.html#lab">← BI Visual Lab</a><a href="#explore">Cambiar filtros ↓</a></nav>
+<div id="scene"><div class="head"><small>BI VISUAL LAB　/　SLICE Y DICE</small><small id="step"></small></div>
+<h1 id="title" aria-live="polite"></h1>
+<div class="twins"><div class="panel"><strong>SLICE</strong><div class="desc" id="ls"></div><svg viewBox="0 0 440 350" id="slice" aria-hidden="true"></svg><div class="n" id="ln"></div><div class="amount" id="la"></div></div><div class="panel"><strong>DICE</strong><div class="desc" id="rs"></div><svg viewBox="0 0 440 350" id="dice" aria-hidden="true"></svg><div class="n" id="rn"></div><div class="amount" id="ra"></div></div></div>
+<p class="note" id="note" aria-live="polite"></p></div>
+<input type=range min=0 max=18 step=.05 value=0 aria-label="Posición en segundos" id="seek">
+<div class="ctrl"><button id="prev">Anterior</button><button id="go">Ver demostración</button><button id="next">Siguiente</button><button id="replay">Repetir</button></div>
+<div id="explore"><label>Slice · Año<select id="yr"></select></label><label>Dice · Años<select id="ys"></select></label><label>Dice · Zonas<select id="zs"></select></label><label>Dice · Categorías<select id="cs"></select></label><button id="reset">Ver ambos cubos</button></div>
+<details><summary>Consultar las celdas seleccionadas</summary><p>Ambas operaciones parten del cubo completo. Slice fija un año y deja dos ejes libres. Dice selecciona aquí dos valores en cada eje. El tamaño del bloque representa una combinación, independientemente de su importe. Las selecciones pueden compartir ventas.</p><div class="scroll" id="tables"></div></details>
+<details><summary>Ver video del ejemplo inicial</summary><video aria-label="Slice y Dice" poster="slice.jpg" controls playsinline preload="none" src="Slice-Dice.mp4"></video></details>
+<div class="extra"><a href="../galeria.html#v9">Ver en la galería</a> · <a href="../Inicio.html#lab">Todos los simuladores</a></div><footer><a href="cubo.html">Cubo OLAP</a><a href="../ruta/07.html">Análisis OLAP</a><a href="../datos/Inicio.html">Datos de NovaMarket</a></footer></main>
+<script>
+const $=s=>document.getElementById(s),data={"2023|Centro|Tecnolog\u00eda": [94, 16733200], "2023|Centro|Hogar": [54, 3662420], "2023|Centro|Accesorios": [133, 2924720], "2023|Centro|Oficina": [53, 2340510], "2023|Centro|Cuidado Personal": [65, 2753020], "2023|Centro|Deportes": [57, 5911550], "2023|Sur|Cuidado Personal": [19, 833750], "2023|Sur|Tecnolog\u00eda": [20, 3455920], "2023|Sur|Accesorios": [40, 878610], "2023|Sur|Deportes": [19, 1313760], "2023|Sur|Oficina": [12, 573480], "2023|Norte|Deportes": [12, 1299320], "2023|Norte|Tecnolog\u00eda": [8, 1537370], "2023|Norte|Oficina": [4, 225660], "2023|Norte|Cuidado Personal": [12, 476810], "2023|Norte|Accesorios": [16, 285540], "2023|Sur|Hogar": [18, 1031610], "2023|Norte|Hogar": [4, 263340], "2024|Centro|Oficina": [36, 1595220], "2024|Centro|Accesorios": [142, 3145460], "2024|Centro|Cuidado Personal": [108, 5534000], "2024|Centro|Deportes": [82, 7074890], "2024|Centro|Hogar": [72, 4652640], "2024|Centro|Tecnolog\u00eda": [113, 21416910], "2024|Sur|Hogar": [18, 929070], "2024|Sur|Tecnolog\u00eda": [29, 8162320], "2024|Sur|Accesorios": [39, 857560], "2024|Sur|Cuidado Personal": [26, 1227830], "2024|Sur|Deportes": [20, 1851170], "2024|Norte|Tecnolog\u00eda": [6, 1248380], "2024|Norte|Hogar": [7, 833780], "2024|Sur|Oficina": [15, 651080], "2024|Norte|Deportes": [12, 952980], "2024|Norte|Cuidado Personal": [11, 535800], "2024|Norte|Accesorios": [19, 413210], "2024|Norte|Oficina": [9, 623440], "2025|Centro|Accesorios": [153, 4290830], "2025|Sur|Oficina": [21, 1473940], "2025|Sur|Cuidado Personal": [31, 1595890], "2025|Sur|Accesorios": [53, 1489320], "2025|Sur|Deportes": [20, 1900800], "2025|Centro|Cuidado Personal": [118, 6800570], "2025|Centro|Deportes": [81, 9397150], "2025|Norte|Accesorios": [23, 566300], "2025|Norte|Deportes": [13, 1701220], "2025|Centro|Tecnolog\u00eda": [101, 21050430], "2025|Centro|Oficina": [58, 3023280], "2025|Centro|Hogar": [90, 4732920], "2025|Norte|Tecnolog\u00eda": [12, 2664180], "2025|Sur|Tecnolog\u00eda": [32, 7016140], "2025|Norte|Oficina": [5, 305340], "2025|Norte|Hogar": [10, 618430], "2025|Sur|Hogar": [15, 960200], "2025|Norte|Cuidado Personal": [10, 553760]},reduce=matchMedia('(prefers-reduced-motion: reduce)'),times=[0,3.3,6.7,10.4,14],clamp=x=>Math.min(1,Math.max(0,x)),fmt=x=>x.toLocaleString('es-CL');
+const axes=[['2023','2024','2025'],['Norte','Centro','Sur'],['Tecnología','Hogar','Oficina','Deportes','Accesorios','Cuidado Personal']],pairs=['yr','ys','zs','cs'];
+let manual=false,t=0,running=false,start,idx,last=-1,raf,sel,totals;
+const groups=[[],[]],mix=(a,b,q)=>a+(b-a)*q;
+function add(svg,tag,attrs){
+ const el=document.createElementNS('http://www.w3.org/2000/svg',tag);for(let k in attrs)el.setAttribute(k,attrs[k]);svg.appendChild(el);return el
+}
+function build(){
+ pairs.forEach((id,j)=>{let a=axes[Math.max(j-1,0)];$(id).innerHTML=a.slice(0,j?-1:undefined).map((x,i)=>'<option value="'+i+'">'+(j?a.slice(i,i+2).join(' + '):x)+'</option>').join('');$(id).selectedIndex=[1,1,1,0][j];$(id).onchange=()=>{init();jump(4)}});
+ for(let side=0;side<2;side++){
+ let svg=$(side?'dice':'slice');
+ for(let z=5;z>=0;z--)for(let y=0;y<3;y++)for(let x=0;x<3;x++){
+ let g=add(svg,'g',{});for(let j=0;j<3;j++)add(g,'polygon',{stroke:'#102b3f','stroke-width':1.6});
+ groups[side].push({g,x,y,z,key:[axes[0][x],axes[1][y],axes[2][z]].join('|')})
+ }
+ }
+}
+function init(){
+ if(!$('keys')){
+ let g=add($('slice'),'g',{id:'keys',fill:'#ddecf8','font-size':20});
+ axes[1].forEach((v,i)=>add(g,'text',{x:377-i*85,y:27,'text-anchor':'middle'}).textContent=v);
+ axes[2].forEach((v,i)=>add(g,'text',{x:156,y:71+i*50,'text-anchor':'end'}).textContent=i===5?'Cuidado pers.':v);
+ }
+
+ sel=pairs.map(k=>+$(k).value);totals=[];let txt='';
+ groups.forEach((cells,i)=>{
+ let sum=0,n=0;txt+='<h3>'+(i?'Dice':'Slice')+'</h3><table><tr><th>Año</th><th>Zona</th><th>Categoría</th><th>Importe</th></tr>';
+ cells.forEach(o=>{o.keep=i?[o.x,o.y,o.z].every((v,j)=>v>=sel[j+1]&&v<sel[j+1]+2):o.x===sel[0];if(o.keep){n++;sum+=data[o.key][1];txt+='<tr><td>'+o.key.split('|').join('</td><td>')+'</td><td>'+fmt(data[o.key][1])+'</td></tr>'}});
+ totals.push([n,sum]);txt+='</table>'
+ });$('tables').innerHTML=txt;last=-1;render(t)
+}
+function draw(side,q,m){
+ for(let {g,x,y,z,keep} of groups[side]){
+ let a=keep?q:0;
+ g.style.opacity=keep?1:1-q;
+ if(!keep&&q>=1)continue;
+ let points=[[0,0,0],[1,0,0],[1,1,0],[0,1,0],[0,1,1],[1,1,1],[1,0,1]].map(v=>{
+ let [i,j,k]=v.map((w,n)=>[x,y,z][n]+.045+.91*w);
+ let X=220+54*(i-j),Y=14+24*(i+j)+29*k;
+ let u=side?220+68*(i-sel[1]-j+sel[2]):292+(1.5-j)*85;
+ let w=side?52+33*(i-sel[1]+j-sel[2])+56*(k-sel[3]):39+k*50;
+ return mix(X,u,m)+','+mix(Y,w,m)
+ });
+ let colors=a>0?(side?['#ffda94','#c76d32','#f79d50']:['#94f9d7','#29ab91','#48cdb1']):['#77cdd9','#296481','#438dac'];
+ [[0,1,2,3],[3,2,5,4],[2,1,6,5]].forEach((face,j)=>{let e=g.children[j];e.setAttribute('points',face.map(v=>points[v]).join(' '));e.setAttribute('fill',colors[j]);e.style.opacity=!side&&j!==2?1-m:1})
+ }
+}
+function render(sec){
+ t=Math.max(0,Math.min(18,sec));idx=times.filter(x=>x<=t).length-1;
+ const phase=(i,d=0)=>manual||reduce.matches?+(idx>=i):clamp((t-times[i]-d)/1.02);
+ let year=axes[0][sel[0]],both=idx>=3;
+ if(last!==idx){
+ last=idx;$('step').textContent='NOVAMARKET · 0'+(idx+1)+' / 05';
+ $('title').textContent=['Dos formas de consultar el mismo cubo','Slice · Fijamos un solo año','Slice · Quedan dos dimensiones','Dice · Seleccionamos varios valores','Slice da una tabla y Dice un subcubo'][idx];
+ $('note').textContent=['Cada cubo contiene 3 años, 3 zonas y 6 categorías.', 'El corte conserva todas las zonas y categorías de '+year+'.','Las columnas son zonas. Las filas son categorías.','Categorías elegidas · '+axes[2].slice(sel[3],sel[3]+2).join(' y '),'En Slice el año queda fijo. En Dice aún podemos comparar años.'][idx];
+ $('prev').disabled=idx===0;$('next').disabled=idx===4;
+ $('ls').textContent=idx?'Año '+year:'Cubo completo';
+ $('rs').textContent=both?axes[0].slice(sel[1],sel[1]+2).join(' y ')+' · '+axes[1].slice(sel[2],sel[2]+2).join(' y '):'Cubo completo';
+ $('ln').textContent=idx?'3 × 6 = 18 celdas':'54 celdas';
+ $('rn').textContent=both?'2 × 2 × 2 = 8 celdas':'54 celdas';
+ let total=Object.values(data).reduce((s,v)=>s+v[1],0);
+ $('la').textContent='Ventas · '+fmt(idx?totals[0][1]:total);
+ $('ra').textContent='Ventas · '+fmt(both?totals[1][1]:total);
+ }
+ $('keys').style.opacity=phase(2);draw(0,phase(1),phase(2));draw(1,phase(3),phase(3,1.15));$('seek').value=t
+}
+function pause(){running=false;cancelAnimationFrame(raf);$('go').textContent=reduce.matches?'Paso a paso':t>=18?'Ver de nuevo':t?'Continuar':'Ver demostración'}
+function jump(i){pause();manual=true;render(times[Math.max(0,Math.min(4,i))]);pause()}
+function tick(now){if(!running)return;render((now-start)/1000);if(t>=18)pause();else raf=requestAnimationFrame(tick)}
+function play(){if(running)return pause();if(reduce.matches)return jump((idx+1)%5);if(t>=18)t=0;else if(manual&&idx>0)t=times[idx]+2.3;manual=false;running=true;start=performance.now()-t*1000;$('go').textContent='Pausar';raf=requestAnimationFrame(tick)}
+$('go').onclick=play;$('next').onclick=()=>jump(idx+1);$('prev').onclick=()=>jump(idx-1);$('replay').onclick=()=>{jump(0);if(!reduce.matches)play()};$('seek').oninput=e=>{pause();manual=false;render(+e.target.value);pause()};$('reset').onclick=()=>jump(0);reduce.onchange=()=>jump(idx);build();init();pause();document.querySelectorAll('.panel').forEach(panel=>{let b=document.createElement('button');b.className='zoom';b.textContent='Ampliar';b.onclick=()=>{let large=panel.classList.toggle('big');b.textContent=large?'Comparar':'Ampliar'};panel.appendChild(b)})</script></html>

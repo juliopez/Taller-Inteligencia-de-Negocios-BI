@@ -1,0 +1,62 @@
+<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>INNER JOIN · BI Visual Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#091c2b;color:#eff8ff;font:17px/1.4 system-ui}main{width:min(1120px,96%,max(760px,105vh));margin:auto}a{color:#81efd2}nav,.ctrl,.head,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}nav,footer{padding:16px 6px}button,select{background:#18394d;color:white;border:1px solid #58798b;padding:11px;border-radius:10px;font:inherit;cursor:pointer}button:disabled{opacity:.5}button:hover{border-color:white}#go{background:#76ebca;color:#092434;font-weight:bold}#scene{background:#0d2537;padding:3%;border-radius:22px;container-type:inline-size}small{font-size:clamp(12px,1.5cqw,18px);letter-spacing:.08em;font-weight:bold;color:#79eacd}h1{font-size:4.2cqw;letter-spacing:-.04em;margin:1.4cqw 0 2.5cqw;line-height:1.18}.src{display:grid;grid-template-columns:34% 16% 50%}.box{background:#152f44;border:1px solid #38576b;border-radius:1.3cqw;overflow:hidden;align-self:start}h2{font:600 2.1cqw system-ui;margin:0;padding:1cqw 1.5cqw;background:#203d53}.line{display:grid;text-align:center;align-items:center;height:4cqw;font:600 2.15cqw system-ui;font-variant-numeric:tabular-nums;border-top:1px solid #315166}.l{grid-template-columns:1fr 1fr}.r{grid-template-columns:repeat(3,1fr)}.labels{color:#bbcfdf;font-size:1.6cqw;font-weight:500;height:3.4cqw}.key{color:#7ef4d5}.hit{background:#124f4f;color:#92ffdb}.hit .key{background:#78ebcc;color:#102c37;border-radius:.6cqw;margin:0 1cqw}.gap{position:relative}.gap svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.out{display:grid;grid-template-columns:64% 34%;gap:2%;margin-top:2.5cqw}.o{grid-template-columns:repeat(4,1fr)}.o:not(.labels){color:#91f9d7;background:#123e44}.count{display:flex;flex-direction:column;justify-content:center;gap:1cqw;padding:1.5cqw;background:#1d3749;border-radius:1.3cqw;font-size:1.85cqw}.count b{font-size:3.1cqw;color:#ffc182;display:block}.count code{color:#d8e8f2;font-size:1.55cqw}.note{font-size:2.1cqw;color:#c6dbe8;margin:2cqw 0 0}.ctrl{justify-content:center;margin:12px 0}input{width:100%;accent-color:#76ebca}details{margin:18px 0;padding:16px;background:#142e40;border-radius:12px}summary{cursor:pointer}pre{overflow:auto}video{width:100%}:focus-visible{outline:3px solid #ffbe72;outline-offset:3px}
+@media(max-width:700px){body{font-size:14px}.ctrl{gap:6px}button,select{padding:10px 7px}h1{font-size:6.1cqw;min-height:14.8cqw}.src{grid-template-columns:35% 10% 55%}.line{height:7.8cqw;font-size:4cqw}.labels{font-size:3cqw;height:7cqw}h2{font-size:4cqw;padding:2cqw}.out{grid-template-columns:100%;gap:2cqw}.count{flex-direction:row;justify-content:space-around;font-size:3.4cqw}.count b{font-size:5cqw}.count code{font-size:3.1cqw}.note{font-size:4cqw;min-height:12cqw}small{letter-spacing:0;font-size:3.2cqw}}
+</style>
+<link rel="stylesheet" href="lector.css"><main><nav><a href="../Inicio.html#lab">← BI Visual Lab</a><label>Explorar venta <select id="sale"><option>1001</option><option>1002</option></select></label></nav>
+<div id="scene"><div class="head"><small>BI VISUAL LAB　/　INNER JOIN</small><small id="step"></small></div>
+<h1 id="title" aria-live="polite"></h1>
+<div class="src"><div class="box"><h2>ventas</h2><div class="line labels l"><span>Cliente</span><span class="key">id_venta</span></div><div id="left"></div></div>
+<div class="gap"><svg id="links" aria-hidden="true"></svg></div>
+<div class="box"><h2>detalle_ventas</h2><div class="line labels r"><span class="key">id_venta</span><span>Producto</span><span>Unidades</span></div><div id="right"></div></div></div>
+<div class="out"><div class="box"><h2>Resultado del INNER JOIN</h2><div class="line labels o"><span>Cliente</span><span>Venta</span><span>Producto</span><span>Unidades</span></div><div id="rows"></div></div>
+<div class="count"><div><code>COUNT(*)</code><b id="lines"></b></div><div><code>COUNT(DISTINCT v.id_venta)</code><b id="distinct"></b></div></div></div>
+<p id="note" aria-live="polite" class="note"></p></div>
+<input type=range min=0 max=18 step=.05 value=0 aria-label="Posición en segundos" id="seek">
+<div class="ctrl"><button id="prev">Anterior</button><button id="go">Ver demostración</button><button id="next">Siguiente</button><button id="replay">Repetir</button></div>
+<details open><summary>Consulta SQL de la escena</summary><pre id="sql"></pre><p>La selección limita las ventas antes de mostrar sus coincidencias. Una fila del resultado representa una línea de detalle. La cantidad indica cuántas unidades hay en esa línea.</p><p>Con los archivos completos y sin el filtro, el resultado tiene 2.250 filas y 900 ventas distintas. Si una venta carece de detalles, INNER JOIN la excluye.</p></details>
+<details><summary>Ver el video de la venta 1001</summary><video aria-label="INNER JOIN" poster="join.jpg" controls playsinline preload="none" src="INNER-JOIN.mp4"></video></details>
+<div class="extra"><a href="../galeria.html#v1">Ver en la galería</a> · <a href="../Inicio.html#lab">Todos los simuladores</a></div><footer><a href="../ruta/03.html">Volver a SQL y consultas</a><a href="../guias/sql-4.html">Guía de JOIN</a><a href="../datos/Inicio.html">Datos de NovaMarket</a></footer></main>
+<script>
+const $=s=>document.getElementById(s), data={"v": [["1001", "67", "2023-01-02"], ["1002", "14", "2023-01-05"]], "d": [["1", "1001", "107", "1", "119270"], ["2", "1001", "114", "3", "15220"], ["3", "1002", "126", "1", "14200"], ["4", "1002", "132", "1", "14450"], ["5", "1002", "118", "1", "65600"]]},reduce=matchMedia('(prefers-reduced-motion: reduce)'),times=[0,3.3,6.7,10.4,14],clamp=x=>Math.min(1,Math.max(0,x));
+let manual=false,t=0,running=false,start,idx,items,selected,paths=[],last='',raf;
+function init(){
+ selected=data.v.find(x=>x[0]===$('sale').value);
+ items=data.d.filter(x=>x[1]===selected[0]);
+ const row=(cls,xs,k)=>'<div class="line '+cls+'">'+xs.map((x,j)=>'<span class="'+(j==k?'key':'')+'">'+x+'</span>').join('')+'</div>';
+ $('left').innerHTML=data.v.map(x=>row('l',[x[1],x[0]],1)).join('');
+ $('right').innerHTML=data.d.map(x=>row('r',x.slice(1,4),0)).join('');
+ $('rows').innerHTML=items.map(x=>row('o',[selected[1],x[1],x[2],x[3]])).join('')+(items.length===2?'<div style="visibility:hidden" class="line"></div>':'');
+ $('sql').textContent='SELECT v.id_cliente, v.id_venta, d.id_producto, d.cantidad\nFROM ventas v\nINNER JOIN detalle_ventas d ON v.id_venta = d.id_venta\nWHERE v.id_venta = '+selected[0]+'\nORDER BY d.id_detalle;';
+ last='';geometry()
+}
+function geometry(){
+ const svg=$('links'),rect=svg.getBoundingClientRect(),w=rect.width,cy=el=>el.getBoundingClientRect().top-rect.top+el.getBoundingClientRect().height/2,y=cy($('left').children[data.v.indexOf(selected)]);
+ svg.innerHTML=items.map(x=>'<path d="M0 '+y+' C '+w*.54+' '+y+' '+w*.46+' '+cy($('right').children[data.d.indexOf(x)])+' '+w+' '+cy($('right').children[data.d.indexOf(x)])+'" stroke="#78ebcc" stroke-width="3" fill="none" pathLength="1" stroke-dasharray="1"/>').join('');paths=[...svg.children];render(t)
+}
+function render(sec){
+ t=Math.max(0,Math.min(18,sec));idx=times.filter(x=>x<=t).length-1;
+ const n=items.length,id=selected[0],s=selected[1],instant=reduce.matches||manual;
+ if(last!==id+idx){
+ last=id+idx;$('step').textContent='NOVAMARKET · 0'+(idx+1)+' / 05';
+ $('title').textContent=['¿Qué compró el cliente '+s+'?','Seleccionamos la venta '+id,'Buscamos el mismo id_venta', 'Cada coincidencia genera una fila',n+' filas corresponden a una sola venta'][idx];
+ $('note').textContent=['La venta identifica al cliente. Los productos están en el detalle.','El filtro conserva la venta '+id+' del cliente '+s+'.','El identificador '+id+' aparece '+n+' veces en el detalle.','Cada fila combina el cliente con un producto y su cantidad.','Para contar ventas, cuenta los identificadores distintos.'][idx];
+ $('prev').disabled=idx===0;$('next').disabled=idx===4;
+ }
+ $('left').children[data.v.indexOf(selected)].classList.toggle('hit',idx>=1);
+ let count=0;
+ items.forEach((x,j)=>{
+ const a=instant?+(idx>=2):clamp((t-6.7-j*2.3/n)/.85),b=instant?+(idx>=3):clamp((t-10.4-j*2.45/n)/.65);
+ paths[j].style.strokeDashoffset=1-a;
+ $('right').children[data.d.indexOf(x)].classList.toggle('hit',a>.85);
+ let r=$('rows').children[j];r.style.opacity=b;r.style.transform='translateY('+(1-b)*-9+'px)';if(b>.5)count++;
+ });
+ $('lines').textContent=count?count+(count===1?' fila':' filas'):'—';
+ $('distinct').textContent=idx===4?'1 venta':'—';$('seek').value=t;
+}
+function pause(){running=false;cancelAnimationFrame(raf);$('go').textContent=reduce.matches?'Paso a paso':t>=18?'Ver de nuevo':t?'Continuar':'Ver demostración'}
+function jump(i){pause();manual=true;render(times[Math.max(0,Math.min(4,i))]);pause()}
+function tick(now){if(!running)return;render((now-start)/1000);if(t>=18)pause();else raf=requestAnimationFrame(tick)}
+function play(){if(running)return pause();if(reduce.matches)return jump((idx+1)%5);if(t>=18)t=0;else if(manual&&idx===2)t=9.3;else if(manual&&idx===3)t=13.7;manual=false;running=true;start=performance.now()-t*1000;$('go').textContent='Pausar';raf=requestAnimationFrame(tick)}
+$('go').onclick=play;$('next').onclick=()=>jump(idx+1);$('prev').onclick=()=>jump(idx-1);$('replay').onclick=()=>{jump(0);if(!reduce.matches)play()};$('seek').oninput=e=>{pause();manual=false;render(+e.target.value);pause()};$('sale').onchange=()=>{pause();t=0;init();pause()};reduce.onchange=()=>jump(idx);init();pause();new ResizeObserver(geometry).observe($('scene'));
+</script></html>

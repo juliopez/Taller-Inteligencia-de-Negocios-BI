@@ -1,0 +1,350 @@
+# Consultar y modificar registros
+
+> Usa una tabla de prueba aislada. Los ejemplos sin WHERE muestran el riesgo de modificar o eliminar todas las filas. Revísalos sin ejecutarlos.
+
+### 1. Ya tenemos datos. ¿Qué hacemos con ellos?
+
+```text
+CLIENTES
+PRODUCTOS
+VENTAS
+DETALLE_VENTAS
+```
+
+Ahora podemos comenzar a hacer preguntas:
+
+> ¿Qué productos tenemos?
+> ¿Cuáles tienen poco stock?
+> ¿Qué ventas fueron realizadas recientemente?
+> ¿Cómo modificamos el precio de un producto?
+
+### 2. SQL y CRUD
+
+| Operación  | SQL      |
+| ---------- | -------- |
+| **Create** | `INSERT` |
+| **Read**   | `SELECT` |
+| **Update** | `UPDATE` |
+| **Delete** | `DELETE` |
+
+Una precisión pedagógica importante:
+
+> CRUD no significa `CREATE TABLE`.
+
+En CRUD, **Create** significa crear un nuevo **registro** mediante `INSERT`. `CREATE TABLE` pertenece a DDL y fue utilizado al crear las tablas.
+
+### 3. SELECT
+
+```sql
+SELECT *
+FROM productos;
+```
+
+Luego:
+
+```sql
+SELECT nombre, precio, stock
+FROM productos;
+```
+
+Pregunta:
+
+> ¿Cuál de las dos consultas entrega información más pertinente si solo queremos revisar precios?
+
+### 4. WHERE
+
+Ahora necesitamos filtrar.
+
+```sql
+SELECT nombre, precio, stock
+FROM productos
+WHERE stock < 10;
+```
+
+Operadores iniciales:
+
+| Operador | Significado   |
+| -------- | ------------- |
+| `=`      | Igual         |
+| `<>`     | Distinto      |
+| `>`      | Mayor         |
+| `<`      | Menor         |
+| `>=`     | Mayor o igual |
+| `<=`     | Menor o igual |
+
+```sql
+WHERE precio BETWEEN 5000 AND 20000
+```
+
+```sql
+WHERE categoria = 'Tecnología'
+```
+
+### 5. ORDER BY
+
+```sql
+SELECT nombre, precio
+FROM productos
+ORDER BY precio DESC;
+```
+
+Pregunta:
+
+> ¿Qué producto aparecerá primero?
+
+Luego:
+
+```sql
+ORDER BY precio ASC;
+```
+
+Con esto ya podemos construir consultas:
+
+**SELECT → FROM → WHERE → ORDER BY**
+
+```sql
+SELECT nombre, precio, stock
+FROM productos
+WHERE stock < 20
+ORDER BY precio DESC;
+```
+
+Esta será nuestra primera consulta "completa".
+
+### 6. INSERT
+
+Ahora pasamos de consultar a modificar.
+
+```sql
+INSERT INTO productos
+(id_producto, nombre, categoria, precio, stock)
+VALUES
+(6, 'Monitor 24 pulgadas', 'Tecnología', 129990, 15);
+```
+
+Verificación:
+
+```sql
+SELECT *
+FROM productos
+WHERE id_producto = 6;
+```
+
+### 7. UPDATE
+
+```sql
+SELECT *
+FROM productos
+WHERE id_producto = 6;
+```
+
+```sql
+UPDATE productos
+SET precio = 119990
+WHERE id_producto = 6;
+```
+
+Y después nuevamente:
+
+```sql
+SELECT *
+FROM productos
+WHERE id_producto = 6;
+```
+
+La secuencia será:
+
+**SELECT → UPDATE → SELECT**
+
+### 8. DELETE y el peligro de WHERE
+
+```sql
+DELETE FROM productos
+WHERE id_producto = 6;
+```
+
+Nuevamente:
+
+**SELECT → DELETE → SELECT**
+
+```sql
+DELETE FROM productos;
+```
+
+> ¿Qué registro eliminaría?
+
+**Todos.**
+
+Lo mismo con:
+
+```sql
+UPDATE productos
+SET precio = 1000;
+```
+
+# Taller práctico — Gestión comercial
+
+## Nivel 1 — INSERT
+
+Registrar:
+
+* 10 nuevos cliente;
+* 05 nuevos productos;
+* 07 nuevas venta.
+
+Después de cada operación deberán comprobar mediante `SELECT` que el registro existe.
+
+> ¿Podemos crear una venta para un cliente inexistente?
+
+## Nivel 2 — Exploración
+
+### Ejercicio 1
+
+Mostrar todos los productos.
+
+### Ejercicio 2
+
+Mostrar solamente:
+
+* nombre;
+* categoría;
+* precio.
+
+### Ejercicio 3
+
+Mostrar productos cuyo precio sea superior a un determinado valor.
+
+### Ejercicio 4
+
+Mostrar productos ordenados desde el mayor al menor precio.
+
+El objetivo es dominar:
+
+```text
+SELECT
+FROM
+WHERE
+ORDER BY
+```
+
+## Nivel 3 — Consultas combinadas
+
+### Ejercicio 5
+
+Mostrar:
+
+* nombre;
+* precio;
+* stock;
+
+de los productos cuyo stock sea inferior a 20, ordenados desde el menor stock al mayor.
+
+### Ejercicio 6
+
+Mostrar los productos pertenecientes a una categoría determinada, ordenados por precio descendente.
+
+## Nivel 4 — UPDATE
+
+### Ejercicio 7
+
+Modificar el precio de uno de los productos incorporados.
+
+### Ejercicio 8
+
+Aumentar su stock.
+
+```text
+SELECT antes
+      ↓
+UPDATE
+      ↓
+SELECT después
+```
+
+## Nivel 5 — DELETE
+
+Eliminar uno de los productos de prueba.
+
+Pero antes deberán:
+
+1. identificar el registro;
+2. ejecutar `SELECT`;
+3. ejecutar `DELETE`;
+4. volver a ejecutar `SELECT`.
+
+## Nivel 6 — ¿Por qué no puedo eliminarlo?
+
+Pregunta:
+
+> ¿Por qué podemos eliminar algunos registros y otros no?
+
+## Desafío
+
+> La empresa detectó que un producto presenta poco stock. Identifíquelo mediante SQL, actualice su stock incorporando 10 unidades adicionales y compruebe que la operación fue realizada correctamente.
+
+# Producto de la práctica
+
+Al finalizar, comprueba que tienes un segundo script:
+
+**`02_crud_comercial.sql`**
+
+que contenga evidencias de:
+
+```text
+SELECT
+WHERE
+ORDER BY
+INSERT
+UPDATE
+DELETE
+```
+
+# Cierre
+
+**1. SQL permite consultar y modificar datos.**
+
+**2. `WHERE` determina qué registros serán afectados.**
+
+**3. Toda modificación debe verificarse.**
+
+**4. Las relaciones del modelo condicionan qué operaciones son válidas.**
+
+Tenemos:
+
+```text
+VENTAS
+id_venta
+id_cliente
+fecha_venta
+```
+
+Podemos ejecutar:
+
+```sql
+SELECT *
+FROM ventas;
+```
+
+y obtener algo parecido a:
+
+| id_venta | id_cliente | fecha      |
+| -------: | ---------: | ---------- |
+|      101 |          3 | 15/09/2026 |
+
+Pero surge una pregunta:
+
+> **¿Quién es el cliente 3?**
+
+Podemos mirar `CLIENTES`, pero ¿podemos hacer que SQL nos entregue directamente algo como esto?
+
+| Venta | Cliente   | Fecha      |
+| ----: | --------- | ---------- |
+|   101 | Ana Pérez | 15/09/2026 |
+
+---
+
+## Conexión con JOIN
+
+Continúa con las uniones entre tablas.
+
+[Volver al inicio](../README.md)

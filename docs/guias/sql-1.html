@@ -1,0 +1,205 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>De los datos al modelo relacional · BI Abierto</title><link rel="stylesheet" href="../portal.css"><script defer src="../portal.js"></script><body class="reader"><a class="skip" href="#main">Saltar al contenido</a><header><div class="wrap bar"><a class="brand" href="../Inicio.html"><svg width="35" height="32" viewBox="0 0 35 32" aria-hidden="true"><path fill="#6ff1c9" d="M0 17h8v15H0zM12 8h8v24h-8zM24 0h8v32h-8z"/></svg>BI Abierto</a><nav><a href="../Inicio.html#ruta">Ruta</a><a href="../Inicio.html#lab">Simuladores</a><a href="../galeria.html">Videos</a><a href="../Inicio.html#guias">Guías</a><a href="../biblioteca.html">Biblioteca</a><a href="../Inicio.html#proyectos">Proyectos</a><a href="../Inicio.html#recursos">Recursos</a></nav><a class="quiz" href="../retos/banco.html">Autoevaluación →</a></div></header><main id="main"><article><a href="../Inicio.html#guias">← Guías</a><h1 id="de-los-datos-al-modelo-relacional">De los datos al modelo
+relacional</h1><p>Explora en BI Visual Lab · <a href="../lab/claves.html">Integridad referencial</a></p><details><summary>Secciones de la guía</summary><a class="toc" href="#3-entidades-y-atributos">3. Entidades y atributos</a><a class="toc" href="#4-claves-primarias">4. Claves primarias</a><a class="toc" href="#5-relaciones-y-claves-foráneas">5. Relaciones y claves
+foráneas</a><a class="toc" href="#6-cardinalidad">6. Cardinalidad</a><a class="toc" href="#taller-práctico">Taller práctico</a><a class="toc" href="#caso-práctico--sistema-de-gestión-comercial">Caso práctico —
+Sistema de gestión comercial</a><a class="toc" href="#etapa-1--identificar-entidades">Etapa 1 — Identificar
+entidades</a><a class="toc" href="#etapa-2--resolver-la-relación-ventaproducto">Etapa 2 — Resolver
+la relación Venta–Producto</a><a class="toc" href="#etapa-3--definir-atributos">Etapa 3 — Definir atributos</a><a class="toc" href="#etapa-4--identificar-pk-y-fk">Etapa 4 — Identificar PK y FK</a><a class="toc" href="#etapa-5--definir-cardinalidades">Etapa 5 — Definir
+cardinalidades</a><a class="toc" href="#etapa-6--desafío-de-validación">Etapa 6 — Desafío de
+validación</a><a class="toc" href="#resultado-esperado">Resultado esperado</a><a class="toc" href="#cierre-de-la-práctica">Cierre de la práctica</a></details>
+<h3 id="1-dónde-comienza-la-ingeniería-de-datos">1. ¿Dónde comienza la
+ingeniería de datos?</h3>
+<p>Las organizaciones generan datos permanentemente mediante ventas,
+clientes, transacciones, aplicaciones, sensores y múltiples sistemas de
+información.</p>
+<p>Sin embargo, disponer de datos no significa disponer de información
+útil.</p>
+<p>Antes de consultar, transformar o analizar datos es necesario
+determinar <strong>cómo serán estructurados y relacionados</strong>.</p>
+<p>Un flujo simplificado puede representarse como:</p>
+<p><strong>Problema → Datos → Modelo → Base de datos → SQL →
+Análisis</strong></p>
+<p>El modelamiento constituye, por tanto, uno de los primeros pasos para
+construir soluciones confiables de ingeniería de datos.</p>
+<h3 id="2-del-mundo-real-al-modelo-de-datos">2. Del mundo real al modelo
+de datos</h3>
+<p>Una organización no comienza pensando en tablas.</p>
+<p>Comienza con conceptos del mundo real:</p>
+<p><strong>Cliente — Producto — Venta — Pedido — Proveedor</strong></p>
+<p>El modelamiento permite representar esos conceptos mediante
+estructuras que posteriormente podrán implementarse en una base de
+datos.</p>
+<p>Presentar aquí la transformación:</p>
+<p><strong>Objeto del mundo real → Entidad → Tabla</strong></p>
+<p><strong>Característica → Atributo → Columna</strong></p>
+<p><strong>Ocurrencia → Registro → Fila</strong></p>
+<hr />
+<h1 id="3-entidades-y-atributos">3. Entidades y atributos</h1>
+<p>Una <strong>entidad</strong> representa un objeto o concepto
+relevante para el sistema.</p>
+<p>Por ejemplo:</p>
+<p><strong>CLIENTE</strong></p>
+<p>puede contener atributos como:</p>
+<ul>
+<li>identificador;</li>
+<li>nombre;</li>
+<li>correo;</li>
+<li>ciudad;</li>
+<li>fecha de registro.</li>
+</ul>
+<p>Mientras que:</p>
+<p><strong>PRODUCTO</strong></p>
+<p>podría contener:</p>
+<ul>
+<li>identificador;</li>
+<li>nombre;</li>
+<li>categoría;</li>
+<li>precio;</li>
+<li>stock.</li>
+</ul>
+<hr />
+<h1 id="4-claves-primarias">4. Claves primarias</h1>
+<p>Cada registro necesita ser identificado inequívocamente.</p>
+<p>Por ejemplo:</p>
+<pre class="text"><code>CLIENTES
+------------------------
+id_cliente      PK
+nombre
+correo
+ciudad</code></pre>
+<p>La clave primaria:</p>
+<ul>
+<li>identifica un registro;</li>
+<li>no debe repetirse;</li>
+<li>permite posteriormente establecer relaciones.</li>
+</ul>
+<blockquote>
+<p>¿Por qué sería problemático utilizar el nombre del cliente como clave
+primaria?</p>
+</blockquote>
+<hr />
+<h1 id="5-relaciones-y-claves-foráneas">5. Relaciones y claves
+foráneas</h1>
+<p>Los datos adquieren mayor valor cuando pueden relacionarse.</p>
+<p>Por ejemplo:</p>
+<pre class="text"><code>CLIENTES
+id_cliente PK
+     │
+     │
+     ▼
+VENTAS
+id_venta PK
+id_cliente FK</code></pre>
+<p><code>id_cliente</code> permite establecer qué cliente realizó cada
+venta.</p>
+<p>Introducir aquí la diferencia:</p>
+<p><strong>PK → identifica.</strong></p>
+<p><strong>FK → relaciona.</strong></p>
+<hr />
+<h1 id="6-cardinalidad">6. Cardinalidad</h1>
+<p><strong>1 : 1</strong></p>
+<p><strong>1 : N</strong></p>
+<p><strong>N : M</strong></p>
+<h3 id="cliente--venta">Cliente — Venta</h3>
+<pre class="text"><code>CLIENTE 1 ───── N VENTAS</code></pre>
+<p>Un cliente puede realizar muchas ventas.</p>
+<p>Cada venta corresponde a un cliente.</p>
+<h3 id="venta--producto">Venta — Producto</h3>
+<pre class="text"><code>VENTAS N ───── N PRODUCTOS</code></pre>
+<p>Una venta puede contener varios productos y un producto puede
+aparecer en muchas ventas.</p>
+<p><strong>¿Cómo representamos una relación N:M en una base de datos
+relacional?</strong></p>
+<img alt="Modelo de clientes, ventas y productos" src="../image/IMG_01.png" width="800">
+
+<hr />
+<hr />
+<h1 id="taller-práctico">Taller práctico</h1>
+<h2 id="caso-práctico--sistema-de-gestión-comercial">Caso práctico —
+Sistema de gestión comercial</h2>
+<p>Una empresa comercializa productos a diferentes clientes y necesita
+organizar la información generada por sus operaciones.</p>
+<p>Actualmente mantiene información de clientes, productos y ventas en
+diferentes archivos, dificultando conocer qué productos fueron
+adquiridos en cada transacción y quién realizó cada compra.</p>
+<p>La empresa requiere diseñar una base de datos que permita registrar
+sus operaciones y posteriormente responder preguntas como:</p>
+<ul>
+<li>¿qué productos compró cada cliente?;</li>
+<li>¿cuántas ventas realizó cada cliente?;</li>
+<li>¿qué productos presentan mayor demanda?;</li>
+<li>¿cuánto dinero genera cada venta?;</li>
+<li>¿qué productos se venden con mayor frecuencia?</li>
+</ul>
+<p>Antes de implementar la base de datos, el equipo debe construir su
+modelo relacional.</p>
+<hr />
+<h1 id="etapa-1--identificar-entidades">Etapa 1 — Identificar
+entidades</h1>
+<p>A partir del caso, identificar los principales objetos sobre los
+cuales necesitamos almacenar información.</p>
+<hr />
+<h1 id="etapa-2--resolver-la-relación-ventaproducto">Etapa 2 — Resolver
+la relación Venta–Producto</h1>
+<p>Analizar:</p>
+<blockquote>
+<p>Una venta puede contener muchos productos y un producto puede
+aparecer en muchas ventas.</p>
+</blockquote>
+<hr />
+<h1 id="etapa-3--definir-atributos">Etapa 3 — Definir atributos</h1>
+<p>Cada grupo deberá proponer los atributos necesarios.</p>
+<hr />
+<h1 id="etapa-4--identificar-pk-y-fk">Etapa 4 — Identificar PK y FK</h1>
+<hr />
+<h1 id="etapa-5--definir-cardinalidades">Etapa 5 — Definir
+cardinalidades</h1>
+<hr />
+<h1 id="etapa-6--desafío-de-validación">Etapa 6 — Desafío de
+validación</h1>
+<p>Cada grupo deberá comprobar si su modelo puede responder:</p>
+<ol type="1">
+<li>¿Quién realizó una determinada venta?</li>
+<li>¿Qué productos contiene una venta?</li>
+<li>¿En cuántas ventas aparece determinado producto?</li>
+<li>¿Cuántas unidades de un producto se vendieron?</li>
+<li>¿Cuánto dinero representa cada línea de venta?</li>
+</ol>
+<p>Si el modelo no permite responder alguna pregunta, deberá ser
+revisado.</p>
+<hr />
+<h1 id="resultado-esperado">Resultado esperado</h1>
+<p>Al finalizar la actividad, necesitas:</p>
+<ul>
+<li>identificación de las cuatro entidades;</li>
+<li>atributos de cada entidad;</li>
+<li>claves primarias;</li>
+<li>claves foráneas;</li>
+<li>relaciones;</li>
+<li>cardinalidades;</li>
+<li>diagrama relacional completo.</li>
+</ul>
+<p>El producto esperado será aproximadamente:</p>
+<pre class="text"><code>CLIENTES
+   1
+   │
+   N
+VENTAS
+   1
+   │
+   N
+DETALLE_VENTAS
+   N
+   │
+   1
+PRODUCTOS</code></pre>
+<hr />
+<h1 id="cierre-de-la-práctica">Cierre de la práctica</h1>
+<ul>
+<li>diferencias entre entidad y atributo;</li>
+<li>función de PK y FK;</li>
+<li>interpretación de cardinalidades;</li>
+<li>resolución de relaciones N:M;</li>
+<li>errores detectados durante el laboratorio.</li>
+</ul>
+<p><a href="../Inicio.html">Volver al inicio</a></p>
+</article></main><footer class="wrap">Dr. Julio López Núñez <a href="../LICENSE">Licencia MIT</a> <a href="../CITATION.cff">Citación</a> <a href="https://doi.org/10.5281/zenodo.18967207">DOI →</a><a href="#main">Subir ↑</a></footer></body></html>

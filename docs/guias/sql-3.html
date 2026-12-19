@@ -1,0 +1,324 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Consultar y modificar registros · BI Abierto</title><link rel="stylesheet" href="../portal.css"><script defer src="../portal.js"></script><body class="reader"><a class="skip" href="#main">Saltar al contenido</a><header><div class="wrap bar"><a class="brand" href="../Inicio.html"><svg width="35" height="32" viewBox="0 0 35 32" aria-hidden="true"><path fill="#6ff1c9" d="M0 17h8v15H0zM12 8h8v24h-8zM24 0h8v32h-8z"/></svg>BI Abierto</a><nav><a href="../Inicio.html#ruta">Ruta</a><a href="../Inicio.html#lab">Simuladores</a><a href="../galeria.html">Videos</a><a href="../Inicio.html#guias">Guías</a><a href="../biblioteca.html">Biblioteca</a><a href="../Inicio.html#proyectos">Proyectos</a><a href="../Inicio.html#recursos">Recursos</a></nav><a class="quiz" href="../retos/banco.html">Autoevaluación →</a></div></header><main id="main"><article><a href="../Inicio.html#guias">← Guías</a><h1 id="consultar-y-modificar-registros">Consultar y modificar
+registros</h1><blockquote>Usa una tabla de prueba aislada. Los ejemplos sin WHERE muestran el riesgo de modificar o eliminar todas las filas. Revísalos sin ejecutarlos.</blockquote><details><summary>Secciones de la guía</summary><a class="toc" href="#taller-práctico--gestión-comercial">Taller práctico — Gestión
+comercial</a><a class="toc" href="#nivel-1--insert">Nivel 1 — INSERT</a><a class="toc" href="#nivel-2--exploración">Nivel 2 — Exploración</a><a class="toc" href="#nivel-3--consultas-combinadas">Nivel 3 — Consultas
+combinadas</a><a class="toc" href="#nivel-4--update">Nivel 4 — UPDATE</a><a class="toc" href="#nivel-5--delete">Nivel 5 — DELETE</a><a class="toc" href="#nivel-6--por-qué-no-puedo-eliminarlo">Nivel 6 — ¿Por qué no
+puedo eliminarlo?</a><a class="toc" href="#desafío">Desafío</a><a class="toc" href="#producto-de-la-práctica">Producto de la práctica</a><a class="toc" href="#cierre">Cierre</a><a class="toc" href="#conexión-con-join">Conexión con JOIN</a></details>
+<h3 id="1-ya-tenemos-datos-qué-hacemos-con-ellos">1. Ya tenemos datos.
+¿Qué hacemos con ellos?</h3>
+<pre class="text"><code>CLIENTES
+PRODUCTOS
+VENTAS
+DETALLE_VENTAS</code></pre>
+<p>Ahora podemos comenzar a hacer preguntas:</p>
+<blockquote>
+<p>¿Qué productos tenemos? ¿Cuáles tienen poco stock? ¿Qué ventas fueron
+realizadas recientemente? ¿Cómo modificamos el precio de un
+producto?</p>
+</blockquote>
+<h3 id="2-sql-y-crud">2. SQL y CRUD</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Operación</th>
+<th>SQL</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Create</strong></td>
+<td><code>INSERT</code></td>
+</tr>
+<tr class="even">
+<td><strong>Read</strong></td>
+<td><code>SELECT</code></td>
+</tr>
+<tr class="odd">
+<td><strong>Update</strong></td>
+<td><code>UPDATE</code></td>
+</tr>
+<tr class="even">
+<td><strong>Delete</strong></td>
+<td><code>DELETE</code></td>
+</tr>
+</tbody>
+</table>
+<p>Una precisión pedagógica importante:</p>
+<blockquote>
+<p>CRUD no significa <code>CREATE TABLE</code>.</p>
+</blockquote>
+<p>En CRUD, <strong>Create</strong> significa crear un nuevo
+<strong>registro</strong> mediante <code>INSERT</code>.
+<code>CREATE TABLE</code> pertenece a DDL y fue utilizado al crear las
+tablas.</p>
+<h3 id="3-select">3. SELECT</h3>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="op">*</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> productos;</span></code></pre></div>
+<p>Luego:</p>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> nombre, precio, stock</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> productos;</span></code></pre></div>
+<p>Pregunta:</p>
+<blockquote>
+<p>¿Cuál de las dos consultas entrega información más pertinente si solo
+queremos revisar precios?</p>
+</blockquote>
+<h3 id="4-where">4. WHERE</h3>
+<p>Ahora necesitamos filtrar.</p>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> nombre, precio, stock</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> productos</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> stock <span class="op">&lt;</span> <span class="dv">10</span>;</span></code></pre></div>
+<p>Operadores iniciales:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Operador</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>=</code></td>
+<td>Igual</td>
+</tr>
+<tr class="even">
+<td><code>&lt;&gt;</code></td>
+<td>Distinto</td>
+</tr>
+<tr class="odd">
+<td><code>&gt;</code></td>
+<td>Mayor</td>
+</tr>
+<tr class="even">
+<td><code>&lt;</code></td>
+<td>Menor</td>
+</tr>
+<tr class="odd">
+<td><code>&gt;=</code></td>
+<td>Mayor o igual</td>
+</tr>
+<tr class="even">
+<td><code>&lt;=</code></td>
+<td>Menor o igual</td>
+</tr>
+</tbody>
+</table>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> precio <span class="kw">BETWEEN</span> <span class="dv">5000</span> <span class="kw">AND</span> <span class="dv">20000</span></span></code></pre></div>
+<div class="sourceCode" id="cb6"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> categoria <span class="op">=</span> <span class="st">&#39;Tecnología&#39;</span></span></code></pre></div>
+<h3 id="5-order-by">5. ORDER BY</h3>
+<div class="sourceCode" id="cb7"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> nombre, precio</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> productos</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> precio <span class="kw">DESC</span>;</span></code></pre></div>
+<p>Pregunta:</p>
+<blockquote>
+<p>¿Qué producto aparecerá primero?</p>
+</blockquote>
+<p>Luego:</p>
+<div class="sourceCode" id="cb8"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> precio <span class="kw">ASC</span>;</span></code></pre></div>
+<p>Con esto ya podemos construir consultas:</p>
+<p><strong>SELECT → FROM → WHERE → ORDER BY</strong></p>
+<div class="sourceCode" id="cb9"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> nombre, precio, stock</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> productos</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> stock <span class="op">&lt;</span> <span class="dv">20</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> precio <span class="kw">DESC</span>;</span></code></pre></div>
+<p>Esta será nuestra primera consulta "completa".</p>
+<h3 id="6-insert">6. INSERT</h3>
+<p>Ahora pasamos de consultar a modificar.</p>
+<div class="sourceCode" id="cb10"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="kw">INSERT</span> <span class="kw">INTO</span> productos</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>(id_producto, nombre, categoria, precio, stock)</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="kw">VALUES</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>(<span class="dv">6</span>, <span class="st">&#39;Monitor 24 pulgadas&#39;</span>, <span class="st">&#39;Tecnología&#39;</span>, <span class="dv">129990</span>, <span class="dv">15</span>);</span></code></pre></div>
+<p>Verificación:</p>
+<div class="sourceCode" id="cb11"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="op">*</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> productos</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> id_producto <span class="op">=</span> <span class="dv">6</span>;</span></code></pre></div>
+<h3 id="7-update">7. UPDATE</h3>
+<div class="sourceCode" id="cb12"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="op">*</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> productos</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> id_producto <span class="op">=</span> <span class="dv">6</span>;</span></code></pre></div>
+<div class="sourceCode" id="cb13"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="kw">UPDATE</span> productos</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="kw">SET</span> precio <span class="op">=</span> <span class="dv">119990</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> id_producto <span class="op">=</span> <span class="dv">6</span>;</span></code></pre></div>
+<p>Y después nuevamente:</p>
+<div class="sourceCode" id="cb14"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="op">*</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> productos</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> id_producto <span class="op">=</span> <span class="dv">6</span>;</span></code></pre></div>
+<p>La secuencia será:</p>
+<p><strong>SELECT → UPDATE → SELECT</strong></p>
+<h3 id="8-delete-y-el-peligro-de-where">8. DELETE y el peligro de
+WHERE</h3>
+<div class="sourceCode" id="cb15"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="kw">DELETE</span> <span class="kw">FROM</span> productos</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> id_producto <span class="op">=</span> <span class="dv">6</span>;</span></code></pre></div>
+<p>Nuevamente:</p>
+<p><strong>SELECT → DELETE → SELECT</strong></p>
+<div class="sourceCode" id="cb16"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="kw">DELETE</span> <span class="kw">FROM</span> productos;</span></code></pre></div>
+<blockquote>
+<p>¿Qué registro eliminaría?</p>
+</blockquote>
+<p><strong>Todos.</strong></p>
+<p>Lo mismo con:</p>
+<div class="sourceCode" id="cb17"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="kw">UPDATE</span> productos</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="kw">SET</span> precio <span class="op">=</span> <span class="dv">1000</span>;</span></code></pre></div>
+<h1 id="taller-práctico--gestión-comercial">Taller práctico — Gestión
+comercial</h1>
+<h2 id="nivel-1--insert">Nivel 1 — INSERT</h2>
+<p>Registrar:</p>
+<ul>
+<li>10 nuevos cliente;</li>
+<li>05 nuevos productos;</li>
+<li>07 nuevas venta.</li>
+</ul>
+<p>Después de cada operación deberán comprobar mediante
+<code>SELECT</code> que el registro existe.</p>
+<blockquote>
+<p>¿Podemos crear una venta para un cliente inexistente?</p>
+</blockquote>
+<h2 id="nivel-2--exploración">Nivel 2 — Exploración</h2>
+<h3 id="ejercicio-1">Ejercicio 1</h3>
+<p>Mostrar todos los productos.</p>
+<h3 id="ejercicio-2">Ejercicio 2</h3>
+<p>Mostrar solamente:</p>
+<ul>
+<li>nombre;</li>
+<li>categoría;</li>
+<li>precio.</li>
+</ul>
+<h3 id="ejercicio-3">Ejercicio 3</h3>
+<p>Mostrar productos cuyo precio sea superior a un determinado
+valor.</p>
+<h3 id="ejercicio-4">Ejercicio 4</h3>
+<p>Mostrar productos ordenados desde el mayor al menor precio.</p>
+<p>El objetivo es dominar:</p>
+<pre class="text"><code>SELECT
+FROM
+WHERE
+ORDER BY</code></pre>
+<h2 id="nivel-3--consultas-combinadas">Nivel 3 — Consultas
+combinadas</h2>
+<h3 id="ejercicio-5">Ejercicio 5</h3>
+<p>Mostrar:</p>
+<ul>
+<li>nombre;</li>
+<li>precio;</li>
+<li>stock;</li>
+</ul>
+<p>de los productos cuyo stock sea inferior a 20, ordenados desde el
+menor stock al mayor.</p>
+<h3 id="ejercicio-6">Ejercicio 6</h3>
+<p>Mostrar los productos pertenecientes a una categoría determinada,
+ordenados por precio descendente.</p>
+<h2 id="nivel-4--update">Nivel 4 — UPDATE</h2>
+<h3 id="ejercicio-7">Ejercicio 7</h3>
+<p>Modificar el precio de uno de los productos incorporados.</p>
+<h3 id="ejercicio-8">Ejercicio 8</h3>
+<p>Aumentar su stock.</p>
+<pre class="text"><code>SELECT antes
+      ↓
+UPDATE
+      ↓
+SELECT después</code></pre>
+<h2 id="nivel-5--delete">Nivel 5 — DELETE</h2>
+<p>Eliminar uno de los productos de prueba.</p>
+<p>Pero antes deberán:</p>
+<ol type="1">
+<li>identificar el registro;</li>
+<li>ejecutar <code>SELECT</code>;</li>
+<li>ejecutar <code>DELETE</code>;</li>
+<li>volver a ejecutar <code>SELECT</code>.</li>
+</ol>
+<h2 id="nivel-6--por-qué-no-puedo-eliminarlo">Nivel 6 — ¿Por qué no
+puedo eliminarlo?</h2>
+<p>Pregunta:</p>
+<blockquote>
+<p>¿Por qué podemos eliminar algunos registros y otros no?</p>
+</blockquote>
+<h2 id="desafío">Desafío</h2>
+<blockquote>
+<p>La empresa detectó que un producto presenta poco stock. Identifíquelo
+mediante SQL, actualice su stock incorporando 10 unidades adicionales y
+compruebe que la operación fue realizada correctamente.</p>
+</blockquote>
+<h1 id="producto-de-la-práctica">Producto de la práctica</h1>
+<p>Al finalizar, comprueba que tienes un segundo script:</p>
+<p><strong><code>02_crud_comercial.sql</code></strong></p>
+<p>que contenga evidencias de:</p>
+<pre class="text"><code>SELECT
+WHERE
+ORDER BY
+INSERT
+UPDATE
+DELETE</code></pre>
+<h1 id="cierre">Cierre</h1>
+<p><strong>1. SQL permite consultar y modificar datos.</strong></p>
+<p><strong>2. <code>WHERE</code> determina qué registros serán
+afectados.</strong></p>
+<p><strong>3. Toda modificación debe verificarse.</strong></p>
+<p><strong>4. Las relaciones del modelo condicionan qué operaciones son
+válidas.</strong></p>
+<p>Tenemos:</p>
+<pre class="text"><code>VENTAS
+id_venta
+id_cliente
+fecha_venta</code></pre>
+<p>Podemos ejecutar:</p>
+<div class="sourceCode" id="cb22"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="op">*</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> ventas;</span></code></pre></div>
+<p>y obtener algo parecido a:</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: right;">id_venta</th>
+<th style="text-align: right;">id_cliente</th>
+<th>fecha</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">101</td>
+<td style="text-align: right;">3</td>
+<td>15/09/2026</td>
+</tr>
+</tbody>
+</table>
+<p>Pero surge una pregunta:</p>
+<blockquote>
+<p><strong>¿Quién es el cliente 3?</strong></p>
+</blockquote>
+<p>Podemos mirar <code>CLIENTES</code>, pero ¿podemos hacer que SQL nos
+entregue directamente algo como esto?</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Venta</th>
+<th>Cliente</th>
+<th>Fecha</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">101</td>
+<td>Ana Pérez</td>
+<td>15/09/2026</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="conexión-con-join">Conexión con JOIN</h2>
+<p>Continúa con las uniones entre tablas.</p>
+<p><a href="../Inicio.html">Volver al inicio</a></p>
+</article></main><footer class="wrap">Dr. Julio López Núñez <a href="../LICENSE">Licencia MIT</a> <a href="../CITATION.cff">Citación</a> <a href="https://doi.org/10.5281/zenodo.18967207">DOI →</a><a href="#main">Subir ↑</a></footer></body></html>

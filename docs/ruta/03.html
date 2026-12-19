@@ -1,0 +1,30 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SQL y consultas · BI Abierto</title><link rel="stylesheet" href="../portal.css"><script defer src="../portal.js"></script><body class="reader"><a class="skip" href="#main">Saltar al contenido</a><header><div class="wrap bar"><a class="brand" href="../Inicio.html"><svg width="35" height="32" viewBox="0 0 35 32" aria-hidden="true"><path fill="#6ff1c9" d="M0 17h8v15H0zM12 8h8v24h-8zM24 0h8v32h-8z"/></svg>BI Abierto</a><nav><a href="../Inicio.html#ruta">Ruta</a><a href="../Inicio.html#lab">Simuladores</a><a href="../galeria.html">Videos</a><a href="../Inicio.html#guias">Guías</a><a href="../biblioteca.html">Biblioteca</a><a href="../Inicio.html#proyectos">Proyectos</a><a href="../Inicio.html#recursos">Recursos</a></nav><a class="quiz" href="../retos/banco.html">Autoevaluación →</a></div></header><main id="main"><article><a href="../Inicio.html#ruta">← Ruta</a><h1 id="03--sql-y-consultas">03 · SQL y consultas</h1><details open><summary>Para practicar y profundizar</summary><ul><li><a href="../lab/join.html">INNER JOIN</a> · ¿Qué filas coinciden en dos tablas?</li><li><a href="../lab/left.html">LEFT JOIN</a> · ¿Qué clientes aún no tienen ventas?</li><li><a href="../lab/group.html">GROUP BY</a> · ¿Cuántos productos y unidades hay por categoría?</li><li><a href="../lab/filtros.html">WHERE y HAVING</a> · ¿Qué cambia al filtrar filas o grupos?</li><li><a href="../biblioteca.html#b3">Material de lectura y apoyo</a></li></ul></details>
+<p>Necesitas las tablas operacionales o el laboratorio en Python.</p>
+<h2 id="por-qué-aumentan-las-filas-al-unir-tablas">¿Por qué aumentan las
+filas al unir tablas?</h2>
+<p>Predice el resultado antes de ejecutar la consulta. Luego filtra por
+una sola venta y explica cómo cambian ambos conteos.</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="kw">AS</span> lineas, <span class="fu">COUNT</span>(<span class="kw">DISTINCT</span> v.id_venta) <span class="kw">AS</span> ventas</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> ventas v <span class="kw">JOIN</span> detalle_ventas d <span class="kw">ON</span> d.id_venta <span class="op">=</span> v.id_venta;</span></code></pre></div>
+<h2 id="recursos">Recursos</h2>
+<ul>
+<li><a href="../guias/sql-3.html">Consultar y modificar registros</a></li>
+<li><a href="../guias/sql-4.html">Unir tablas con JOIN</a></li>
+<li><a href="../guias/sql-5.html">Agregaciones e indicadores</a></li>
+<li><a href="../guias/sql-6.html">Resolver preguntas con SQL</a></li>
+<li><a href="../laboratorio.py">Laboratorio local</a> · ejecuta
+<code>python3 laboratorio.py</code> desde la carpeta principal.</li>
+</ul>
+<details>
+<summary>Comprobar mi resultado</summary>
+
+<p>Hay 2.250 líneas para 900 ventas. Al restringir a la venta 1001
+quedan dos líneas y una venta. Para detectar ventas sin detalles usa
+LEFT JOIN y filtra las claves de detalle nulas.</p>
+</details>
+
+<p><a href="02.html">← Modelo relacional</a> · <a href="04.html">Modelo
+dimensional →</a></p>
+<p><a href="../Inicio.html">Volver al inicio</a></p>
+</article></main><footer class="wrap">Dr. Julio López Núñez <a href="../LICENSE">Licencia MIT</a> <a href="../CITATION.cff">Citación</a> <a href="https://doi.org/10.5281/zenodo.18967207">DOI →</a><a href="#main">Subir ↑</a></footer></body></html>

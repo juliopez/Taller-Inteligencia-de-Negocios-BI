@@ -1,0 +1,71 @@
+<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>WHERE y HAVING · BI Visual Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#091c2b;color:#eff8ff;font:17px/1.4 system-ui}main{width:min(1120px,96%,max(760px,105vh));margin:auto}a{color:#81efd2}nav,.ctrl,.head,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}nav,footer{padding:16px 6px}button,select{background:#18394d;color:white;border:1px solid #58798b;padding:11px;border-radius:10px;font:inherit;cursor:pointer}button:disabled{opacity:.5}button:hover{border-color:white}#go{background:#76ebca;color:#092434;font-weight:bold}#scene{background:#0d2537;padding:3%;border-radius:22px;container-type:inline-size}small{font-size:clamp(12px,1.5cqw,18px);letter-spacing:.08em;font-weight:bold;color:#79eacd}h1{font-size:4.2cqw;letter-spacing:-.04em;margin:1.4cqw 0 2.5cqw;line-height:1.18}.src{display:grid;grid-template-columns:34% 16% 50%}.box{background:#152f44;border:1px solid #38576b;border-radius:1.3cqw;overflow:hidden;align-self:start}h2{font:600 2.1cqw system-ui;margin:0;padding:1cqw 1.5cqw;background:#203d53}.line{display:grid;text-align:center;align-items:center;height:4cqw;font:600 2.15cqw system-ui;font-variant-numeric:tabular-nums;border-top:1px solid #315166}.l{grid-template-columns:1fr 1fr}.r{grid-template-columns:repeat(3,1fr)}.labels{color:#bbcfdf;font-size:1.6cqw;font-weight:500;height:3.4cqw}.key{color:#7ef4d5}.hit{background:#124f4f;color:#92ffdb}.hit .key{background:#78ebcc;color:#102c37;border-radius:.6cqw;margin:0 1cqw}.gap{position:relative}.gap svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.out{display:grid;grid-template-columns:64% 34%;gap:2%;margin-top:2.5cqw}.o{grid-template-columns:repeat(4,1fr)}.o:not(.labels){color:#91f9d7;background:#123e44}.count{display:flex;flex-direction:column;justify-content:center;gap:1cqw;padding:1.5cqw;background:#1d3749;border-radius:1.3cqw;font-size:1.85cqw}.count b{font-size:3.1cqw;color:#ffc182;display:block}.count code{color:#d8e8f2;font-size:1.55cqw}.note{font-size:2.1cqw;color:#c6dbe8;margin:2cqw 0 0}.ctrl{justify-content:center;margin:12px 0}input{width:100%;accent-color:#76ebca}details{margin:18px 0;padding:16px;background:#142e40;border-radius:12px}summary{cursor:pointer}pre{overflow:auto}video{width:100%}:focus-visible{outline:3px solid #ffbe72;outline-offset:3px}
+@media(max-width:700px){body{font-size:14px}.ctrl{gap:6px}button,select{padding:10px 7px}h1{font-size:6.1cqw;min-height:14.8cqw}.src{grid-template-columns:35% 10% 55%}.line{height:7.8cqw;font-size:4cqw}.labels{font-size:3cqw;height:7cqw}h2{font-size:4cqw;padding:2cqw}.out{grid-template-columns:100%;gap:2cqw}.count{flex-direction:row;justify-content:space-around;font-size:3.4cqw}.count b{font-size:5cqw}.count code{font-size:3.1cqw}.note{font-size:4cqw;min-height:12cqw}small{letter-spacing:0;font-size:3.2cqw}}
+
+.cols{display:grid;grid-template-columns:48% 49%;gap:3%}.block{background:#163247;border:1px solid #39576b;border-radius:1.3cqw;overflow:hidden}.cap{font:600 2cqw monospace;padding:1.5cqw;background:#244359;color:#e4f0fb}.active{background:#81ebcc;color:#092535}.entry{display:grid;grid-template-columns:20% 42% 18% 20%;height:5.35cqw;align-items:center;text-align:center;font-size:2.05cqw;border-top:1px solid #355467;font-variant-numeric:tabular-nums}.labels{height:4cqw;font-size:1.55cqw}.entry strong{font-size:1.6cqw}.entry.T span:nth-child(2),.T b{color:#7deacc}.entry.H span:nth-child(2),.H b{color:#ffbf7b}.pool{height:12.9cqw;padding:1.2cqw 1.6cqw;border-top:1px solid #355467}.equation,.category{display:flex;justify-content:space-between;align-items:center;font-size:2.2cqw}.equation{font-size:2.55cqw;font-weight:600;margin-top:1cqw}.equation strong{font-size:3cqw}.category span{font-size:1.8cqw}.drop{color:#ffbfbb}.keep{color:#7deacc}.note{min-height:3.4cqw}.end{display:grid;grid-template-columns:48% 49%;gap:3%;font-size:2cqw;padding-top:1.8cqw}.end span{background:#1b394e;border-radius:1cqw;padding:1.3cqw;text-align:center;font-weight:600}.end span.ready{background:#194945;color:#93ffdf}.ghost{visibility:hidden}.pool{height:12.95cqw}
+@media(max-width:700px){.cols,.end{grid-template-columns:1fr 1fr;gap:2%}.cap{font-size:3.25cqw;padding:1.8cqw 1cqw}.entry{font-size:3.1cqw;grid-template-columns:21% 41% 18% 20%;height:9.2cqw}.entry strong{font-size:2.65cqw}.labels{font-size:2.85cqw;height:7cqw}.pool{height:22.45cqw;padding:2cqw}.category{font-size:3.6cqw;display:block}.category span{display:block;font-size:3cqw}.equation,.equation strong{font-size:3.5cqw}.end{font-size:3.6cqw}.note{font-size:4cqw;min-height:17cqw}h1{font-size:5.8cqw;min-height:14cqw}.entry span:nth-child(2){font-size:2.99cqw}.entry.labels span{font-size:2.8cqw}}
+</style>
+<link rel="stylesheet" href="lector.css"><main><nav><a href="../Inicio.html#lab">← BI Visual Lab</a><label>Filtro por producto <select id="sale"><option value="30">Stock ≥ 30</option><option value="15">Stock ≥ 15</option></select></label></nav>
+<div id="scene"><div class="head"><small>BI VISUAL LAB　/　WHERE y HAVING</small><small id="step"></small></div>
+<h1 id="title" aria-live="polite"></h1>
+<div class="cols"><div class="block"><div class="cap" id="where"></div><div class="entry labels"><span>ID</span><span>Categoría</span><span>Stock</span><span>¿Sigue?</span></div><div id="input"></div></div>
+<div class="block"><div id="group" class="cap">GROUP BY categoria</div><div id="having" class="cap">HAVING SUM(stock) ≥ 50</div><div id="pools"></div></div></div>
+<div class="end"><span id="a"></span><span id="b"></span></div><p class="note" id="note" aria-live="polite"></p></div>
+<input type=range min=0 max=18 step=.05 value=0 aria-label="Posición en segundos" id="seek">
+<div class="ctrl"><button id="prev">Anterior</button><button id="go">Ver demostración</button><button id="next">Siguiente</button><button id="replay">Repetir</button></div>
+<details open><summary>Consulta SQL de la escena</summary><pre id="sql"></pre><p>La subconsulta selecciona los cinco productos de la muestra. WHERE compara el stock individual antes de sumar. HAVING compara la suma de cada categoría después de agrupar.</p><p>Prueba con 15 unidades por producto y mantén el mínimo de 50 por categoría. ¿Por qué vuelve Hogar al resultado?</p></details>
+<details><summary>Video · Stock mínimo de 30</summary><video aria-label="WHERE y HAVING" poster="filtros.jpg" controls playsinline preload="none" src="WHERE-HAVING.mp4"></video></details>
+<div class="extra"><a href="../galeria.html#v4">Ver en la galería</a> · <a href="../Inicio.html#lab">Todos los simuladores</a></div><footer><a href="group.html">Repasar GROUP BY</a><a href="../guias/sql-5.html">Guía de agregaciones</a><a href="../datos/Inicio.html">Datos de NovaMarket</a></footer></main>
+<script>
+const $=s=>document.getElementById(s),data=[[101, "Tecnolog\u00eda", 36], [103, "Tecnolog\u00eda", 57], [104, "Tecnolog\u00eda", 24], [111, "Hogar", 18], [115, "Hogar", 34]],reduce=matchMedia('(prefers-reduced-motion: reduce)'),times=[0,3.3,6.7,10.4,14],clamp=x=>Math.min(1,Math.max(0,x));
+let manual=false,t=0,running=false,start,idx,last=-1,raf,min,groups,kept,final;
+function init(){
+ min=+$('sale').value;kept=data.filter(x=>x[2]>=min);
+ groups=[...new Set(kept.map(x=>x[1]))].map(c=>{let v=kept.filter(x=>x[1]===c).map(x=>x[2]);return [c,v,v.reduce((a,b)=>a+b)]});
+ final=groups.filter(x=>x[2]>=50).map(x=>[x[0],x[2]]);
+ $('where').textContent='WHERE stock ≥ '+min;
+ $('input').innerHTML=data.map(([i,c,n])=>'<div class="entry '+c[0]+'"><span>'+i+'</span><span>'+c+'</span><b>'+n+'</b><strong class="'+(n>=min?'keep':'drop')+'">'+(n>=min?'Sí':'No')+'</strong></div>').join('');
+ $('pools').innerHTML=groups.map(([c,v,n])=>'<div class="pool '+c[0]+'"><div class="category"><b>'+c+'</b><span class="'+(n>=50?'keep':'drop')+'">'+(n>=50?'Se conserva':'Se excluye')+'</span></div><div class="equation"><span>'+v.join(' + ')+'</span><strong>= '+n+'</strong></div></div>').join('');
+ $('sql').textContent=`SELECT categoria, SUM(stock) AS unidades
+FROM (
+  SELECT categoria, stock FROM productos
+  WHERE id_producto IN (101, 103, 104, 111, 115)
+) muestra
+WHERE stock >= ${min}
+GROUP BY categoria
+HAVING SUM(stock) >= 50
+ORDER BY unidades DESC;`;
+ last=-1;render(t)
+}
+function render(sec){
+ t=Math.max(0,Math.min(18,sec));idx=times.filter(x=>x<=t).length-1;
+ const progress=(start,duration)=>manual||reduce.matches?+(t>=start-.01||idx===times.findIndex(x=>x===start)):clamp((t-start)/duration);
+ const phase=(k,delay=0)=>manual||reduce.matches?+(idx>=k):clamp((t-times[k]-delay)/.65);
+ if(idx!==last){
+ last=idx;$('step').textContent='NOVAMARKET · 0'+(idx+1)+' / 05';
+ $('title').textContent=['¿Qué categorías llegan a 50 unidades?','WHERE filtra productos','GROUP BY reúne las filas que pasan','HAVING filtra categorías completas','WHERE filtra filas y HAVING filtra grupos'][idx];
+ $('note').textContent=['Solo cuentan los productos con al menos '+min+' unidades de stock.', min===30?'Los productos con 24 y 18 unidades quedan fuera de la suma.':'Los cinco productos tienen al menos 15 unidades.','Sumamos el stock de los productos que quedan en cada categoría.',min===30?'Hogar suma 34. Su producto pasó WHERE, pero el grupo no llega a 50.':'Hogar suma 52 y Tecnología suma 117. Ambos grupos llegan a 50.',min===30?'Resultado final · Tecnología con 93 unidades.':'Resultado final · Tecnología con 117 unidades y Hogar con 52.'][idx];
+ ['where','group','having'].forEach((id,i)=>$(id).classList.toggle('active',idx===i+1));
+ $('prev').disabled=idx===0;$('next').disabled=idx===4;
+ $('a').textContent=idx===0?'5 productos':kept.length+' de 5 productos';
+ $('b').textContent=idx<2?'Por agrupar':idx===2?'2 categorías':final.length+' de 2 categorías';
+ $('a').classList.toggle('ready',idx>=1);$('b').classList.toggle('ready',idx>=3);
+ }
+ [...$('input').children].forEach((row,j)=>{
+ let p=phase(1,j*.16);row.lastElementChild.style.opacity=p;
+ for(let k=0;k<3;k++){row.children[k].style.opacity=data[j][2]<min?1-.42*p:1;row.children[k].style.textDecoration=data[j][2]<min&&p>.7?'line-through':'none'}
+ });
+ [...$('pools').children].forEach((row,j)=>{
+ let p=phase(2,j*.65),q=phase(3,j*.5);row.style.opacity=p;row.style.transform='translateX('+(p-1)*16+'px)';
+ row.querySelector('.category span').style.opacity=q;
+ row.style.background=groups[j][2]>=50?'rgba(29,122,100,'+q*.35+')':'rgba(155,61,47,'+q*.35+')';
+ row.querySelector('.equation').style.opacity=groups[j][2]<50?1-q*.22:1;
+ });$('seek').value=t
+}
+function pause(){running=false;cancelAnimationFrame(raf);$('go').textContent=reduce.matches?'Paso a paso':t>=18?'Ver de nuevo':t?'Continuar':'Ver demostración'}
+function jump(i){pause();manual=true;render(times[Math.max(0,Math.min(4,i))]);pause()}
+function tick(now){if(!running)return;render((now-start)/1000);if(t>=18)pause();else raf=requestAnimationFrame(tick)}
+function play(){if(running)return pause();if(reduce.matches)return jump((idx+1)%5);if(t>=18)t=0;else if(manual&&idx>0&&idx<4)t=times[idx]+1.5;manual=false;running=true;start=performance.now()-t*1000;$('go').textContent='Pausar';raf=requestAnimationFrame(tick)}
+$('go').onclick=play;$('next').onclick=()=>jump(idx+1);$('prev').onclick=()=>jump(idx-1);$('replay').onclick=()=>{jump(0);if(!reduce.matches)play()};$('seek').oninput=e=>{pause();manual=false;render(+e.target.value);pause()};$('sale').onchange=()=>{pause();t=0;init();pause()};reduce.onchange=()=>jump(idx);init();pause();
+</script></html>

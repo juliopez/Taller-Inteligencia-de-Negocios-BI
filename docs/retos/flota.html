@@ -1,0 +1,182 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Diseña una solución para una flota · BI Abierto</title><link rel="stylesheet" href="../portal.css"><script defer src="../portal.js"></script><body class="reader"><a class="skip" href="#main">Saltar al contenido</a><header><div class="wrap bar"><a class="brand" href="../Inicio.html"><svg width="35" height="32" viewBox="0 0 35 32" aria-hidden="true"><path fill="#6ff1c9" d="M0 17h8v15H0zM12 8h8v24h-8zM24 0h8v32h-8z"/></svg>BI Abierto</a><nav><a href="../Inicio.html#ruta">Ruta</a><a href="../Inicio.html#lab">Simuladores</a><a href="../galeria.html">Videos</a><a href="../Inicio.html#guias">Guías</a><a href="../biblioteca.html">Biblioteca</a><a href="../Inicio.html#proyectos">Proyectos</a><a href="../Inicio.html#recursos">Recursos</a></nav><a class="quiz" href="../retos/banco.html">Autoevaluación →</a></div></header><main id="main"><article><a href="../Inicio.html#proyectos">← Proyectos</a><h1 id="diseña-una-solución-para-una-flota">Diseña una solución para una
+flota</h1><details><summary>En esta guía</summary><a class="toc" href="#gestión-de-mantenimiento-de-una-flota-de-vehículos">Gestión de
+mantenimiento de una flota de vehículos</a><a class="toc" href="#desafío-1-modelamiento-relacional">Desafío 1. Modelamiento
+relacional</a><a class="toc" href="#desafío-3-operaciones-crud">Desafío 3. Operaciones CRUD</a><a class="toc" href="#desafío-4-consultas-sql-orientadas-al-negocio">Desafío 4.
+Consultas SQL orientadas al negocio</a><a class="toc" href="#desafío-5-modelamiento-dimensional">Desafío 5. Modelamiento
+dimensional</a><a class="toc" href="#prueba-de-control">Prueba de control</a></details>
+<h2 id="gestión-de-mantenimiento-de-una-flota-de-vehículos">Gestión de
+mantenimiento de una flota de vehículos</h2>
+<p>Una organización dispone de una flota de vehículos que utiliza
+diariamente para apoyar sus distintas actividades operacionales. Debido
+al uso permanente de estos vehículos, la organización necesita registrar
+y controlar los mantenimientos que se realizan sobre ellos.</p>
+<p>Actualmente, la información relacionada con los vehículos y sus
+mantenimientos se encuentra distribuida en diferentes registros, lo que
+dificulta consultar el historial de intervenciones, identificar los
+servicios realizados y analizar los costos asociados al mantenimiento de
+la flota.</p>
+<p>De cada <strong>vehículo</strong> se requiere mantener información
+que permita identificarlo y caracterizarlo, considerando al menos su
+patente, marca, modelo y año.</p>
+<p>Los vehículos ingresan periódicamente a
+<strong>mantenimiento</strong>, ya sea por razones preventivas o
+correctivas. Para cada mantenimiento se necesita conocer la fecha en que
+fue realizado, el vehículo intervenido y el técnico responsable del
+trabajo.</p>
+<p>La organización dispone de diferentes <strong>técnicos</strong>, de
+quienes se requiere registrar información básica de identificación y su
+especialidad. Un técnico puede ser responsable de múltiples
+mantenimientos a lo largo del tiempo, mientras que cada mantenimiento
+queda asignado a un técnico responsable.</p>
+<p>Durante un mantenimiento pueden realizarse uno o varios
+<strong>servicios</strong>, tales como cambio de aceite, revisión de
+frenos, alineación, diagnóstico electrónico o cambio de neumáticos. Cada
+tipo de servicio posee una descripción y un valor de referencia.</p>
+<p>Un mismo tipo de servicio puede ser realizado en diferentes
+mantenimientos y, a su vez, un mantenimiento puede incorporar varios
+servicios. Para cada servicio efectivamente realizado se requiere
+conservar el costo aplicado en esa intervención, ya que este puede
+diferir de su valor de referencia.</p>
+<p>La organización espera que el sistema permita consultar el historial
+de mantenimiento de sus vehículos y responder posteriormente preguntas
+como:</p>
+<blockquote>
+<p><strong>¿Qué servicios se han realizado a cada vehículo?</strong></p>
+</blockquote>
+<blockquote>
+<p><strong>¿Cuál es el costo total acumulado de mantenimiento de cada
+vehículo?</strong></p>
+</blockquote>
+<p>Además de apoyar la operación cotidiana, la organización desea
+utilizar en el futuro la información histórica acumulada para analizar
+el comportamiento de los mantenimientos desde distintas perspectivas,
+tales como vehículos, servicios, técnicos y períodos de tiempo.</p>
+<hr />
+<h1 id="cinco-desafíos">Cinco desafíos</h1>
+<h2 id="desafío-1-modelamiento-relacional">Desafío 1. Modelamiento
+relacional</h2>
+<p>A partir del caso de estudio, diseñe un <strong>Diagrama
+Entidad-Relación (DER)</strong> que permita representar adecuadamente la
+información y las reglas de negocio descritas.</p>
+<p>Su modelo deberá identificar:</p>
+<ul>
+<li>entidades y sus atributos;</li>
+<li>claves primarias (PK) y claves foráneas (FK);</li>
+<li>relaciones entre las entidades;</li>
+<li>cardinalidades correspondientes.</li>
+</ul>
+<p>Cuando sea necesario resolver relaciones de muchos a muchos (N:M),
+deberá hacerlo mediante una estructura apropiada dentro del modelo
+relacional.</p>
+<p><strong>Evidencia:</strong> Diagrama Entidad-Relación completo y
+legible incorporado en el PDF.</p>
+<hr />
+<h2
+id="desafío-2-implementación-del-modelo-y-preparación-de-datos">Desafío
+2. Implementación del modelo y preparación de datos</h2>
+<p>Implemente mediante SQL el modelo relacional desarrollado en la
+pregunta anterior.</p>
+<p>Construya las instrucciones <code>CREATE TABLE</code> necesarias,
+considerando:</p>
+<ul>
+<li>tipos de datos apropiados;</li>
+<li>claves primarias;</li>
+<li>claves foráneas;</li>
+<li>restricciones necesarias para preservar la integridad de los
+datos.</li>
+</ul>
+<p>Posteriormente, incorpore mediante instrucciones <code>INSERT</code>
+los datos necesarios para probar su solución.</p>
+<p><strong>No existe una cantidad mínima fija de registros.</strong> Los
+datos deberán ser acotados, coherentes con el caso y suficientes para
+que las operaciones y consultas solicitadas en las preguntas 3 y 4
+puedan ejecutarse y producir resultados significativos.</p>
+<p><strong>Evidencia:</strong> Código SQL correspondiente a la creación
+de las tablas y carga de los datos.</p>
+<hr />
+<h2 id="desafío-3-operaciones-crud">Desafío 3. Operaciones CRUD</h2>
+<p>Utilizando el modelo y los datos implementados, realice las
+siguientes operaciones sobre <strong>un nuevo vehículo</strong>:</p>
+<p><strong>a)</strong> Incorpore un nuevo vehículo mediante una
+instrucción <code>INSERT</code>.</p>
+<p><strong>b)</strong> Consulte mediante <code>SELECT</code> el registro
+recién incorporado.</p>
+<p><strong>c)</strong> Modifique mediante <code>UPDATE</code> uno de sus
+atributos.</p>
+<p><strong>d)</strong> Elimine posteriormente el registro mediante
+<code>DELETE</code>.</p>
+<p>En las operaciones que corresponda, utilice una condición
+<code>WHERE</code> que permita identificar específicamente el registro
+afectado.</p>
+<p>El vehículo utilizado para esta pregunta deberá ser un registro
+adicional destinado a demostrar las operaciones CRUD. Su posterior
+eliminación <strong>no deberá afectar los datos necesarios para resolver
+las consultas de la Pregunta 4</strong>.</p>
+<p><strong>Evidencia:</strong> Las cuatro instrucciones SQL, presentadas
+en el orden solicitado.</p>
+<hr />
+<h2 id="desafío-4-consultas-sql-orientadas-al-negocio">Desafío 4.
+Consultas SQL orientadas al negocio</h2>
+<p>Utilizando los datos incorporados en su solución, construya las
+consultas SQL necesarias para responder las siguientes preguntas de
+negocio.</p>
+<h3 id="a-qué-servicios-se-han-realizado-a-cada-vehículo">a) ¿Qué
+servicios se han realizado a cada vehículo?</h3>
+<p>La consulta deberá integrar la información almacenada en las tablas
+correspondientes mediante operaciones <code>JOIN</code> y presentar
+información que permita identificar tanto el vehículo como los servicios
+realizados.</p>
+<h3
+id="b-cuál-es-el-costo-total-acumulado-de-mantenimiento-de-cada-vehículo">b)
+¿Cuál es el costo total acumulado de mantenimiento de cada
+vehículo?</h3>
+<p>La consulta deberá integrar las tablas necesarias mediante
+<code>JOIN</code>, utilizar una función de agregación y
+<code>GROUP BY</code>, y presentar los vehículos <strong>ordenados de
+mayor a menor según su costo total acumulado de
+mantenimiento</strong>.</p>
+<p><strong>Evidencia:</strong> Código SQL correspondiente a las dos
+consultas.</p>
+<hr />
+<h2 id="desafío-5-modelamiento-dimensional">Desafío 5. Modelamiento
+dimensional</h2>
+<p>La organización desea utilizar la información histórica de los
+mantenimientos para apoyar procesos de análisis y toma de
+decisiones.</p>
+<p>A partir del modelo operacional desarrollado en las preguntas
+anteriores, diseñe un <strong>modelo dimensional</strong> que permita
+analizar los mantenimientos realizados desde distintas perspectivas.</p>
+<p>Su propuesta deberá:</p>
+<ul>
+<li>definir la <strong>granularidad</strong> del modelo;</li>
+<li>identificar la <strong>tabla de hechos</strong>;</li>
+<li>identificar las <strong>medidas</strong> relevantes;</li>
+<li>identificar las <strong>dimensiones</strong> necesarias para el
+análisis;</li>
+<li>representar gráficamente las relaciones entre los componentes del
+modelo.</li>
+</ul>
+<p>Puede utilizar un <strong>esquema estrella o copo de nieve</strong>,
+justificando brevemente las decisiones adoptadas.</p>
+<p><strong>Evidencia:</strong> Diagrama del modelo dimensional y una
+explicación de <strong>máximo 150 palabras</strong>, indicando la
+granularidad, las medidas principales y las decisiones fundamentales de
+diseño.</p>
+<hr />
+<h2 id="prueba-de-control">Prueba de control</h2>
+<p>Crea dos vehículos. Asigna al primero una intervención con dos
+servicios de 20.000 y 35.000, y otra de 10.000. Deja el segundo sin
+intervenciones. Usa valores de catálogo distintos.</p>
+<ul class="task-list">
+<li><label><input type="checkbox" />El historial del primero muestra dos
+intervenciones y tres líneas de servicio.</label></li>
+<li><label><input type="checkbox" />El costo acumulado es 65.000 aunque
+cambie el catálogo.</label></li>
+<li><label><input type="checkbox" />Tu informe de toda la flota incluye
+el segundo vehículo con costo cero. Prueba LEFT JOIN y
+COALESCE.</label></li>
+<li><label><input type="checkbox" />Un servicio sin intervención válida
+falla por la clave foránea.</label></li>
+</ul>
+<p><a href="../Inicio.html">Volver al inicio</a></p>
+</article></main><footer class="wrap">Dr. Julio López Núñez <a href="../LICENSE">Licencia MIT</a> <a href="../CITATION.cff">Citación</a> <a href="https://doi.org/10.5281/zenodo.18967207">DOI →</a><a href="#main">Subir ↑</a></footer></body></html>

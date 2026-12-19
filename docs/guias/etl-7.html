@@ -1,0 +1,261 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Servicios web con Pentaho · BI Abierto</title><link rel="stylesheet" href="../portal.css"><script defer src="../portal.js"></script><body class="reader"><a class="skip" href="#main">Saltar al contenido</a><header><div class="wrap bar"><a class="brand" href="../Inicio.html"><svg width="35" height="32" viewBox="0 0 35 32" aria-hidden="true"><path fill="#6ff1c9" d="M0 17h8v15H0zM12 8h8v24h-8zM24 0h8v32h-8z"/></svg>BI Abierto</a><nav><a href="../Inicio.html#ruta">Ruta</a><a href="../Inicio.html#lab">Simuladores</a><a href="../galeria.html">Videos</a><a href="../Inicio.html#guias">Guías</a><a href="../biblioteca.html">Biblioteca</a><a href="../Inicio.html#proyectos">Proyectos</a><a href="../Inicio.html#recursos">Recursos</a></nav><a class="quiz" href="../retos/banco.html">Autoevaluación →</a></div></header><main id="main"><article><a href="../Inicio.html#guias">← Guías</a><h1 id="servicios-web-con-pentaho">Servicios web con Pentaho</h1>
+<p>Este resumen detalla el proceso de <strong>extracción de datos desde
+un Web Service</strong> utilizando la herramienta <strong>Pentaho Data
+Integration (PDI)</strong>, según lo explicado en las nuevas fuentes. El
+ejercicio se enfoca en obtener información pública de la Cámara de
+Diputados de Brasil mediante el lenguaje WSDL.</p>
+<h3 id="1-conceptos-fundamentales">1. Conceptos Fundamentales</h3>
+<ul>
+<li><strong>WSDL (Web Services Description Language):</strong> Es un
+lenguaje basado en <strong>XML</strong> que permite describir los
+servicios que ofrece un sitio web y cómo conectarse a ellos,.</li>
+<li><strong>Pentaho Data Integration (PDI):</strong> Al igual que SSIS
+(mencionado en conversaciones previas como "data tools"), permite
+ejecutar tareas y proyectos de transformación de datos mediante un flujo
+lógico de "cajitas" o pasos.</li>
+</ul>
+<h3 id="2-configuración-de-la-extracción">2. Configuración de la
+Extracción</h3>
+<p>El proceso comienza conectándose al servicio web mediante el
+componente <strong>Web Services Lookup</strong>:</p>
+<ul>
+<li>Se ingresa la <strong>URL del WSDL</strong> y se cargan las opciones
+disponibles,.</li>
+<li>Se selecciona un servicio específico del menú (en el ejemplo,
+"obterDeputados") para rescatar la información de los diputados.</li>
+<li>Al realizar un <em>preview</em> inicial, el sistema captura toda la
+información del sitio web en una sola fila en formato
+<strong>XML</strong>.</li>
+</ul>
+<h3 id="3-transformación-y-limpieza-parseo-de-xml">3. Transformación y
+Limpieza (Parseo de XML)</h3>
+<p>Para procesar el bloque de datos XML, se utiliza el componente
+<strong>Get data from XML</strong>:</p>
+<ul>
+<li><strong>Mapeo de la ruta:</strong> Es necesario indicarle al sistema
+la jerarquía de las etiquetas (tags) para llegar al dato deseado (ej. de
+la etiqueta plural <code>deputados</code> a la etiqueta singular
+<code>deputado</code>),.</li>
+<li><strong>Selección de campos:</strong> El instructor elige "robar"
+(extraer) específicamente el <strong>teléfono</strong>
+(<code>phone</code>) y el <strong>correo electrónico</strong>
+(<code>email</code>) de cada registro.</li>
+<li><strong>Formatos:</strong> Se recomienda capturar los datos
+inicialmente como <strong>String</strong> (texto) para evitar errores y
+facilitar su manipulación posterior en una base de datos.</li>
+</ul>
+<h3 id="4-carga-y-salida-output">4. Carga y Salida (Output)</h3>
+<p>Una vez transformados, los datos se pueden enviar a diferentes
+destinos:</p>
+<ul>
+<li><strong>Excel o Archivo de Texto:</strong> El flujo se puede dirigir
+a un archivo de Excel (llamado "aylin" en el ejemplo) o a un archivo de
+texto plano separado por punto y coma (llamado "agustin"),.</li>
+<li><strong>Filtrado de campos finales:</strong> En la configuración de
+salida, es fundamental <strong>eliminar el campo original que contiene
+todo el XML</strong> y conservar únicamente las columnas procesadas
+(teléfono y correo) para que el archivo final sea limpio,.</li>
+</ul>
+<h3 id="5-ejecución-y-verificación">5. Ejecución y Verificación</h3>
+<p>El proceso finaliza ejecutando la transformación. El sistema muestra
+métricas de cuánto tardó y cuántos registros se procesaron (por ejemplo,
+513 registros extraídos),. El resultado exitoso se verifica abriendo los
+archivos generados en el escritorio, donde los datos aparecen
+correctamente tabulados y listos para su uso.</p>
+<p>Para definir la ruta XML y extraer los datos correctamente en Pentaho
+Data Integration (PDI), se debe seguir la <strong>jerarquía de las
+etiquetas</strong> (tags) del documento, funcionando de manera similar a
+cómo abren y cierran los paréntesis o llaves en programación,.</p>
+<p>Los pasos específicos detallados en las fuentes son los
+siguientes:</p>
+<ul>
+<li><strong>Identificar la jerarquía:</strong> Los datos suelen estar
+organizados en una estructura de etiquetas donde una etiqueta general
+contiene a otras más específicas. Por ejemplo, en el caso de la Cámara
+de Diputados de Brasil, existe una etiqueta plural llamada
+<code>deputados</code> y, dentro de ella, etiquetas individuales en
+singular llamadas <code>deputado</code> para cada registro.</li>
+<li><strong>Establecer la ruta completa:</strong> En el componente
+<strong>"Get data from XML"</strong>, es necesario señalar el camino
+exacto desde el resultado del servicio hasta el nivel donde se encuentra
+la información de interés. En el ejemplo del video, la ruta se define
+como:
+<ol type="1">
+<li><code>ObterDeputadosResult</code> (la raíz del resultado del
+servicio).</li>
+<li><code>deputados</code> (la etiqueta plural).</li>
+<li><code>deputado</code> (la etiqueta singular).</li>
+</ol></li>
+<li><strong>Seleccionar el nivel de captura:</strong> Es fundamental
+llegar hasta la etiqueta en <strong>singular</strong>
+(<code>deputado</code>), ya que es dentro de esta etiqueta donde residen
+los datos específicos que se desean extraer, como el teléfono o el
+correo electrónico,.</li>
+</ul>
+<p>Una vez definida esta ruta, el sistema podrá identificar cada
+registro individual y procesar los campos específicos contenidos en ese
+nivel de la jerarquía.</p>
+<p>En el contexto de <strong>Pentaho Data Integration (PDI)</strong>,
+específicamente al configurar el componente <strong>"Get data from
+XML"</strong>, la distinción entre capturar un nodo o un atributo es
+técnica y depende de cómo esté estructurada la información en el archivo
+XML que se desea procesar, las diferencias principales son:</p>
+<ul>
+<li><strong>Capturar un Nodo:</strong> En el ejemplo del video, se
+especifica que elementos como el teléfono (<code>phone</code>) y el
+correo electrónico (<code>email</code>) son tratados como
+<strong>nodos</strong>, no como atributos. Al capturar un nodo, el
+objetivo es extraer el <strong>valor del nodo</strong>, es decir, el
+dato real o contenido que está almacenado dentro de esa etiqueta
+específica (por ejemplo, la dirección de correo electrónico en sí). El
+instructor enfatiza que no se busca el nombre de la variable, sino su
+contenido.</li>
+<li><strong>Capturar un Atributo:</strong> Aunque las fuentes no
+profundizan en la definición técnica de un atributo, aclaran que en este
+flujo de trabajo para la Cámara de Diputados de Brasil <strong>no se
+están utilizando atributos</strong>. En términos generales de XML
+(aunque no detallado exhaustivamente en la fuente), un atributo es una
+propiedad que reside <em>dentro</em> de la etiqueta de apertura (ej.
+<code>&lt;deputado id="123"&gt;</code>), mientras que el nodo es la
+estructura completa o el contenido entre etiquetas,.</li>
+</ul>
+<p><strong>Consideraciones adicionales al extraer datos:</strong></p>
+<ul>
+<li><strong>Jerarquía:</strong> Para llegar a estos nodos, es
+obligatorio definir primero la <strong>ruta lógica</strong> a través de
+las etiquetas (ej. <code>deputados</code> &gt; <code>deputado</code>),
+similar a cómo se manejan paréntesis o llaves en programación.</li>
+<li><strong>Formato de salida:</strong> Al capturar estos nodos (como el
+correo o el celular), se recomienda extraerlos inicialmente como formato
+<strong>String</strong> (texto) para facilitar su manipulación posterior
+y evitar errores de formato en la base de datos o archivos finales como
+Excel,.</li>
+</ul>
+<p>Al utilizar múltiples destinos en Pentaho Data Integration (PDI) para
+un mismo flujo de datos, el comportamiento predeterminado es la
+<strong>distribución de los registros</strong>, lo que significa que el
+total de los datos se reparte entre los distintos destinos en lugar de
+duplicarse en cada uno.</p>
+<p>Los detalles específicos sobre cómo ocurre esta distribución según
+las fuentes son:</p>
+<ul>
+<li><strong>División equitativa:</strong> El sistema divide el total de
+registros capturados entre el número de salidas configuradas. Por
+ejemplo, en el ejercicio del video, se procesaron un total de
+<strong>513 registros</strong>. Al enviarlos simultáneamente a un
+archivo de Excel y a uno de texto plano, el sistema envió <strong>257
+registros a un destino y 256 al otro</strong>.</li>
+<li><strong>Suma del total:</strong> La suma de los registros recibidos
+por todos los destinos debe ser igual al número total de registros que
+salieron del paso anterior (la transformación de datos).</li>
+<li><strong>Configuración del flujo:</strong> Esta distribución ocurre
+cuando se conectan varias flechas de salida desde una misma "cajita" o
+componente de transformación hacia diferentes componentes de salida
+(como Excel Output y Text File Output).</li>
+</ul>
+<blockquote>
+<p>En resumen, bajo esta configuración, cada registro se envía a
+<strong>un solo destino</strong>, repartiendo la carga de datos entre
+todos los archivos o bases de datos finales configurados.</p>
+</blockquote>
+<p>En este contexto, el Web Service devuelve un error o el proceso falla
+en Pentaho Data Integration (PDI), el sistema tiene mecanismos
+específicos para identificarlo y gestionarlo:</p>
+<ul>
+<li><strong>Visualización en la vista previa:</strong> Durante la etapa
+de prueba (<em>preview</em>), si la conexión o la transformación fallan,
+no aparecerá la ventana con los resultados tabulados (similar a una hoja
+de Excel). En su lugar, el sistema mostrará una <strong>ventana con los
+errores detallados</strong> que impidieron la captura de los datos.</li>
+<li><strong>Gestión mediante el flujo de errores:</strong> Al diseñar la
+transformación, PDI permite configurar una salida específica para los
+fallos. Al igual que en otras herramientas de integración (como Data
+Tools), se puede utilizar una <strong>"flechita roja"</strong> para
+dirigir los registros o mensajes de error hacia una <strong>bitácora o
+archivo aparte</strong>, permitiendo registrar qué salió mal sin detener
+necesariamente todo el flujo principal que tuvo éxito.</li>
+<li><strong>Monitoreo en métricas de ejecución:</strong> En la parte
+inferior de la herramienta, el sistema ofrece una pestaña de
+<strong>métricas</strong> donde se indica cuánto tardó cada paso y si
+hubo errores. Si todo sale bien, los componentes se marcan en
+<strong>verde</strong>, pero si hay un fallo, se indica visualmente en
+dicha sección para que el desarrollador pueda corregirlo.</li>
+</ul>
+<blockquote>
+<p>En resumen, el sistema no solo detiene la visualización de datos
+correctos, sino que ofrece la posibilidad de capturar y documentar el
+error a través de un flujo de salida alternativo.</p>
+</blockquote>
+<p>Para configurar el componente <strong>Web Services Lookup</strong> en
+Pentaho Data Integration (PDI), debes seguir una serie de pasos técnicos
+que permiten establecer la conexión con el servicio web y seleccionar la
+operación deseada.</p>
+<p>A continuación se detalla el proceso de configuración basado en las
+fuentes:</p>
+<ol type="1">
+<li><strong>Insertar el componente:</strong> Debes buscar y arrastrar la
+"cajita" llamada <strong>Web services lookup</strong> al área de diseño
+de la transformación.</li>
+<li><strong>Definir la URL del WSDL:</strong> Al hacer doble clic sobre
+el componente, se abre la ventana de configuración. Lo primero que debes
+ingresar es la <strong>URL del Web Service</strong> (la dirección que
+termina en <code>?WSDL</code>) a la que te quieres conectar.</li>
+<li><strong>Cargar los datos del servicio:</strong> Una vez ingresada la
+URL, es necesario hacer clic en el botón <strong>"Cargar"
+(Load)</strong>. Esto permite que el sistema alimente y muestre todas
+las opciones y métodos que el servicio web ofrece.</li>
+<li><strong>Seleccionar la operación:</strong> En el menú desplegable
+que se habilita tras la carga, debes elegir la <strong>operación
+específica</strong> con la que vas a trabajar (por ejemplo, el método
+"obterDeputados" mencionado en el video).</li>
+<li><strong>Configuración automática de la pestaña de servicio:</strong>
+Al seleccionar la operación, el sistema crea automáticamente una
+<strong>nueva pestaña</strong>. En esta sección, el componente detecta
+de inmediato qué información está transmitiendo el sitio web (por
+ejemplo, el campo <code>deputadosResult</code>) sin necesidad de
+realizar cambios manuales adicionales en esa parte.</li>
+<li><strong>Verificación mediante Preview:</strong> Se recomienda
+realizar una <strong>vista previa (Preview)</strong> utilizando el icono
+del ojo. Si la configuración es correcta, aparecerá una ventana tipo
+Excel mostrando una fila con toda la información capturada en formato
+<strong>XML</strong>. Si hay errores, el sistema mostrará los detalles
+del fallo en lugar de los datos.</li>
+</ol>
+<p>Una vez configurado este componente, el flujo de salida enviará los
+datos en formato XML a la siguiente etapa del proceso para su
+tratamiento.</p>
+<p>El componente <strong>Web Services Lookup</strong> en Pentaho Data
+Integration (PDI) cumple la función primordial de actuar como el puente
+de conexión para <strong>extraer datos desde un servicio web</strong>,
+permitiendo al sistema comunicarse con fuentes externas descritas bajo
+el lenguaje WSDL,.</p>
+<p>Sus capacidades y tareas específicas dentro del flujo de datos
+incluyen:</p>
+<ul>
+<li><strong>Establecimiento de la conexión:</strong> Es el encargado de
+recibir la URL del servicio web para vincular la herramienta de ETL con
+la fuente de información.</li>
+<li><strong>Descubrimiento de servicios (Carga de datos):</strong> Al
+configurar la URL, el componente permite "alimentar" el proyecto con
+todas las opciones y métodos que el sitio web ofrece, cargando
+automáticamente un menú de operaciones disponibles.</li>
+<li><strong>Selección de operaciones específicas:</strong> Permite al
+usuario elegir qué tipo de información desea rescatar del servicio web
+(por ejemplo, el método para obtener datos de diputados), creando de
+forma automática las pestañas necesarias para gestionar lo que el sitio
+está transmitiendo,.</li>
+<li><strong>Captura masiva en formato XML:</strong> Técnicamente, su
+función es capturar toda la información disponible en el servicio web y
+consolidarla en <strong>una sola fila o registro</strong>. Este bloque
+de datos se entrega en formato <strong>XML</strong>, sirviendo como el
+insumo inicial que luego será procesado y desglosado por otros
+componentes del flujo.</li>
+</ul>
+<blockquote>
+<p>En esencia, este componente simplifica la transacción de datos entre
+la máquina del usuario y el servidor web, permitiendo "descargar" la
+descripción y el contenido del servicio para su posterior
+transformación,.</p>
+</blockquote>
+<p><a href="../Inicio.html">Volver al inicio</a></p>
+</article></main><footer class="wrap">Dr. Julio López Núñez <a href="../LICENSE">Licencia MIT</a> <a href="../CITATION.cff">Citación</a> <a href="https://doi.org/10.5281/zenodo.18967207">DOI →</a><a href="#main">Subir ↑</a></footer></body></html>
